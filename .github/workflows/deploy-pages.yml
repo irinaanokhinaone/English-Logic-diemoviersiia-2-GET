@@ -27,7 +27,7 @@ jobs:
       - name: Extract website
         run: |
           mkdir -p site
-          unzip -o English-Logic-Demo-3-GitHub-Pages.zip
+          unzip -o English-Logic-Demo-3-GitHub-Pages.zip -d site
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
