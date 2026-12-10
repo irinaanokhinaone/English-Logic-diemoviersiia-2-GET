@@ -27,7 +27,7 @@ jobs:
       - name: Extract website
         run: |
           mkdir -p site
-          unzip -o English-Logic-Lesson-01-Fishermen-UPDATED.zip -d site
+          unzip -o English-Logic-Lesson-02-He-She-It.zip -d site
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
