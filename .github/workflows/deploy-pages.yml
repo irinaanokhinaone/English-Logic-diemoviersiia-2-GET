@@ -31,7 +31,7 @@ jobs:
           import zipfile, pathlib, re
           archives = ['English-Logic-Lesson-01-Fishermen-UPDATED.zip','English-Logic-Lesson-02-Slides-v5.zip','English-Logic-Lesson-03-Preview-v21.zip']
           for i, archive in enumerate(archives, 1):
-              dest = pathlib.Path('site') / f'lesson-{i}-v40'
+              dest = pathlib.Path('site') / f'lesson-{i}-v42'
               with zipfile.ZipFile(archive) as z:
                   z.extractall(dest)
               pages = sorted(p for p in dest.rglob('*.html') if '__MACOSX' not in p.parts)
@@ -46,16 +46,17 @@ jobs:
                   s = p.read_text(encoding='utf-8')
                   if i == 2:
                       s = re.sub(r'(<button\b[^>]*>\s*Проверить ответы\s*</button>)', r'<span hidden style="display:none!important">\1</span>', s, flags=re.I)
+                  s = s.replace('Неверно. Ответ зафиксирован.', 'Неверно.')
                   link = '../' * len(p.relative_to(pathlib.Path('site')).parts[:-1])
                   nav = f'<a href="{link}" style="display:block;text-align:center;padding:12px;color:inherit;font:16px system-ui">← Все уроки</a>'
                   s = re.sub(r'</body\s*>', lambda m: nav+'<script>'+pathlib.Path('lesson-audio.js').read_text(encoding='utf-8')+'</script>'+m.group(), s, count=1, flags=re.I)
                   p.write_text(s, encoding='utf-8')
           import shutil
           for i in range(1,4):
-              shutil.copytree(f'site/lesson-{i}-v40', f'site/lesson-{i}')
+              shutil.copytree(f'site/lesson-{i}-v42', f'site/lesson-{i}')
           shutil.copyfile('lesson-audio.js', 'site/lesson-audio.js')
           shutil.copyfile('5030729F-36C1-4375-9A17-FD3776902C98.png', 'site/menu-cover.png')
-          pathlib.Path('site/index.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Logic</title><style>*{box-sizing:border-box}body{margin:0;background:#333c29;font-family:system-ui;color:#302b24}main{position:relative;width:min(100%,660px);margin:auto;background:#777b53} .cover{position:relative;aspect-ratio:3/4;background:url(menu-cover.png) center/100% 100% no-repeat}a{position:absolute;left:7%;width:86%;height:10%;border-radius:24px;display:block;text-decoration:none;color:transparent}a:focus-visible{outline:3px solid white;outline-offset:3px}a:nth-of-type(1){top:61.2%}a:nth-of-type(2){top:72.2%}a:nth-of-type(3){top:83.3%}</style><main><div class="cover" role="group" aria-label="English Logic — Английский с нуля A0"><a href="lesson-1-v40/?v=40" aria-label="Урок 1 — I AM / YOU ARE">Урок 1</a><a href="lesson-2-v40/?v=40" aria-label="Урок 2 — HE IS / SHE IS / IT IS">Урок 2</a><a href="lesson-3-v40/?v=40" aria-label="Урок 3 — WE ARE / THEY ARE">Урок 3</a></div></main></html>''', encoding='utf-8')
+          pathlib.Path('site/index.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Logic</title><style>*{box-sizing:border-box}body{margin:0;background:#333c29;font-family:system-ui;color:#302b24}main{position:relative;width:min(100%,660px);margin:auto;background:#777b53} .cover{position:relative;aspect-ratio:3/4;background:url(menu-cover.png) center/100% 100% no-repeat}a{position:absolute;left:7%;width:86%;height:10%;border-radius:24px;display:block;text-decoration:none;color:transparent}a:focus-visible{outline:3px solid white;outline-offset:3px}a:nth-of-type(1){top:61.2%}a:nth-of-type(2){top:72.2%}a:nth-of-type(3){top:83.3%}</style><main><div class="cover" role="group" aria-label="English Logic — Английский с нуля A0"><a href="lesson-1-v42/?v=40" aria-label="Урок 1 — I AM / YOU ARE">Урок 1</a><a href="lesson-2-v42/?v=40" aria-label="Урок 2 — HE IS / SHE IS / IT IS">Урок 2</a><a href="lesson-3-v42/?v=40" aria-label="Урок 3 — WE ARE / THEY ARE">Урок 3</a></div></main></html>''', encoding='utf-8')
           PY
 
       - name: Setup Pages
