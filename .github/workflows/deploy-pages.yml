@@ -63,6 +63,8 @@ jobs:
           shutil.copyfile('lesson-audio.js', 'site/lesson-audio.js')
           shutil.copyfile('5030729F-36C1-4375-9A17-FD3776902C98.png', 'site/menu-cover.png')
           pathlib.Path('site/index.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Logic</title><style>*{box-sizing:border-box}body{margin:0;background:#333c29;font-family:system-ui;color:#302b24}main{position:relative;width:min(100%,660px);margin:auto;background:#777b53} .cover{position:relative;aspect-ratio:3/4;background:url(menu-cover.png) center/100% 100% no-repeat}a{position:absolute;left:7%;width:86%;height:10%;border-radius:24px;display:block;text-decoration:none;color:transparent}a:focus-visible{outline:3px solid white;outline-offset:3px}a:nth-of-type(1){top:61.2%}a:nth-of-type(2){top:72.2%}a:nth-of-type(3){top:83.3%}</style><main><div class="cover" role="group" aria-label="English Logic — Английский с нуля A0"><a href="lesson-1/" aria-label="Урок 1 — I AM / YOU ARE">Урок 1</a><a href="lesson-2/" aria-label="Урок 2 — HE IS / SHE IS / IT IS">Урок 2</a><a href="lesson-3/" aria-label="Урок 3 — WE ARE / THEY ARE">Урок 3</a></div></main></html>''', encoding='utf-8')
+          root=pathlib.Path('site/index.html')
+          root.write_text(root.read_text(encoding='utf-8')+'<script src="lesson-audio.js"></script>',encoding='utf-8')
           PY
 
       - name: Restore audio cache
