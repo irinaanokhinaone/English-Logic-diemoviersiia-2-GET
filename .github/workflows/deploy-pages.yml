@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
   pages: write
   id-token: write
 
@@ -68,12 +69,12 @@ jobs:
           def shared_header(s):
               # Replace only a recognizable existing top header, never lesson content.
               header = '<header data-el-global-header="1" style="position:relative;z-index:50;background:#f7f0e6;color:#243b34;padding:12px 12px 9px;border-bottom:1px solid #ded8cb;box-sizing:border-box;font:14px system-ui"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><strong style="font:bold 22px Georgia,serif">▤ English Logic</strong><span style="font-size:12px;white-space:nowrap">🔥 0 дней　⭐ 0　👤</span></div><nav style="display:flex;gap:4px;flex-wrap:wrap">' + ''.join('<button type="button" style="border:0;border-radius:22px;padding:9px 10px;background:'+('#e4e6cc' if i==0 else 'transparent')+';color:#243b34;font:inherit;cursor:pointer">'+n+'</button>' for i,n in enumerate(['Уроки','Практика','Прогресс','Библиотека']))+'</nav></header>'
-              pattern = r'<header\\b[^>]*>.*?</header\\s*>'
+              pattern = r'<header\b[^>]*>.*?</header\s*>'
               m = re.search(pattern,s,re.I|re.S)
-              if m and 'English Logic' in m.group() and not re.search(r'<(?:main|section)\\b',m.group(),re.I):
+              if m and 'English Logic' in m.group() and not re.search(r'<(?:main|section)\b',m.group(),re.I):
                   return s[:m.start()]+header+s[m.end():]
-              if re.search(r'<body\\b[^>]*>',s,re.I):
-                  return re.sub(r'<body\\b[^>]*>',lambda m:m.group()+header,s,count=1,flags=re.I)
+              if re.search(r'<body\b[^>]*>',s,re.I):
+                  return re.sub(r'<body\b[^>]*>',lambda m:m.group()+header,s,count=1,flags=re.I)
               return s.replace('<main>',header+'<main>',1)
           for page in pathlib.Path('site').rglob('*.html'):
               source=page.read_text(encoding='utf-8')
@@ -90,30 +91,25 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: One-time migration of existing MP3 files
+      - name: Recover existing audio from successful deployment archive
         if: steps.audio_store.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          gh run download 48727395045 --repo "${{ github.repository }}" --name github-pages --dir "$RUNNER_TEMP/previous-pages"
           python3 - <<'PY'
-          import pathlib,re,urllib.request,concurrent.futures
+          import pathlib,tarfile,os,shutil
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'previous-pages'
           out=pathlib.Path('site/audio')
           out.mkdir(exist_ok=True)
-          words=set()
-          for p in pathlib.Path('site').rglob('*.html'):
-              words.update(re.findall(r"[A-Za-z]+(?:['-][A-Za-z]+)*",p.read_text(encoding='utf-8').lower()))
-          words.update("am is are i you he she it we they happy ready friends full home fish brad leo rachel angelina".split())
-          base='https://irinaanokhinaone.github.io/English-Logic-diemoviersiia-2-GET/audio/'
-          def copy(w):
-              try:
-                  with urllib.request.urlopen(base+urllib.parse.quote(w)+'.mp3',timeout=12) as r:
-                      data=r.read()
-                      if data[:3]==b'ID3' or data[:1]==b'\xff':
-                          (out/(w+'.mp3')).write_bytes(data)
-              except Exception:
-                  pass
-          import urllib.parse
-          with concurrent.futures.ThreadPoolExecutor(max_workers=24) as pool:
-              list(pool.map(copy,sorted(w for w in words if len(w)<=32)))
-          assert (out/'am.mp3').is_file(), 'Existing audio unavailable; refusing to publish without audio'
+          with tarfile.open(next(root.rglob('*.tar*'))) as t:
+              for m in t:
+                  p=pathlib.PurePosixPath(m.name)
+                  if m.isfile() and p.parent.name=='audio' and p.suffix=='.mp3':
+                      with t.extractfile(m) as src, (out/p.name).open('wb') as dst:
+                          shutil.copyfileobj(src,dst)
+          assert (out/'am.mp3').is_file(), 'Audio missing in previous deployment archive'
+          print('Recovered',len(list(out.glob('*.mp3'))),'existing MP3 files')
           PY
 
       - name: Save audio permanently
