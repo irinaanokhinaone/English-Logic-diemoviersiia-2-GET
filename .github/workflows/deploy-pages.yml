@@ -47,9 +47,6 @@ jobs:
                   s = p.read_text(encoding='utf-8')
                   if i == 2:
                       s = re.sub(r'(<button\b[^>]*>\s*Проверить ответы\s*</button>)', r'<span hidden style="display:none!important">\1</span>', s, flags=re.I)
-                  if i == 3:
-                      tone = '''<style id="el-lesson3-soft-images">img{filter:saturate(.78) contrast(.95) sepia(.04)!important}img.el-final-fish{filter:none!important}</style><script>(function(){function mark(){var imgs=Array.from(document.querySelectorAll('img'));var fish=imgs.filter(function(im){return /fish|рыб/i.test((im.getAttribute('src')||'')+' '+(im.alt||'')+' '+(im.title||''));});var last=fish.length?fish[fish.length-1]:imgs[imgs.length-1];if(last)last.classList.add('el-final-fish');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark);else mark();})();</script>'''
-                      s = re.sub(r'</body\s*>', lambda m: tone+m.group(), s, count=1, flags=re.I)
                   s = s.replace('Неверно. Ответ зафиксирован.', 'Неверно.')
                   link = '../' * len(p.relative_to(pathlib.Path('site')).parts[:-1])
                   nav = f'<nav aria-label="Переход между уроками" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px;font:15px system-ui">'
