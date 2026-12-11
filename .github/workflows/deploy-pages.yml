@@ -27,7 +27,7 @@ jobs:
       - name: Extract website
         run: |
           mkdir -p site
-          unzip -o English-Logic-Lesson-03-Preview-v18.zip -d site
+          unzip -o English-Logic-Lesson-03-Preview-v19.zip -d site
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
