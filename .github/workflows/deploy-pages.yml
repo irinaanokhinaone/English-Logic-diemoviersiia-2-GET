@@ -67,34 +67,29 @@ jobs:
           root.write_text(root.read_text(encoding='utf-8')+'<script src="lesson-audio.js"></script>',encoding='utf-8')
           PY
 
-      - name: Restore audio cache
-        uses: actions/cache@v4
-        with:
-          path: site/audio
-          key: english-audio-v1-${{ github.sha }}
-          restore-keys: |
-            english-audio-v1-
-
-      - name: Generate English word audio
+      - name: Reuse published MP3 files
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y espeak-ng ffmpeg
           python3 - <<'PY'
-          import pathlib,re,subprocess,concurrent.futures
+          import pathlib,re,urllib.request,concurrent.futures
           out=pathlib.Path('site/audio')
           out.mkdir(exist_ok=True)
           words=set()
           for p in pathlib.Path('site').rglob('*.html'):
               words.update(re.findall(r"[A-Za-z]+(?:['-][A-Za-z]+)*",p.read_text(encoding='utf-8').lower()))
           words.update("am is are i you he she it we they happy ready friends full home fish brad leo rachel angelina".split())
-          words={w for w in words if len(w)<=32}
-          def make(w):
-              if (out/(w+'.mp3')).is_file() and (out/(w+'.mp3')).stat().st_size > 0:
-                  return
-              wav=subprocess.check_output(['espeak-ng','-v','en-us','-s','145','--stdout',w])
-              subprocess.run(['ffmpeg','-loglevel','error','-y','-i','pipe:0','-codec:a','libmp3lame','-q:a','5',str(out/(w+'.mp3'))],input=wav,check=True)
-          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-              list(pool.map(make,sorted(words)))
+          base='https://irinaanokhinaone.github.io/English-Logic-diemoviersiia-2-GET/audio/'
+          def copy(w):
+              try:
+                  with urllib.request.urlopen(base+urllib.parse.quote(w)+'.mp3',timeout=12) as r:
+                      data=r.read()
+                      if data[:3]==b'ID3' or data[:1]==b'\xff':
+                          (out/(w+'.mp3')).write_bytes(data)
+              except Exception:
+                  pass
+          import urllib.parse
+          with concurrent.futures.ThreadPoolExecutor(max_workers=24) as pool:
+              list(pool.map(copy,sorted(w for w in words if len(w)<=32)))
+          assert (out/'am.mp3').is_file(), 'Existing audio unavailable; refusing to publish without audio'
           PY
 
       - name: Setup Pages
