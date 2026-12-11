@@ -79,7 +79,10 @@ jobs:
           for page in pathlib.Path('site').rglob('*.html'):
               source=page.read_text(encoding='utf-8')
               if '<script' in source and '<meta http-equiv="refresh"' not in source:
-                  page.write_text(shared_header(source),encoding='utf-8')
+                  updated=shared_header(source)
+                  if page == pathlib.Path('site/index.html'):
+                      updated=re.sub(r'<header data-el-global-header="1".*?</header>', lambda m: m.group().replace('background:#f7f0e6','background:#333c29').replace('color:#243b34','color:#f7f0e6').replace('border-bottom:1px solid #ded8cb','border:0;box-shadow:none').replace('background:#e4e6cc','background:#65794a'), updated, count=1, flags=re.S)
+                  page.write_text(updated,encoding='utf-8')
           PY
 
       - name: Check permanent audio storage
