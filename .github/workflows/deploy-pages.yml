@@ -82,7 +82,13 @@ jobs:
                   updated=shared_header(source)
                   if page == pathlib.Path('site/index.html'):
                       updated=re.sub(r'<header data-el-global-header="1".*?</header>', lambda m: m.group().replace('background:#f7f0e6','background:#333c29').replace('color:#243b34','color:#f7f0e6').replace('border-bottom:1px solid #ded8cb','border:0;box-shadow:none').replace('background:#e4e6cc','background:#65794a'), updated, count=1, flags=re.S)
-                      updated=updated.replace('<script src="lesson-audio.js"></script>', '<script>document.addEventListener("click",function(e){var b=e.target.closest("[data-el-global-header] button");if(b&&b.textContent.trim()==="Уроки"){e.preventDefault();e.stopImmediatePropagation();document.querySelectorAll("[data-el-lesson-menu]").forEach(function(m){m.hidden=true;});}},true);</script><style>[data-el-lesson-menu]{display:none!important}</style><script src="lesson-audio.js"></script>')
+                      # Homepage uses a separate navigation-only variant of the shared script.
+                      shared=pathlib.Path('site/lesson-audio.js').read_text(encoding='utf-8')
+                      marker='(()=>{function install(){const tab='
+                      assert shared.count(marker)==1, 'Lesson menu initializer not found'
+                      homepage=shared.replace(marker,'(()=>{function install(){return;const tab=',1)
+                      pathlib.Path('site/home-navigation.js').write_text(homepage,encoding='utf-8')
+                      updated=updated.replace('<script src="lesson-audio.js"></script>', '<script src="home-navigation.js?v=2"></script>')
                   page.write_text(updated,encoding='utf-8')
           PY
 
