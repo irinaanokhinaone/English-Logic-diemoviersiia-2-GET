@@ -59,6 +59,26 @@ jobs:
           pathlib.Path('site/index.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Logic</title><style>*{box-sizing:border-box}body{margin:0;background:#333c29;font-family:system-ui;color:#302b24}main{position:relative;width:min(100%,660px);margin:auto;background:#777b53} .cover{position:relative;aspect-ratio:3/4;background:url(menu-cover.png) center/100% 100% no-repeat}a{position:absolute;left:7%;width:86%;height:10%;border-radius:24px;display:block;text-decoration:none;color:transparent}a:focus-visible{outline:3px solid white;outline-offset:3px}a:nth-of-type(1){top:61.2%}a:nth-of-type(2){top:72.2%}a:nth-of-type(3){top:83.3%}</style><main><div class="cover" role="group" aria-label="English Logic — Английский с нуля A0"><a href="lesson-1-v42/?v=40" aria-label="Урок 1 — I AM / YOU ARE">Урок 1</a><a href="lesson-2-v42/?v=40" aria-label="Урок 2 — HE IS / SHE IS / IT IS">Урок 2</a><a href="lesson-3-v42/?v=40" aria-label="Урок 3 — WE ARE / THEY ARE">Урок 3</a></div></main></html>''', encoding='utf-8')
           PY
 
+      - name: Generate English word audio
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng ffmpeg
+          python3 - <<'PY'
+          import pathlib,re,subprocess,concurrent.futures
+          out=pathlib.Path('site/audio')
+          out.mkdir(exist_ok=True)
+          words=set()
+          for p in pathlib.Path('site').rglob('*.html'):
+              words.update(re.findall(r"[A-Za-z]+(?:['-][A-Za-z]+)*",p.read_text(encoding='utf-8').lower()))
+          words.update("am is are i you he she it we they happy ready friends full home fish brad leo rachel angelina".split())
+          words={w for w in words if len(w)<=32}
+          def make(w):
+              wav=subprocess.check_output(['espeak-ng','-v','en-us','-s','145','--stdout',w])
+              subprocess.run(['ffmpeg','-loglevel','error','-y','-i','pipe:0','-codec:a','libmp3lame','-q:a','5',str(out/(w+'.mp3'))],input=wav,check=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              list(pool.map(make,sorted(words)))
+          PY
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
