@@ -27,7 +27,29 @@ jobs:
       - name: Extract website
         run: |
           mkdir -p site
-          unzip -o English-Logic-Lesson-03-Preview-v21.zip -d site
+          python3 - <<'PY'
+          import zipfile, pathlib, re
+          archives = ['English-Logic-Lesson-01-Fishermen-UPDATED.zip','English-Logic-Lesson-02-Slides-v5.zip','English-Logic-Lesson-03-Preview-v21.zip']
+          for i, archive in enumerate(archives, 1):
+              dest = pathlib.Path('site') / f'lesson-{i}'
+              with zipfile.ZipFile(archive) as z:
+                  z.extractall(dest)
+              pages = sorted(p for p in dest.rglob('*.html') if '__MACOSX' not in p.parts)
+              entry = next((p for p in pages if p.name == 'index.html'), None)
+              if entry is None:
+                  assert len(pages) == 1, pages
+                  entry = pages[0]
+              if entry != dest / 'index.html':
+                  rel = entry.relative_to(dest).as_posix()
+                  (dest / 'index.html').write_text(f'<meta http-equiv="refresh" content="0;url={rel}"><a href="{rel}">Open lesson</a>', encoding='utf-8')
+              for p in pages:
+                  s = p.read_text(encoding='utf-8')
+                  link = '../' * len(p.relative_to(pathlib.Path('site')).parts[:-1])
+                  nav = f'<a href="{link}" style="display:block;text-align:center;padding:12px;color:inherit;font:16px system-ui">← Все уроки</a>'
+                  s = re.sub(r'</body\s*>', lambda m: nav+m.group(), s, count=1, flags=re.I)
+                  p.write_text(s, encoding='utf-8')
+          pathlib.Path('site/index.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Logic</title><style>body{font:18px system-ui;background:#f4efe6;color:#302b24;max-width:560px;margin:60px auto;padding:24px}a{display:block;background:white;border-radius:16px;padding:24px;margin:16px 0;color:inherit;text-decoration:none;border:1px solid #ded5c7}small{display:block;color:#71685b;margin-bottom:8px}</style><h1>English Logic</h1><p>Английский с нуля · A0</p><a href="lesson-1/"><small>Урок 1</small>I AM / YOU ARE</a><a href="lesson-2/"><small>Урок 2</small>HE IS / SHE IS / IT IS</a><a href="lesson-3/"><small>Урок 3</small>WE ARE / THEY ARE</a></html>''', encoding='utf-8')
+          PY
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
