@@ -40,18 +40,18 @@ jobs:
                   assert len(pages) == 1, pages
                   entry = pages[0]
               if entry != dest / 'index.html':
-                  rel = entry.relative_to(dest).as_posix()
+                  rel = entry.relative_to(dest).as_posix() + '?v=28'
                   (dest / 'index.html').write_text(f'<meta http-equiv="refresh" content="0;url={rel}"><a href="{rel}">Open lesson</a>', encoding='utf-8')
               for p in pages:
                   s = p.read_text(encoding='utf-8')
                   link = '../' * len(p.relative_to(pathlib.Path('site')).parts[:-1])
                   nav = f'<a href="{link}" style="display:block;text-align:center;padding:12px;color:inherit;font:16px system-ui">← Все уроки</a>'
-                  s = re.sub(r'</body\s*>', lambda m: nav+f'<script src="{link}lesson-audio.js?v=27" defer></script>'+m.group(), s, count=1, flags=re.I)
+                  s = re.sub(r'</body\s*>', lambda m: nav+'<script>'+pathlib.Path('lesson-audio.js').read_text(encoding='utf-8')+'</script>'+m.group(), s, count=1, flags=re.I)
                   p.write_text(s, encoding='utf-8')
           import shutil
           shutil.copyfile('lesson-audio.js', 'site/lesson-audio.js')
           shutil.copyfile('5030729F-36C1-4375-9A17-FD3776902C98.png', 'site/menu-cover.png')
-          pathlib.Path('site/index.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Logic</title><style>*{box-sizing:border-box}body{margin:0;background:#333c29;font-family:system-ui;color:#302b24}main{position:relative;width:min(100%,660px);margin:auto;background:#777b53} .cover{position:relative;aspect-ratio:3/4;background:url(menu-cover.png) center/100% 100% no-repeat}a{position:absolute;left:7%;width:86%;height:10%;border-radius:24px;display:block;text-decoration:none;color:transparent}a:focus-visible{outline:3px solid white;outline-offset:3px}a:nth-of-type(1){top:61.2%}a:nth-of-type(2){top:72.2%}a:nth-of-type(3){top:83.3%}</style><main><div class="cover" role="group" aria-label="English Logic — Английский с нуля A0"><a href="lesson-1/?v=27" aria-label="Урок 1 — I AM / YOU ARE">Урок 1</a><a href="lesson-2/?v=27" aria-label="Урок 2 — HE IS / SHE IS / IT IS">Урок 2</a><a href="lesson-3/?v=27" aria-label="Урок 3 — WE ARE / THEY ARE">Урок 3</a></div></main></html>''', encoding='utf-8')
+          pathlib.Path('site/index.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Logic</title><style>*{box-sizing:border-box}body{margin:0;background:#333c29;font-family:system-ui;color:#302b24}main{position:relative;width:min(100%,660px);margin:auto;background:#777b53} .cover{position:relative;aspect-ratio:3/4;background:url(menu-cover.png) center/100% 100% no-repeat}a{position:absolute;left:7%;width:86%;height:10%;border-radius:24px;display:block;text-decoration:none;color:transparent}a:focus-visible{outline:3px solid white;outline-offset:3px}a:nth-of-type(1){top:61.2%}a:nth-of-type(2){top:72.2%}a:nth-of-type(3){top:83.3%}</style><main><div class="cover" role="group" aria-label="English Logic — Английский с нуля A0"><a href="lesson-1/?v=28" aria-label="Урок 1 — I AM / YOU ARE">Урок 1</a><a href="lesson-2/?v=28" aria-label="Урок 2 — HE IS / SHE IS / IT IS">Урок 2</a><a href="lesson-3/?v=28" aria-label="Урок 3 — WE ARE / THEY ARE">Урок 3</a></div></main></html>''', encoding='utf-8')
           PY
 
       - name: Setup Pages
