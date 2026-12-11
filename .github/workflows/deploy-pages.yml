@@ -65,6 +65,20 @@ jobs:
           pathlib.Path('site/index.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Logic</title><style>*{box-sizing:border-box}body{margin:0;background:#333c29;font-family:system-ui;color:#302b24}main{position:relative;width:min(100%,660px);margin:auto;background:#777b53} .cover{position:relative;aspect-ratio:3/4;background:url(menu-cover.png) center/100% 100% no-repeat}a{position:absolute;left:7%;width:86%;height:10%;border-radius:24px;display:block;text-decoration:none;color:transparent}a:focus-visible{outline:3px solid white;outline-offset:3px}a:nth-of-type(1){top:61.2%}a:nth-of-type(2){top:72.2%}a:nth-of-type(3){top:83.3%}</style><main><div class="cover" role="group" aria-label="English Logic — Английский с нуля A0"><a href="lesson-1/" aria-label="Урок 1 — I AM / YOU ARE">Урок 1</a><a href="lesson-2/" aria-label="Урок 2 — HE IS / SHE IS / IT IS">Урок 2</a><a href="lesson-3/" aria-label="Урок 3 — WE ARE / THEY ARE">Урок 3</a></div></main></html>''', encoding='utf-8')
           root=pathlib.Path('site/index.html')
           root.write_text(root.read_text(encoding='utf-8')+'<script src="lesson-audio.js"></script>',encoding='utf-8')
+          def shared_header(s):
+              # Replace only a recognizable existing top header, never lesson content.
+              header = '<header data-el-global-header="1" style="position:relative;z-index:50;background:#f7f0e6;color:#243b34;padding:12px 12px 9px;border-bottom:1px solid #ded8cb;box-sizing:border-box;font:14px system-ui"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><strong style="font:bold 22px Georgia,serif">▤ English Logic</strong><span style="font-size:12px;white-space:nowrap">🔥 0 дней　⭐ 0　👤</span></div><nav style="display:flex;gap:4px;flex-wrap:wrap">' + ''.join('<button type="button" style="border:0;border-radius:22px;padding:9px 10px;background:'+('#e4e6cc' if i==0 else 'transparent')+';color:#243b34;font:inherit;cursor:pointer">'+n+'</button>' for i,n in enumerate(['Уроки','Практика','Прогресс','Библиотека']))+'</nav></header>'
+              pattern = r'<header\\b[^>]*>.*?</header\\s*>'
+              m = re.search(pattern,s,re.I|re.S)
+              if m and 'English Logic' in m.group() and not re.search(r'<(?:main|section)\\b',m.group(),re.I):
+                  return s[:m.start()]+header+s[m.end():]
+              if re.search(r'<body\\b[^>]*>',s,re.I):
+                  return re.sub(r'<body\\b[^>]*>',lambda m:m.group()+header,s,count=1,flags=re.I)
+              return s.replace('<main>',header+'<main>',1)
+          for page in pathlib.Path('site').rglob('*.html'):
+              source=page.read_text(encoding='utf-8')
+              if '<script' in source and '<meta http-equiv="refresh"' not in source:
+                  page.write_text(shared_header(source),encoding='utf-8')
           PY
 
       - name: Reuse published MP3 files
