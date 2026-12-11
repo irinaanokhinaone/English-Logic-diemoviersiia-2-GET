@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -81,7 +81,17 @@ jobs:
                   page.write_text(shared_header(source),encoding='utf-8')
           PY
 
-      - name: Reuse published MP3 files
+      - name: Check permanent audio storage
+        id: audio_store
+        run: |
+          if git ls-remote --exit-code --heads origin audio-assets >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: One-time migration of existing MP3 files
+        if: steps.audio_store.outputs.exists == 'false'
         run: |
           python3 - <<'PY'
           import pathlib,re,urllib.request,concurrent.futures
@@ -104,6 +114,31 @@ jobs:
           with concurrent.futures.ThreadPoolExecutor(max_workers=24) as pool:
               list(pool.map(copy,sorted(w for w in words if len(w)<=32)))
           assert (out/'am.mp3').is_file(), 'Existing audio unavailable; refusing to publish without audio'
+          PY
+
+      - name: Save audio permanently
+        if: steps.audio_store.outputs.exists == 'false'
+        run: |
+          test -s site/audio/am.mp3
+          tmp=$(mktemp -d)
+          cp -a site/audio "$tmp/"
+          git -C "$tmp" init -b audio-assets
+          git -C "$tmp" config user.name "github-actions[bot]"
+          git -C "$tmp" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$tmp" add audio
+          git -C "$tmp" commit -m "Preserve existing pronunciation assets"
+          git -C "$tmp" push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/audio-assets
+
+      - name: Point interface to permanent audio storage
+        run: |
+          python3 - <<'PY'
+          import pathlib,shutil
+          for p in pathlib.Path('site').rglob('*'):
+              if p.is_file() and p.suffix in ('.html','.js'):
+                  s=p.read_text(encoding='utf-8')
+                  t=s.replace("new Audio(root+'/audio/'+", "new Audio('https://cdn.jsdelivr.net/gh/irinaanokhinaone/English-Logic-diemoviersiia-2-GET@audio-assets/audio/'+")
+                  if s!=t: p.write_text(t,encoding='utf-8')
+          if pathlib.Path('site/audio').exists(): shutil.rmtree('site/audio')
           PY
 
       - name: Setup Pages
