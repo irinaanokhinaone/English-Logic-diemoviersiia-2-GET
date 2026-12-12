@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   actions: read
   pages: write
   id-token: write
@@ -30,6 +30,19 @@ jobs:
           mkdir -p site
           python3 - <<'PY'
           import zipfile, pathlib, re
+          import json, html
+          sources = sorted((p for p in pathlib.Path('.').iterdir() if p.is_dir() and re.fullmatch(r'lesson-[1-9]\d*', p.name) and int(p.name.split('-')[1]) > 3), key=lambda p:int(p.name.split('-')[1]))
+          numbers = [1,2,3] + [int(p.name.split('-')[1]) for p in sources]
+          assert 4 in numbers, 'Lesson 4 missing'
+          for p in sources:
+              assert (p/'index.html').is_file(), p
+          labels = {1:'I AM / YOU ARE',2:'HE IS / SHE IS / IT IS',3:'WE ARE / THEY ARE',4:'TO BE + NOT'}
+          catalog = [(n,labels.get(n,'')) for n in numbers]
+          shared_script = pathlib.Path('lesson-audio.js').read_text(encoding='utf-8')
+          old = "['I AM / YOU ARE','HE IS / SHE IS / IT IS','WE ARE / THEY ARE'].forEach((label,i)=>"
+          new = json.dumps(catalog,ensure_ascii=False)+".forEach(([number,label])=>"
+          assert shared_script.count(old)==1
+          shared_script = shared_script.replace(old,new).replace("root+'lesson-'+(i+1)+'/'","root+'lesson-'+number+'/'").replace("'Урок '+(i+1)+' — '+label","'Урок '+number+(label?' — '+label:'')")
           archives = ['English-Logic-Lesson-01-Fishermen-UPDATED.zip','English-Logic-Lesson-02-Slides-v5.zip','English-Logic-Lesson-03-Preview-v21.zip']
           for i, archive in enumerate(archives, 1):
               dest = pathlib.Path('site') / f'lesson-{i}-v42'
@@ -53,21 +66,34 @@ jobs:
                   if i > 1:
                       nav += f'<a style="padding:10px 14px;border:1px solid #a6ad91;border-radius:12px;background:#e8e8d9;color:#35412c;text-decoration:none" href="{link}lesson-{i-1}/">← Урок {i-1}</a>'
                   nav += f'<a style="padding:10px 14px;border:1px solid #a6ad91;border-radius:12px;background:#f4f1e7;color:#35412c;text-decoration:none" href="{link}">Все уроки</a>'
-                  if i < 3:
+                  if i < max(numbers):
                       nav += f'<a style="padding:10px 14px;border:1px solid #a6ad91;border-radius:12px;background:#46543b;color:white;text-decoration:none" href="{link}lesson-{i+1}/">Урок {i+1} →</a>'
                   nav += '</nav>'
-                  s = re.sub(r'</body\s*>', lambda m: nav+'<script>'+pathlib.Path('lesson-audio.js').read_text(encoding='utf-8')+'</script>'+m.group(), s, count=1, flags=re.I)
+                  s = re.sub(r'</body\s*>', lambda m: nav+'<script>'+shared_script+'</script>'+m.group(), s, count=1, flags=re.I)
                   fade = '''<script id="el-slide-fade">(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let pending=false;document.addEventListener('click',e=>{const b=e.target.closest('button,a,[role="button"]');if(!b||b.closest('header,nav,.el-audio')||b.disabled)return;const t=b.textContent.trim();if(!(/^(?:[←→\\s]*Назад|Далее|Следующий|Предыдущий|[1-7])(?:[←→\\s]*| слайд)$/i.test(t)||/^(next|prev|back)$/i.test(b.id)))return;if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;const main=document.querySelector('main')||document.querySelector('#lessonWork')||document.querySelector('.lesson-content');const target=main||document.body;target.animate([{opacity:.25},{opacity:1}],{duration:350,easing:'ease-in-out'});});},true);})();</script>'''
                   s = re.sub(r'</body\s*>', lambda m: fade+m.group(), s, count=1, flags=re.I)
                   p.write_text(s, encoding='utf-8')
           import shutil
           for i in range(1,4):
               shutil.copytree(f'site/lesson-{i}-v42', f'site/lesson-{i}')
-          shutil.copyfile('lesson-audio.js', 'site/lesson-audio.js')
+          pathlib.Path('site/lesson-audio.js').write_text(shared_script,encoding='utf-8')
+          marker = '(()=>{function install(){const tab='
+          assert shared_script.count(marker)==1
+          navigation_only = shared_script[shared_script.index(marker):]
+          for source in sources:
+              dest = pathlib.Path('site') / source.name
+              shutil.copytree(source,dest)
+              for page in dest.rglob('*.html'):
+                  content = page.read_text(encoding='utf-8')
+                  fragment = '<script>'+navigation_only+'</script>'
+                  match = re.search(r'</body\s*>|</html\s*>',content,re.I)
+                  content = content[:match.start()]+fragment+content[match.start():] if match else content+fragment
+                  page.write_text(content,encoding='utf-8')
           shutil.copyfile('5030729F-36C1-4375-9A17-FD3776902C98.png', 'site/menu-cover.png')
           pathlib.Path('site/index.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Logic</title><style>*{box-sizing:border-box}body{margin:0;background:#333c29;font-family:system-ui;color:#302b24}main{position:relative;width:min(100%,660px);margin:auto;background:#777b53} .cover{position:relative;aspect-ratio:3/4;background:url(menu-cover.png) center/100% 100% no-repeat}a{position:absolute;left:7%;width:86%;height:10%;border-radius:24px;display:block;text-decoration:none;color:transparent}a:focus-visible{outline:3px solid white;outline-offset:3px}a:nth-of-type(1){top:61.2%}a:nth-of-type(2){top:72.2%}a:nth-of-type(3){top:83.3%}</style><main><div class="cover" role="group" aria-label="English Logic — Английский с нуля A0"><a href="lesson-1/" aria-label="Урок 1 — I AM / YOU ARE">Урок 1</a><a href="lesson-2/" aria-label="Урок 2 — HE IS / SHE IS / IT IS">Урок 2</a><a href="lesson-3/" aria-label="Урок 3 — WE ARE / THEY ARE">Урок 3</a></div></main></html>''', encoding='utf-8')
           root=pathlib.Path('site/index.html')
-          root.write_text(root.read_text(encoding='utf-8')+'<script src="lesson-audio.js"></script>',encoding='utf-8')
+          extra = '<div style="padding:12px;display:grid;gap:8px">' + ''.join(f'<a style="position:static;width:auto;height:auto;color:#35412c;background:#f4f1e7;padding:14px;text-align:center;border-radius:16px" href="lesson-{n}/">Урок {n} — {html.escape(labels.get(n,""))}</a>' for n in numbers if n>3) + '</div>'
+          root.write_text(root.read_text(encoding='utf-8').replace('</main>',extra+'</main>')+'<script src="lesson-audio.js"></script>',encoding='utf-8')
           def shared_header(s):
               # Replace only a recognizable existing top header, never lesson content.
               header = '<header data-el-global-header="1" style="position:relative;z-index:50;background:#f7f0e6;color:#243b34;padding:12px 12px 9px;border-bottom:1px solid #ded8cb;box-sizing:border-box;font:14px system-ui"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><strong style="font:bold 22px Georgia,serif">▤ English Logic</strong><span style="font-size:12px;white-space:nowrap">🔥 0 дней　⭐ 0　👤</span></div><nav style="display:flex;gap:4px;flex-wrap:wrap">' + ''.join('<button type="button" style="border:0;border-radius:22px;padding:9px 10px;background:'+('#e4e6cc' if i==0 else 'transparent')+';color:#243b34;font:inherit;cursor:pointer">'+n+'</button>' for i,n in enumerate(['Уроки','Практика','Прогресс','Библиотека']))+'</nav></header>'
@@ -94,48 +120,8 @@ jobs:
                   page.write_text(updated,encoding='utf-8')
           PY
 
-      - name: Check permanent audio storage
-        id: audio_store
-        run: |
-          if git ls-remote --exit-code --heads origin audio-assets >/dev/null; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Recover existing audio from successful deployment archive
-        if: steps.audio_store.outputs.exists == 'false'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh run download 48727395045 --repo "${{ github.repository }}" --name github-pages --dir "$RUNNER_TEMP/previous-pages"
-          python3 - <<'PY'
-          import pathlib,tarfile,os,shutil
-          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'previous-pages'
-          out=pathlib.Path('site/audio')
-          out.mkdir(exist_ok=True)
-          with tarfile.open(next(root.rglob('*.tar*'))) as t:
-              for m in t:
-                  p=pathlib.PurePosixPath(m.name)
-                  if m.isfile() and p.parent.name=='audio' and p.suffix=='.mp3':
-                      with t.extractfile(m) as src, (out/p.name).open('wb') as dst:
-                          shutil.copyfileobj(src,dst)
-          assert (out/'am.mp3').is_file(), 'Audio missing in previous deployment archive'
-          print('Recovered',len(list(out.glob('*.mp3'))),'existing MP3 files')
-          PY
-
-      - name: Save audio permanently
-        if: steps.audio_store.outputs.exists == 'false'
-        run: |
-          test -s site/audio/am.mp3
-          tmp=$(mktemp -d)
-          cp -a site/audio "$tmp/"
-          git -C "$tmp" init -b audio-assets
-          git -C "$tmp" config user.name "github-actions[bot]"
-          git -C "$tmp" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "$tmp" add audio
-          git -C "$tmp" commit -m "Preserve existing pronunciation assets"
-          git -C "$tmp" push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/audio-assets
+      - name: Check permanent audio storage (read only)
+        run: git ls-remote --exit-code --heads origin audio-assets
 
       - name: Point interface to permanent audio storage
         run: |
@@ -148,6 +134,12 @@ jobs:
                   if s!=t: p.write_text(t,encoding='utf-8')
           if pathlib.Path('site/audio').exists(): shutil.rmtree('site/audio')
           PY
+
+      - name: Verify generated lesson routes
+        run: |
+          test -f site/lesson-4/index.html
+          grep -q 'href="lesson-4/"' site/index.html
+          grep -q 'data-el-global-header' site/lesson-4/index.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
