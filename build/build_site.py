@@ -5,7 +5,7 @@ numbers = [1,2,3] + [int(p.name.split('-')[1]) for p in sources]
 assert 4 in numbers, 'Lesson 4 missing'
 for p in sources:
     assert (p/'index.html').is_file(), p
-labels = {1:'I AM / YOU ARE',2:'HE IS / SHE IS / IT IS',3:'WE ARE / THEY ARE',4:'TO BE + NOT',5:'ВОПРОСЫ С TO BE',6:'WHERE / WHAT / WHO / WHY'}
+labels = {1:'I AM / YOU ARE',2:'HE IS / SHE IS / IT IS',3:'WE ARE / THEY ARE',4:'TO BE + NOT',5:'ВОПРОСЫ С TO BE'}
 catalog = [(n,labels.get(n,'')) for n in numbers]
 shared_script = pathlib.Path('lesson-audio.js').read_text(encoding='utf-8')
 old = "['I AM / YOU ARE','HE IS / SHE IS / IT IS','WE ARE / THEY ARE'].forEach((label,i)=>"
@@ -77,9 +77,9 @@ cards = ''.join(f'<a class="wheel-card" href="lesson-{n}/"><span><em>Урок {n
 wheel_css = '<style>main{container-type:inline-size;overflow:hidden;isolation:isolate}.cover{aspect-ratio:3/4;background:url(menu-clean.jpg) center/100% 100% no-repeat}.cover>a{display:none}.wheel{--row:13.2cqw;position:absolute;z-index:2;top:59.5%;bottom:1%;left:0;right:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 7%;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 76%,transparent)}.wheel::-webkit-scrollbar{display:none}.wheel-card{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:var(--row)!important;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#302b24!important;background:linear-gradient(110deg,#dfcbb0,#e9d8bd,#d7c1a4);border:2px solid #f1e4ce;border-radius:4cqw;padding:1.2cqw 5cqw;scroll-snap-align:center;margin:0 0 1.4cqw;box-shadow:0 3px 6px #343b2855}.wheel-card em{display:inline-block;background:#68734e;color:#fff9eb;padding:1px 2cqw;font-size:3.1cqw;clip-path:polygon(4% 0,95% 0,100% 15%,96% 28%,100% 42%,96% 60%,100% 80%,94% 100%,4% 100%,0 80%,4% 60%,0 40%,4% 20%)}.wheel-card strong{display:block;font-size:4.2cqw;line-height:1.15;margin-top:3px}.wheel-card b{flex:none;border:1.5px solid #302b24;border-radius:50%;width:6.3cqw;height:6.3cqw;display:grid;place-items:center;font-size:5cqw;line-height:1}.wheel-hint{display:none}</style>'
 wheel = '<div class="wheel" aria-label="Выбор урока" tabindex="0">'+cards+'</div><div class="wheel-hint">Прокрути, чтобы выбрать урок</div>'
 root.write_text(root.read_text(encoding='utf-8').replace('</style>', '</style>'+wheel_css,1).replace('</main>',wheel+'</main>')+'<script src="lesson-audio.js"></script>',encoding='utf-8')
-def shared_header(s):
+def shared_header(s, root_link):
     # Replace only a recognizable existing top header, never lesson content.
-    header = '<header data-el-global-header="1" style="position:relative;z-index:50;background:#f7f0e6;color:#243b34;padding:12px 12px 9px;border-bottom:1px solid #ded8cb;box-sizing:border-box;font:14px system-ui"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><strong style="font:bold 22px Georgia,serif">▤ English Logic</strong><span style="font-size:12px;white-space:nowrap">🔥 0 дней　⭐ 0　👤</span></div><nav style="display:flex;gap:4px;flex-wrap:wrap">' + ''.join('<button type="button" style="border:0;border-radius:22px;padding:9px 10px;background:'+('#e4e6cc' if i==0 else 'transparent')+';color:#243b34;font:inherit;cursor:pointer">'+n+'</button>' for i,n in enumerate(['Уроки','Практика','Прогресс','Библиотека']))+'</nav></header>'
+    header = '<header data-el-global-header="1" style="position:relative;z-index:50;background:#f7f0e6;color:#243b34;padding:12px 12px 9px;border-bottom:1px solid #ded8cb;box-sizing:border-box;font:14px system-ui"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><strong style="font:bold 22px Georgia,serif">▤ English Logic</strong><span style="font-size:12px;white-space:nowrap">🔥 0 дней　⭐ 0　👤</span></div><nav style="display:flex;gap:4px;flex-wrap:wrap">' + ''.join('<button type="button" style="border:0;border-radius:22px;padding:9px 10px;background:'+('#e4e6cc' if i==0 else 'transparent')+';color:#243b34;font:inherit;cursor:pointer">'+n+'</button>' for i,n in enumerate(['Уроки','Практика','Прогресс','Библиотека']))+'<a href="'+html.escape(root_link)+'books/" style="position:static;left:auto;top:auto;width:auto;height:auto;display:inline-flex;align-items:center;padding:9px 10px;color:inherit;text-decoration:none">Книги</a></nav></header>'
     pattern = r'<header\b[^>]*>.*?</header\s*>'
     m = re.search(pattern,s,re.I|re.S)
     if m and 'English Logic' in m.group() and not re.search(r'<(?:main|section)\b',m.group(),re.I):
@@ -90,7 +90,13 @@ def shared_header(s):
 for page in pathlib.Path('site').rglob('*.html'):
     source=page.read_text(encoding='utf-8')
     if '<script' in source and '<meta http-equiv="refresh"' not in source:
-        updated=shared_header(source)
+        root_link='../' * len(page.relative_to(pathlib.Path('site')).parts[:-1])
+        updated=shared_header(source,root_link)
+        first=page.relative_to(pathlib.Path('site')).parts[0]
+        lesson_match=re.fullmatch(r'lesson-(\d+)(?:-v\d+)?',first)
+        if lesson_match:
+            books_tag=f'<script src="{root_link}books/books-progress.js" data-lesson="{lesson_match.group(1)}"></script>'
+            updated+=books_tag
         if page == pathlib.Path('site/index.html'):
             updated=re.sub(r'<header data-el-global-header="1".*?</header>', lambda m: m.group().replace('background:#f7f0e6','background:#333c29').replace('color:#243b34','color:#f7f0e6').replace('border-bottom:1px solid #ded8cb','border:0;box-shadow:none').replace('background:#e4e6cc','background:#65794a'), updated, count=1, flags=re.S)
             # Homepage uses a separate navigation-only variant of the shared script.
@@ -103,3 +109,5 @@ for page in pathlib.Path('site').rglob('*.html'):
             shutil.copyfile('playful.mp3','site/playful.mp3')
             updated += "<script id=\"home-music-control\">(()=>{const a=new Audio('playful.mp3');a.loop=true;a.volume=.2;a.preload='auto';const b=document.createElement('button');b.type='button';b.textContent='♫';b.setAttribute('aria-label','Включить музыку');b.style.cssText='border:0;background:transparent;color:inherit;font-size:19px;cursor:pointer;padding:0 4px';document.querySelector('header span').appendChild(b);let wanted=true;function sync(){b.setAttribute('aria-pressed',String(!a.paused));b.setAttribute('aria-label',a.paused?'Включить музыку':'Выключить музыку');b.style.opacity=a.paused?'.55':'1'}async function start(){if(!wanted)return;try{await a.play()}catch(e){}sync()}b.addEventListener('click',()=>{wanted=a.paused;if(wanted)start();else a.pause();sync()});function unlock(e){if(!wanted||!a.paused||e.target.closest('a[href],button[aria-label*=музыку]'))return;start()}document.addEventListener('click',unlock);document.addEventListener('touchend',unlock,{passive:true});document.addEventListener('keydown',unlock);a.autoplay=true;start();document.addEventListener('click',e=>{if(e.target.closest('a[href]')){wanted=false;a.pause()}},true);function stopMusic(){wanted=false;a.pause();a.currentTime=0;sync()}document.addEventListener('click',e=>{const el=e.target.closest('a,button,[role=button]');if(el&&(el.matches('a[href*=lesson-]')||/^Урок\\s*\\d/i.test(el.textContent.trim())))stopMusic()},true);addEventListener('pagehide',stopMusic);document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause()});a.addEventListener('pause',sync);a.addEventListener('play',sync);sync()})();</script>"
         page.write_text(updated,encoding='utf-8')
+
+shutil.copytree('books', 'site/books')
