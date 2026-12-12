@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>English Logic · Урок 6</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2efe3;color:#30382c;font:17px/1.5 system-ui,sans-serif}main{max-width:680px;margin:auto;padding:20px}header{color:#4b613f;font-weight:700;letter-spacing:.08em}article{background:#fffcf1;border-radius:22px;padding:22px;margin-top:12px;box-shadow:0 6px 25px #29302115}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(28px,6vw,42px);margin-bottom:10px}h2{font-size:26px}p{margin:10px 0}.rule{background:#e8efd9;padding:14px;border-radius:14px}button{background:#eae5d7;color:#273426;border:0;border-radius:13px;font:inherit;padding:12px;min-height:44px;cursor:pointer}button:focus-visible{outline:2px solid #345025;outline-offset:3px}button:disabled{opacity:.55;cursor:default}.primary{background:#4b613f;color:#fff;width:100%;margin-top:16px}.options{display:flex;flex-wrap:wrap;gap:8px}.bad{color:#a12727}.good{color:#345c26}.placed{min-height:44px;border-bottom:1px solid #ccd5ba;padding:8px 0;margin-bottom:8px}.nav{display:flex;gap:10px;align-items:center;margin-top:12px}.small{font-size:.87em;color:#53614c}progress{width:100%;accent-color:#577247;height:14px}.scene{font-size:27px}
+.scene-art{display:block;width:100%;height:auto;border-radius:14px;margin:12px 0}.dialogue{list-style:none;padding:0;margin:20px 0}.dialogue li{display:grid;grid-template-columns:1fr auto;align-items:center;padding:9px 0;border-bottom:1px solid #ddd7c3;gap:8px}.dialogue strong,.translation{display:block}.translation{font-size:.92em;color:#53614c}.listen{margin:4px 0;background:#e8efd9;color:#334a2b}.gloss{margin:10px 0}.gloss dt{font-weight:bold}.gloss dd{margin:0 0 5px}
+.word-art{display:block;width:100%;max-width:440px;margin:12px auto;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:16px}
+.word-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.word-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.word-actions .primary{flex:1;min-width:170px;margin:0}
+.word-example{margin:12px 0}
+
+.picture-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.picture-choices button{padding:3px;min-width:0;background:#e8e4d7;border:2px solid transparent}
+.picture-choices button img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
+.picture-choices button.correct{border-color:#40652b;background:#dceace;opacity:1}
+.scene-choice{display:block;width:100%;max-width:245px;aspect-ratio:1/1;object-fit:cover;border-radius:13px;margin:10px auto}
+.full-choices{display:grid;grid-template-columns:1fr;margin-top:8px}.full-choices button{text-align:left}
+
+.study-panels{display:grid;gap:12px}.exercise{border:1px solid #e1dccb;border-radius:16px;padding:14px;min-width:0}
+.exercise h3{margin:0 0 8px;font-size:1.16rem}.exercise-art{width:120px;height:120px;object-fit:cover;border-radius:11px;display:block;margin:4px 0}
+.exercise button{font-size:1rem}.exercise .placed{margin-top:5px}.chapter-label{margin:.65em 0 0;color:#43573a;font-size:1.05rem}
+.speech .speaker{color:#4b613f;font-weight:700;margin:0}.speech .english-line{font-size:1.12rem;margin:.25rem 0}.answer-translation{background:#e8efd9;border-radius:8px;padding:8px 10px}.options[hidden]{display:none}
+ .answer-scene-art{display:block;position:relative;margin:12px 0 0;border-radius:14px;overflow:hidden;background:transparent}
+.answer-scene-art[hidden]{display:none}
+.answer-artwork{display:block;width:100%;height:auto}
+.waiting-for-speckles{opacity:0}
+.speckle-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+.final-reading{line-height:1.75;font-size:1.08rem}
+.final-reading .current-line{background:#d6e5bb;border-radius:.22em;padding:.1em 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.final-reading-result{margin-top:14px}.final-reading-result h3{margin:0}.final-reading-result[hidden],.final-choices .primary[hidden]{display:none}
+.question-guide p:first-child{margin-top:0}.question-guide p:last-child{margin-bottom:0}.question-guide .rule-example{font-weight:700;color:#354b2b;margin-top:3px}
+
+.result-heading{font:600 1rem/1.35 system-ui,sans-serif;margin:1.55rem 0 .25rem;color:#42543b}
+.score-number{font:750 clamp(2.1rem,9vw,3rem)/1.15 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#355029;margin:.3rem 0 .6rem}
+.score-meter{height:16px;border-radius:20px;overflow:hidden;background:#e4e6d7;width:100%;margin-bottom:.55rem}
+.score-fill{display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#78915d,#47613c);transform-origin:left center;transform:scaleX(var(--score-fill));animation:score-grow .75s cubic-bezier(.16,.76,.35,1) both}
+.score-details{color:#53614c;margin:0 0 .25rem;font-size:.95rem}
+@keyframes score-grow{from{transform:scaleX(0)}to{transform:scaleX(var(--score-fill))}}
+@media(prefers-reduced-motion:reduce){.score-fill{animation:none}}
+
+.finish-art-slot{aspect-ratio:1/1}
+.finish-art{margin:0}
+.finish-title{position:absolute;inset:auto 0 0;margin:0;padding:clamp(28px,10vw,70px) 12px clamp(14px,4vw,25px);text-align:center;color:#fff9e9;font-size:clamp(1.65rem,6.8vw,3rem);text-shadow:0 2px 6px #21170d;background:linear-gradient(180deg,transparent 0%,rgba(28,23,11,.82) 100%);transition:opacity .42s ease-out}
+.finish-art .waiting-for-speckles + .finish-title{opacity:0}
+@media(prefers-reduced-motion:reduce){.finish-title{transition:none}}
+</style><main><header>ENGLISH LOGIC · A0</header><p class="small">Урок 6 · WHERE / WHAT / WHO / WHY</p><progress id="progress" max="26" value="0" aria-label="Прогресс"></progress><article class="slide-surface"><div id="card"></div></article><div class="nav"><button id="restart" hidden>Начать заново</button></div></main>
+<script>
+const lesson={"build": [[["Где мы?", "Where are we?", "where", ["are", "we", "Where"]], ["Что это?", "What is that?", "what", ["that", "What", "is"]], ["Кто они?", "Who are they?", "who", ["are", "Who", "they"]]], [["Почему ты устал?", "Why are you tired?", "why", ["tired", "you", "Why", "are"]], ["Где Лео?", "Where is Leo?", "where", ["Where", "Leo", "is"]], ["Почему вы здесь?", "Why are you here?", "why", ["you", "Why", "here", "are"]]]], "chapters": [[["Урок 1 · На рыбалке", [["Брэд", "Are you ready, Leo?", ["Ты устал, Лео?", "Ты готов, Лео?", "Ты дома, Лео?"], 1], ["Лео", "Yes, I am ready.", ["Да, я готов.", "Да, я голоден.", "Нет, я не готов."], 0]]], ["Урок 2 · Улов", [["Рейчел", "Is it big?", ["Это горячее?", "Это маленькое?", "Она большая?"], 2], ["Лео", "Yes. It is a big fish.", ["Да. Это маленькая рыба.", "Да. Это большая рыба.", "Нет. Это не рыба."], 1]]], ["Урок 3 · У гриля", [["Анджелина", "We are happy.", ["Мы счастливы.", "Они счастливы.", "Мы устали."], 0], ["Брэд", "They are full.", ["Мы сыты.", "Они голодны.", "Они сыты."], 2]]]], [["Урок 4 · Пикник", [["Анджелина", "We are not at home. We are at a picnic.", ["Мы дома, а не на пикнике.", "Мы не дома. Мы на пикнике.", "Они не дома. Они на пикнике."], 1], ["Брэд", "I am not hungry.", ["Я не устал.", "Я голоден.", "Я не голоден."], 2]]], ["Урок 5 · Перед велопрогулкой", [["Рейчел", "Are we ready?", ["Мы готовы?", "Они готовы?", "Мы опаздываем?"], 0], ["Лео", "Yes, we are.", ["Да, они готовы.", "Да, мы готовы.", "Нет, мы не готовы."], 1]]], ["Урок 6 · Встреча у развилки", [["Рейчел", "Why are you here?", ["Где вы?", "Кто здесь?", "Почему вы здесь?"], 2], ["Анджелина", "We are here for a bike ride. After all that fish and barbecue!", ["Мы здесь, чтобы покататься на велосипедах. После всей этой рыбы и шашлыков!", "Мы здесь, чтобы пожарить рыбу и шашлыки.", "Они здесь, чтобы покататься на велосипедах после обеда."], 0]]]]]};
+const card=document.querySelector("#card"),progress=document.querySelector("#progress"),restart=document.querySelector("#restart");let idx=-1,done=0,wordIndex=0,wordsSeen=new Set(),wordsReady=false,placed=[],used=[],locked=false;
+const imageData="opening.webp", tracks={"Where are we?": "questions/01.mp3", "We are near the lake.": "questions/02.mp3", "Who are they?": "questions/03.mp3", "They are Brad and Angelina.": "questions/04.mp3", "Hi! Why are you here?": "questions/05.mp3", "We are here for a bike ride. After all that fish and barbecue!": "questions/06.mp3", "What is that?": "questions/07.mp3", "Why are you here?": "questions/08.mp3", "Where is Leo?": "questions/09.mp3", "What is this?": "questions/10.mp3", "Why are you tired?": "questions/11.mp3", "Where are we? We are near the lake.": "questions/12.mp3", "Why are you here? Because we want to ride our bikes.": "questions/13.mp3"};let player;
+const dialogue=[
+["Рейчел","Where are we?","Где мы?"],
+["Лео","We are near the lake.","Мы рядом с озером."],
+["Рейчел","Who are they?","Кто они?"],
+["Лео","They are Brad and Angelina.","Это Брэд и Анджелина."],
+["Рейчел","Hi! Why are you here?","Привет! Почему вы здесь?"],
+["Анджелина","We are here for a bike ride. After all that fish and barbecue!","Мы приехали покататься на велосипедах. После всей этой рыбы и шашлыков!"]
+];
+const words=[
+["Where","где","Where are we?","Где мы?","Рейчел смотрит на карту у развилки."],
+["What","что","What is that?","Что это?","Рейчел показывает на указатель: LEFT — налево, RIGHT — направо."],
+["Who","кто","Who are they?","Кто они?","Брэд и Анджелина машут друзьям."],
+["Why","почему","Why are you tired?","Почему ты устал?","Брэд устал, потому что поднялся в гору на велосипеде."]
+];
+function voice(text,src){
+
+  if(player){player.pause();player=null}
+  if((src||tracks[text]) && typeof Audio==="function"){
+    player=new Audio(src||tracks[text]);
+    player.play().catch(()=>synth(text));return
+  }
+  synth(text)
+}
+function synth(text){
+  if(typeof speechSynthesis==="undefined"||typeof SpeechSynthesisUtterance==="undefined")return;
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u)
+}
+const translationArtwork=[
+ [
+  [
+   ["fishing-question.webp","Брэд с удочкой поворачивается к Лео и спрашивает, готов ли он."],
+   ["fishing.webp","Лео улыбается и показывает, что готов к рыбалке."]
+  ],
+  [
+   ["catch-question.webp","Рейчел наклоняется к воде, пока Лео держит удочку."],
+   ["catch.webp","Лео показывает Рейчел большую рыбу."]
+  ],
+  [
+   ["grill.webp","Рейчел, Лео, Брэд и Анджелина смеются у гриля."],
+   ["grill-full.webp","Брэд показывает на сытых Лео и Рейчел, которые отдыхают на скамейке."]
+  ]
+ ],
+ [
+  [
+   ["picnic.webp","Анджелина открывает корзинку на лесном пикнике."],
+   ["picnic-full.webp","Брэд с улыбкой отказывается от ещё одного шашлыка."]
+  ],
+  [
+   ["bike-ready.webp","Рейчел и Лео проверяют велосипеды перед выездом."],
+   ["bike-start.webp","Лео показывает большой палец, и они с Рейчел начинают велопрогулку."]
+  ],
+  [
+   ["fork-question.webp","Рейчел приветствует Анджелину и спрашивает, зачем они приехали."],
+   ["fork-ride.webp","Анджелина и Брэд едут на велосипедах к озеру."]
+  ]
+ ]
+];
+function revealBySpeckles(art,image){
+ if(typeof window==="undefined"||!(window.requestAnimationFrame)||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext?.("2d");
+ if(!ctx)return;
+ canvas.setAttribute("aria-hidden","true");canvas.className="speckle-layer";
+ image.classList.add("waiting-for-speckles");art.hidden=true;
+ let started=false;
+ const finish=()=>{image.classList.remove("waiting-for-speckles");canvas.remove();art.hidden=false};
+ const start=()=>{
+  if(started)return;started=true;
+  if(!image.naturalWidth||!image.naturalHeight){finish();return}
+  canvas.width=480;canvas.height=Math.round(480*image.naturalHeight/image.naturalWidth);
+  art.append(canvas);
+  const step=9,slots=[];
+  for(let y=0;y<canvas.height;y+=step)for(let x=0;x<canvas.width;x+=step){
+   const scatter=Math.random();slots.push([x,y,scatter<.035?0:.08+scatter*.72,Math.random()*1.5-.75,Math.random()*1.5-.75])
+  }
+  let t0=null;
+  function paint(now){
+   if(!art.isConnected){finish();return}
+   if(t0===null)t0=now;
+   const t=Math.min((now-t0)/2750,1);
+   if(t>=1){finish();return}
+   ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();ctx.beginPath();
+   for(const [x,y,delay,jx,jy] of slots){
+    const l=(t+.012-delay)/.20;
+    if(l<=0)continue;
+    if(l>=1){ctx.rect(x,y,step+.35,step+.35);continue}
+    const r=.55+l*6.4;
+    ctx.moveTo(x+step/2+jx+r,y+step/2+jy);ctx.arc(x+step/2+jx,y+step/2+jy,r,0,2*Math.PI)
+   }
+   ctx.clip();ctx.drawImage(image,0,0,canvas.width,canvas.height);ctx.restore();
+   art.hidden=false;
+   window.requestAnimationFrame(paint)
+  }
+  window.requestAnimationFrame(paint)
+ };
+ image.addEventListener("load",start,{once:true});image.addEventListener("error",finish,{once:true});
+ if(image.complete&&image.naturalWidth)start()
+}
+function showTranslationAnimation(host,slide,chapter,line){
+ const [file,alt]=translationArtwork[slide][chapter][line];
+ const art=document.createElement("figure");art.className="answer-scene answer-scene-art";
+ art.setAttribute("data-scene",[slide,chapter,line].join("-"));
+ const image=document.createElement("img");image.className="answer-artwork";image.width=560;image.height=560;image.alt=alt;
+ art.append(image);host.append(art);
+ revealBySpeckles(art,image);image.src="story/art/"+file;
+}
+
+const add=(tag,str,cls)=>{let e=document.createElement(tag);e.textContent=str;if(cls)e.className=cls;card.append(e);return e};
+const btn=(str,fn,cls)=>{let e=document.createElement("button");e.textContent=str;e.onclick=fn;if(cls)e.className=cls;return e};
+let slideChanging=false;
+function moveSlide(update){
+ if(slideChanging)return;
+ const reduce=typeof window!=="undefined"&&window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+ if(reduce||typeof card.animate!=="function"){update();render();return}
+ slideChanging=true;card.inert=true;
+ const settle=()=>{card.inert=false;slideChanging=false};
+ let out;
+ try{
+  out=card.animate([{opacity:1},{opacity:.35}],{duration:145,easing:"ease-in",fill:"forwards"});
+ }catch(_){settle();update();render();return}
+ const show=()=>{
+  update();render();
+  let incoming;
+  try{
+   incoming=card.animate([{opacity:.35},{opacity:1}],{duration:205,easing:"ease-out"});
+  }catch(_){out.cancel();settle();return}
+  out.cancel();
+  incoming.finished.then(settle,settle)
+ };
+ out.finished.then(show,show)
+}
+
+const wrongAnswers=new Set();
+const finalReading=[["Are you hungry?", ["Ты устал?", "Ты голоден?", "Ты готов?"], 1], ["No, I am not.", ["Нет, не голоден.", "Да, я голоден.", "Нет, он не голоден."], 0], ["It is a big fish.", ["Это маленькая рыба.", "Это не рыба.", "Это большая рыба."], 2], ["We are happy.", ["Они счастливы.", "Мы счастливы.", "Мы устали."], 1], ["Who are they?", ["Кто они?", "Где они?", "Кто ты?"], 0], ["They are Brad and Angelina.", ["Мы Брэд и Анджелина.", "Это Лео и Рейчел.", "Это Брэд и Анджелина."], 2], ["Why are you here?", ["Где вы?", "Почему вы здесь?", "Кто здесь?"], 1], ["We are here for a bike ride.", ["Мы здесь, чтобы покататься на велосипедах.", "Они здесь, чтобы покататься на велосипедах.", "Мы здесь, чтобы поесть."], 0]];
+function showFinalHero(){
+ const hero=add("div","","finish-art-slot");
+ const art=document.createElement("figure");art.className="answer-scene answer-scene-art finish-art";
+ const pic=document.createElement("img");pic.className="answer-artwork";pic.width=680;pic.height=680;
+ pic.alt="Рейчел, Лео, Брэд и Анджелина у озера рядом со своими велосипедами.";
+ const title=document.createElement("h1");title.className="finish-title";title.textContent="Ты молодец!";
+ art.append(pic,title);hero.append(art);revealBySpeckles(art,pic);pic.src="reading/friends-lake.webp";
+}
+function showFinalScore(){
+ const total=Number(progress.max)||26;
+ const first=Math.max(0,Math.min(total,done-wrongAnswers.size));
+ const percent=Math.round(first/total*100);
+ const heading=add("h2","Правильно с первой попытки","result-heading");
+ heading.id="score-label";
+ add("p",percent+"%","score-number");
+ const meter=add("div","","score-meter");meter.setAttribute("role","meter");
+ meter.setAttribute("aria-labelledby","score-label");meter.setAttribute("aria-valuemin","0");meter.setAttribute("aria-valuemax","100");
+ meter.setAttribute("aria-valuenow",String(percent));meter.setAttribute("aria-valuetext",percent+"%, "+first+" из "+total);
+ const fill=document.createElement("span");fill.className="score-fill";fill.setAttribute("style","--score-fill:"+(first/total));
+ meter.append(fill);
+ add("p",first+" из "+total+" заданий","score-details");
+}
+function renderFinalReading(){
+ const rows=finalReading;
+ add("p","Слайд 6 из 6 · Перевод текста","small");
+ add("h2","Встреча с друзьями");
+ add("p","Прочитай весь текст, затем переведи его на русский предложение за предложением.","small");
+ const english=add("p","","rule final-reading");english.lang="en";
+ const englishParts=rows.map(([text],i)=>{const span=document.createElement("span");span.textContent=text+(i===rows.length-1?"":" ");english.append(span);return span});
+ const panel=add("section","","exercise final-choices");
+ const result=add("section","","rule final-reading-result");result.hidden=true;
+ let cursor=0;
+ function renderLine(){
+  panel.replaceChildren();
+  const [sentence,options,correct]=rows[cursor],src="reading/"+(cursor+1)+".mp3";
+  englishParts.forEach((span,i)=>span.className=i===cursor?"current-line":"");
+  const mk=(tag,text,cls)=>{const v=document.createElement(tag);v.textContent=text;if(cls)v.className=cls;panel.append(v);return v};
+  mk("p","Предложение "+(cursor+1)+" из "+rows.length,"small");
+  const line=mk("h3",sentence);line.lang="en";
+  panel.append(btn("🔊 Слушать",()=>voice(sentence,src),"listen"));
+  const group=mk("div","","full-choices options"),response=mk("p","","");response.setAttribute("role","status");
+  const action=btn("Следующее предложение",()=>{if(!finished||cursor===rows.length-1)return;cursor++;renderLine()},"primary");
+  action.hidden=true;
+  let finished=false;
+  for(const [i,opt] of options.entries()){
+   group.append(btn(opt,()=>{
+    if(finished)return;
+    if(i!==correct){wrongAnswers.add("reading:"+cursor);response.textContent="Неверно. Попробуй ещё.";response.className="bad";return}
+    finished=true;done++;progress.value=done;group.hidden=true;
+    response.textContent=opt;response.className="good answer-translation";voice(sentence,src);
+    if(cursor<rows.length-1){action.hidden=false;return}
+    englishParts.forEach(el=>el.className="");
+    result.hidden=false;
+    const h=document.createElement("h3");h.textContent="Весь перевод";
+    const p=document.createElement("p");p.textContent=rows.map(([,r,c])=>r[c]).join(" ");
+    result.append(h,p);
+    showFinalHero();showFinalScore();restart.hidden=false
+   }))
+  }
+  panel.append(action)
+ }
+ renderLine()
+}
+
+function render(){if(typeof window!=="undefined")window.scrollTo(0,0);card.replaceChildren();locked=false;placed=[];used=[];restart.hidden=true;progress.value=done;
+if(idx===-2){
+  const [en,ru,example,translation,alt]=words[wordIndex],slug=en.toLowerCase();
+  wordsSeen.add(wordIndex);
+  add("p","Слайд 1 из 6 · Слово "+(wordIndex+1)+" из "+words.length,"small");
+  const heading=add("div","","word-heading");const title=document.createElement("h1");title.textContent=en+" — "+ru;
+  heading.append(title,btn("🔊 Слово",()=>voice(en,"words/"+slug+".mp3"),"listen"));
+  const pic=add("img","","word-art");pic.src="words/"+slug+".webp";pic.alt=alt;pic.width=512;pic.height=512;
+  const exampleBox=add("div","","rule word-example");const line=document.createElement("strong");line.lang="en";line.textContent=example;
+  const gloss=document.createElement("span");gloss.textContent=translation;gloss.className="translation";
+  exampleBox.append(line,gloss,btn("🔊 Пример",()=>voice(example),"listen"));
+  if(wordIndex===0)add("p","Поставь Where в начало, чтобы спросить «где?».","small");
+  if(wordIndex===3)add("p","Брэд устал, потому что поднялся в гору на велосипеде.","small");
+  const nav=add("div","","word-actions");
+  nav.append(btn("Назад",()=>moveSlide(()=>{if(wordIndex===0)idx=-1;else wordIndex--})));
+  if(wordIndex<words.length-1)nav.append(btn("Следующее слово",()=>moveSlide(()=>{wordIndex++}),"primary"));
+  else{const ready=btn("Я готова к заданиям",()=>{if(wordsSeen.size!==words.length)return;moveSlide(()=>{wordsReady=true;idx=0})},"primary");ready.disabled=wordsSeen.size!==words.length;nav.append(ready)}
+  return
+}
+if(idx>=0&&!wordsReady){idx=-2;wordIndex=0;render();return}
+if(idx<0){add("p","Слайд 1 из 6 · Новые слова","small");add("h1","Вопросы с WHERE, WHAT, WHO и WHY");const picture=add("img","","scene-art");picture.src=imageData;picture.width=1536;picture.height=1024;picture.alt="Рейчел и Лео встречают Брэда и Анджелину с велосипедами у лесной развилки.";
+add("p","У развилки Рейчел и Лео встречают Брэда и Анджелину. Друзья тоже выбрались на велопрогулку после рыбы и шашлыков.");
+add("h2","Встреча у развилки");
+const list=add("ul","","dialogue");
+for(const [name,en,ru] of dialogue){const li=document.createElement("li"),lines=document.createElement("div"),n=document.createElement("strong"),english=document.createElement("span"),translation=document.createElement("span");n.textContent=name;english.textContent=en;english.lang="en";translation.textContent=ru;translation.className="translation";lines.append(n,english,translation);const b=btn("🔊",()=>voice(en),"listen");b.setAttribute("aria-label","Прослушать: "+en);li.append(lines,b);list.append(li)}
+add("h2","Как задать вопрос");
+const ruleBox=add("div","","rule question-guide");
+function ruleLine(text,language,cls){const node=document.createElement("p");node.textContent=text;node.lang=language;if(cls)node.className=cls;ruleBox.append(node)}
+ruleLine("По-русски мы говорим «Где мы?». В английском между Where («где») и we («мы») ставим are.","ru");
+ruleLine("Where are we?","en","rule-example");
+ruleLine("В прошлом уроке было Are you tired? («Ты устал?»). Хочешь узнать причину? Поставь Why («почему») в начало. Остальные слова остаются на месте.","ru");
+ruleLine("Why are you tired?","en","rule-example");
+ruleLine("Так же: What is that? («Что это?») и Who are they? («Кто они?»).","ru","small");
+add("p","Сначала познакомься с четырьмя новыми словами. Здесь не нужно ничего угадывать.","rule");
+card.append(btn("Выучить новые слова",()=>moveSlide(()=>{wordIndex=0;idx=-2}),"primary"));return}
+if(idx===4){renderFinalReading();return}
+add("p","Слайд "+(idx+2)+" из 6","small");
+const panels=add("div","","study-panels");
+const next=btn(idx===3?"К финальному тексту":"Далее",()=>{if(solved.size!==required)return;moveSlide(()=>{idx++})},"primary");
+const solved=new Set();
+let required=0;
+function inside(root,tag,text="",cls=""){const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;root.append(el);return el}
+function completed(key){if(solved.has(key))return false;solved.add(key);done++;progress.value=done;next.disabled=solved.size!==required;return true}
+if(idx<2){
+ const data=lesson.build[idx]; required=data.length;
+ addHeadingBeforePanels("Собери вопрос");
+ const hint=add("p",idx===0?"Прочитай подсказку и нажми на слова в правильном порядке.":"Собери ещё три вопроса. По переводу реши, с какого слова начать.","small");
+ card.insertBefore(hint,panels);
+ for(const [id,[ru,en,slug,chips]] of data.entries()){
+  const box=inside(panels,"section","","exercise");
+  inside(box,"h3",ru);
+  const img=inside(box,"img","","exercise-art");
+  img.src="words/"+slug+".webp";img.width=512;img.height=512;img.alt=words.find(([w])=>w.toLowerCase()===slug)[4];
+  const line=inside(box,"p","Нажимай на слова по порядку.","placed");
+  const group=inside(box,"div","","options");
+  const feedback=inside(box,"p","");feedback.setAttribute("role","status");
+  const selected=[];
+  const controls=inside(box,"div","","word-actions");
+  const clear=btn("Сбросить",()=>{
+   selected.length=0;line.textContent="Нажимай на слова по порядку.";feedback.textContent="";
+   group.querySelectorAll("button").forEach(b=>b.disabled=false);clear.disabled=true
+  });
+  clear.disabled=true;controls.append(clear);
+  for(const chip of chips){
+   const b=btn(chip,()=>{
+    if(solved.has(id)||b.disabled)return;
+    selected.push(chip);b.disabled=true;clear.disabled=false;
+    line.textContent=selected.join(" ")+(selected.length===chips.length?"?":"");
+    if(selected.length!==chips.length)return;
+    if(line.textContent!==en){wrongAnswers.add("build:"+idx+":"+id);feedback.textContent="Неверно. Попробуй переставить слова.";feedback.className="bad";return}
+    if(!completed(id))return;
+    feedback.textContent="Правильно!";feedback.className="good";clear.hidden=true;
+    controls.append(btn("🔊 Повторить",()=>voice(en),"listen"));voice(en);
+   });b.lang="en";group.append(b)
+  }
+ }
+}else{
+ const groups=lesson.chapters[idx-2]; required=groups.reduce((n,[,rows])=>n+rows.length,0);
+ addHeadingBeforePanels(idx===2?"Переведи разговор · Часть 1":"Переведи разговор · Часть 2");
+ const hint=add("p","Прочитай реплику и выбери, что герой сказал по-русски. Перевод останется под репликой.","small");
+ card.insertBefore(hint,panels);
+ for(const [j,[section,rows]] of groups.entries()){
+  inside(panels,"h3",section,"chapter-label");
+  for(const [k,[name,en,options,correct]] of rows.entries()){
+   const id=j+"-"+k,src="story/"+(idx-2)+"-"+id+".mp3";
+   const box=inside(panels,"section","","exercise speech");
+   inside(box,"p",name,"speaker");
+   const english=inside(box,"p",en,"english-line");english.lang="en";
+   box.append(btn("🔊 Слушать",()=>voice(en,src),"listen"));
+   const group=inside(box,"div","","full-choices options");
+   const out=inside(box,"p","");out.setAttribute("role","status");
+   for(const [i,option] of options.entries())group.append(btn(option,()=>{
+    if(solved.has(id))return;
+    if(i!==correct){wrongAnswers.add("translation:"+idx+":"+id);out.textContent="Неверно. Попробуй ещё.";out.className="bad";return}
+    if(!completed(id))return;
+    out.textContent=option;out.className="good answer-translation";group.hidden=true;voice(en,src);showTranslationAnimation(box,idx-2,j,k);
+   }));
+  }
+ }
+}
+function addHeadingBeforePanels(label){
+ const h=document.createElement("h2");h.textContent=label;card.insertBefore(h,panels)
+}
+next.disabled=true;card.append(next)}
+restart.onclick=()=>moveSlide(()=>{idx=-1;done=0;wrongAnswers.clear();wordIndex=0;wordsSeen.clear();wordsReady=false});render();
+</script></html>
