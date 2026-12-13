@@ -76,7 +76,7 @@ root=pathlib.Path('site/index.html')
 cards = ''.join(f'<a class="wheel-card" href="lesson-{n}/"><span><em>Урок {n}</em><strong>{html.escape(labels.get(n,""))}</strong></span><b aria-hidden="true">›</b></a>' for n in numbers)
 wheel_css = """<style>
 main{container-type:inline-size;overflow:hidden;isolation:isolate;background:#333c29}
-.cover{position:relative;aspect-ratio:3/4;background:url(menu-clean.jpg) center/100% 100% no-repeat;margin-bottom:8cqw}
+.cover{position:relative;aspect-ratio:3/4;background:url(menu-clean.jpg) center/100% 100% no-repeat;margin-bottom:8cqw;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 85%,rgba(0,0,0,.85) 89%,rgba(0,0,0,.49) 93%,rgba(0,0,0,.14) 96%,transparent 98%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 85%,rgba(0,0,0,.85) 89%,rgba(0,0,0,.49) 93%,rgba(0,0,0,.14) 96%,transparent 98%,transparent 100%)}
 .cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#333c29 0%,transparent 5%,transparent 95%,#333c29 100%),linear-gradient(180deg,#333c29 0%,transparent 4%,transparent 80%,#333c29 100%)}
 .cover>a{display:none}
 .wheel-window{position:absolute;z-index:2;top:79.33cqw;bottom:1%;left:0;right:0;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.24) 3%,rgba(0,0,0,.8) 8%,#000 13%,#000 85%,rgba(0,0,0,.76) 91%,rgba(0,0,0,.21) 97%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.24) 3%,rgba(0,0,0,.8) 8%,#000 13%,#000 85%,rgba(0,0,0,.76) 91%,rgba(0,0,0,.21) 97%,transparent 100%)}
