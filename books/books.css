@@ -17,3 +17,5 @@ h1,h2,h3{line-height:1.16}h1{font:700 clamp(2rem,7vw,3rem)/1.08 Georgia,serif;ma
 .back{display:inline-block;color:#415237;margin:0 0 12px}.story-art{width:min(100%,490px);height:auto;display:block;margin:14px auto;border-radius:13px}
 .story{font:1.16rem/1.7 Georgia,serif}.pager{display:flex;gap:9px;flex-wrap:wrap}.secondary{background:var(--light);color:#354832}
 [hidden]{display:none!important}:focus-visible{outline:2px solid #5b733c;outline-offset:3px}
+
+.illustrated-lines{display:grid;gap:14px;margin:14px 0 18px}.line-card{margin:0;border:1px solid #e1dbc8;border-radius:16px;overflow:hidden;background:#f7f2e7}.line-card figcaption{padding:10px 12px;font:700 clamp(1.05rem,3.8vw,1.35rem)/1.45 Georgia,serif}.line-art{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
