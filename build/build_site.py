@@ -79,7 +79,11 @@ main{container-type:inline-size;overflow:hidden;isolation:isolate;background:#33
 .cover{position:relative;aspect-ratio:3/4;background:url(menu-clean.jpg) center/100% 100% no-repeat;margin-bottom:8cqw}
 .cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#333c29 0%,transparent 5%,transparent 95%,#333c29 100%),linear-gradient(180deg,#333c29 0%,transparent 4%,transparent 80%,#333c29 100%)}
 .cover>a{display:none}
-.wheel{--row:13.2cqw;position:absolute;z-index:2;top:79.33cqw;bottom:1%;left:0;right:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 8.2%}
+.wheel-window{position:absolute;z-index:2;top:79.33cqw;bottom:1%;left:0;right:0;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.24) 3%,rgba(0,0,0,.8) 8%,#000 13%,#000 85%,rgba(0,0,0,.76) 91%,rgba(0,0,0,.21) 97%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.24) 3%,rgba(0,0,0,.8) 8%,#000 13%,#000 85%,rgba(0,0,0,.76) 91%,rgba(0,0,0,.21) 97%,transparent 100%)}
+.wheel{--row:13.2cqw;position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scroll-padding-block:5.7cqw 6.4cqw;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:5.7cqw 8.2% 6.4cqw}
+.wheel-window::before,.wheel-window::after{content:"";position:absolute;z-index:1;left:0;right:0;pointer-events:none;-webkit-backdrop-filter:blur(clamp(2px,.55cqw,5px));backdrop-filter:blur(clamp(2px,.55cqw,5px))}
+.wheel-window::before{top:0;height:6.5cqw;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+.wheel-window::after{bottom:0;height:7.8cqw;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
 .wheel::-webkit-scrollbar{display:none}
 .wheel-card{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:var(--row)!important;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#29281f!important;background:linear-gradient(145deg,rgba(239,225,199,.96),rgba(224,205,172,.93));border:0;border-radius:3cqw;padding:1.15cqw 4cqw;scroll-snap-align:start;margin:0 0 1.4cqw;box-shadow:none}
 .wheel-card em{display:block;color:#465637;font-style:normal;font-weight:500;font-size:3.1cqw;line-height:1.15}
@@ -88,7 +92,7 @@ main{container-type:inline-size;overflow:hidden;isolation:isolate;background:#33
 .wheel-card:focus-visible{outline:2px solid #fff4e2;outline-offset:-3px}
 .wheel-hint{display:none}
 </style>"""
-wheel = '<div class="wheel" aria-label="Выбор урока" tabindex="0">'+cards+'</div><div class="wheel-hint">Прокрути, чтобы выбрать урок</div>'
+wheel = '<div class="wheel-window"><div class="wheel" role="region" aria-label="Выбор урока" tabindex="0">'+cards+'</div></div><div class="wheel-hint">Прокрути, чтобы выбрать урок</div>'
 root.write_text(root.read_text(encoding='utf-8').replace('</style>', '</style>'+wheel_css,1).replace('</main>',wheel+'</main>')+'<script src="lesson-audio.js"></script>',encoding='utf-8')
 def shared_header(s, root_link):
     # Replace only a recognizable existing top header, never lesson content.
