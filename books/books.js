@@ -68,31 +68,65 @@
  if(!book){node("h1","Книга не найдена");link("Вернуться к книгам","./");return}
  if(level<book.min){node("h1","Сказка пока закрыта");node("p","Открой урок 5 хотя бы один раз в этом браузере.");link("Открыть урок 5","../lesson-5/");return}
  document.title=book.title+" · English Logic";
- const bookmark="english-logic:reading-page:"+id;
- let part=0;try{part=Math.min(Math.max(0,parseInt(localStorage.getItem(bookmark),10)||0),book.parts.length-1)}catch(_){}
- const jump=n=>{part=n;try{localStorage.setItem(bookmark,String(part))}catch(_){}render();window.scrollTo(0,0)};
- function render(){
-  reader.replaceChildren();
-  const chapter=book.parts[part];
-  const title=node("h1",book.title);title.lang="en";
-  node("p","Страница "+(part+1)+" из "+book.parts.length,"tag");
-  const story=node("div","","story");story.lang="en";
-  if(chapter.scenes?.length===chapter.text.length){
-   story.classList.add("illustrated-lines");
-   chapter.text.forEach((line,i)=>{
-    const card=node("figure","","line-card",story);
-    node("figcaption",line,"",card);
-    const img=node("img","","line-art",card);
-    img.src="art/"+chapter.art.replace(/\.webp$/,"")+"-line-"+(i+1)+".webp";
-    img.alt=chapter.scenes[i];img.width=480;img.height=480;img.loading=i===0?"eager":"lazy";img.decoding="async";
-   });
-  }else{
-   const img=node("img","","story-art",story);img.src="art/"+chapter.art;img.alt=chapter.alt;img.width=560;img.height=560;
-   for(const line of chapter.text)node("p",line,"",story);
+ const pages=book.parts.flatMap(chapter=>chapter.text.map((line,i)=>({
+  line, image:chapter.scenes?.[i]?chapter.art.replace(/\.webp$/,"")+"-line-"+(i+1)+".webp":chapter.art,
+  alt:chapter.scenes?.[i]??chapter.alt
+ })));
+ const bookmark="english-logic:reading-leaf:"+id;
+ let current=0;try{
+  const saved=localStorage.getItem(bookmark);
+  if(saved!=null)current=Math.max(0,Math.min(pages.length-1,Number.parseInt(saved,10)||0));
+ }catch(_){}
+ const title=node("h1",book.title);title.lang="en";title.className="book-title";
+ const hint=node("p","Листай свайпом или стрелками","leaf-hint");
+ const sheet=node("div","","leaf-frame");
+ const leaf=node("figure","","book-leaf",sheet);leaf.lang="en";
+ const pic=node("img","","leaf-art",leaf);pic.width=480;pic.height=480;pic.draggable=false;
+ const text=node("figcaption","","leaf-text",leaf);
+ const nav=node("nav","","leaf-controls");nav.setAttribute("aria-label","Страницы сказки");
+ const prev=node("button","←","read leaf-button",nav);
+ const status=node("p","","leaf-number",nav);status.setAttribute("role","status");
+ const next=node("button","→","read leaf-button",nav);
+ prev.type=next.type="button";prev.setAttribute("aria-label","Предыдущая страница");next.setAttribute("aria-label","Следующая страница");
+ const end=link("К списку книг","./");end.classList.add("leaf-end");
+ const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let turn;
+ function render(dir=0){
+  const page=pages[current];pic.src="art/"+page.image;pic.alt=page.alt;text.textContent=page.line;
+  status.textContent="Страница "+(current+1)+" из "+pages.length;
+  prev.disabled=current===0;next.disabled=current===pages.length-1;end.hidden=!next.disabled;
+  if(turn)turn.cancel();
+  if(dir&&!reduce()&&typeof leaf.animate==="function"){
+   turn=leaf.animate([{transform:"perspective(1000px) rotateY("+(dir*8)+"deg) translateX("+(dir*11)+"px)",opacity:.70},{transform:"none",opacity:1}],{duration:270,easing:"ease-out"});
   }
-  const pager=node("div","","pager");if(part>0)node("button","Назад","read secondary",pager).onclick=()=>jump(part-1);
-  if(part+1<book.parts.length)node("button","Следующая страница","read",pager).onclick=()=>jump(part+1);
-  else link("К другим книгам","./",pager);
+  const adjacent=pages[current+1]||pages[current-1];
+  if(adjacent&&typeof Image==="function"){const preload=new Image();preload.src="art/"+adjacent.image;}
  }
+ function move(dir){
+  if(current+dir<0||current+dir>=pages.length)return;
+  current+=dir;try{localStorage.setItem(bookmark,String(current))}catch(_){}
+  render(dir);
+ }
+ prev.onclick=()=>move(-1);next.onclick=()=>move(1);
+ document.addEventListener("keydown",event=>{
+  if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target?.closest?.("input,textarea,select,[contenteditable=true]"))return;
+  if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+   event.preventDefault();move(event.key==="ArrowLeft"?-1:1);
+  }
+ });
+ let touch=null;
+ sheet.addEventListener("touchstart",event=>{
+  const finger=event.touches[0];touch=event.touches.length===1?{id:finger.identifier,x:finger.clientX,y:finger.clientY}:null;
+ },{passive:true});
+ sheet.addEventListener("touchcancel",()=>{touch=null},{passive:true});
+ sheet.addEventListener("touchend",event=>{
+  if(!touch)return;
+  const finger=Array.from(event.changedTouches).find(x=>x.identifier===touch.id);
+  if(finger){
+   const dx=finger.clientX-touch.x, dy=finger.clientY-touch.y;
+   if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.45)move(dx<0?1:-1);
+  }
+  touch=null;
+ },{passive:true});
  render();
 })();

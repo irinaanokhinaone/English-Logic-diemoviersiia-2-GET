@@ -18,4 +18,15 @@ h1,h2,h3{line-height:1.16}h1{font:700 clamp(2rem,7vw,3rem)/1.08 Georgia,serif;ma
 .story{font:1.16rem/1.7 Georgia,serif}.pager{display:flex;gap:9px;flex-wrap:wrap}.secondary{background:var(--light);color:#354832}
 [hidden]{display:none!important}:focus-visible{outline:2px solid #5b733c;outline-offset:3px}
 
-.illustrated-lines{display:grid;gap:14px;margin:14px 0 18px}.line-card{margin:0;border:1px solid #e1dbc8;border-radius:16px;overflow:hidden;background:#f7f2e7}.line-card figcaption{padding:10px 12px;font:700 clamp(1.05rem,3.8vw,1.35rem)/1.45 Georgia,serif}.line-art{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.book-title{font-size:clamp(1.48rem,5.7vw,2.2rem);text-align:center;margin:0 0 2px}
+.leaf-hint{text-align:center;color:#56624f;font-size:.81rem;margin:0 0 10px}
+.leaf-frame{touch-action:pan-y pinch-zoom;position:relative;padding:0 4px 4px 0}
+.book-leaf{margin:0;min-width:0;background:#fff9ed;border:1px solid #dfd4ba;border-radius:4px 15px 15px 4px;box-shadow:3px 4px #ebe3cf,5px 6px #ded4ba;overflow:hidden;padding:clamp(8px,2.5vw,16px);text-align:center;transform-origin:left center}
+.leaf-art{display:block;width:100%;height:auto;max-height:min(46vh,440px);aspect-ratio:1;object-fit:contain;user-select:none;-webkit-user-drag:none;margin:auto}
+.leaf-text{font:700 clamp(1.05rem,3.8vw,1.42rem)/1.4 Georgia,serif;padding:10px 0 2px;min-height:3.2em;display:grid;place-content:center}
+.leaf-controls{margin-top:12px;display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center}
+.leaf-button{justify-content:center;padding:0;font-size:1.55rem}
+.leaf-button:disabled{background:#e8e8d9;color:#586351;cursor:default}
+.leaf-number{text-align:center;margin:0;color:#465542;font-size:.89rem;font-variant-numeric:tabular-nums}
+.leaf-end{display:flex;width:max-content;margin:11px auto 0}
+@media(max-width:440px){main.reading{padding:10px}.reader{padding:11px}.back{margin-bottom:6px}}
