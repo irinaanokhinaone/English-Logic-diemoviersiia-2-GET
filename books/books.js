@@ -14,14 +14,16 @@
   ]},
   light:{title:"A Little Light in Prostokvashino",min:1,parts:[
    {art:"prostokvashino-1.webp",alt:"Uncle Fyodor holds a lantern while Matroskin and Sharik look at the bridge.",text:[
-    "Uncle Fyodor, Matroskin and Sharik are on a path in the forest. The sun is low, and the path is dark.",
-    "“Where are we?” asks Sharik. “We are near the stream,” says Matroskin.",
-    "“Why are you afraid?” asks Uncle Fyodor. “Because I cannot see the bridge,” says Sharik. Uncle Fyodor holds up his little lantern."
+    "It is dark.",
+    "“Where are we?” asks Sharik.",
+    "“We are near the bridge,” says Matroskin.",
+    "“Are you ready?” asks Uncle Fyodor. “Yes, we are!”"
    ]},
    {art:"prostokvashino-2.webp",alt:"Uncle Fyodor, Matroskin and Sharik stand at the door of their cottage.",text:[
-    "In the warm light, they can see a wooden bridge. “Are you ready?” asks Matroskin. “Yes, I am,” says Sharik.",
-    "They walk across together. The water is quiet below them. On the other side, they see their little house.",
-    "“What is that?” asks Sharik. “It is our house,” says Uncle Fyodor. “We are home!”"
+    "“What is that?” asks Sharik.",
+    "“It is our house!” says Uncle Fyodor.",
+    "The light is warm.",
+    "They are at home. They are happy."
    ]}
   ]
  }};
