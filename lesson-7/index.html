@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Когда не нужны am, is, are · English Logic</title>
+<meta name="description" content="Урок 7: сравниваем фразы с to be и с обычным глаголом в интерактивной сцене.">
+<link rel="stylesheet" href="style.css?v=18"><script defer src="scene.js?v=18"></script>
+</head><body class="lesson-light">
+<header><div class="brand">English Logic</div><div class="meta">УРОК 7 · A0</div></header>
+<main>
+ <div id="rules" class="rules">
+  <section id="rule-one" class="rules rule-page" aria-labelledby="rule-title-one">
+   <p class="rule-step">Слайд 1 из 6</p>
+   <h1 id="rule-title-one" tabindex="-1">Когда нужны <span lang="en">am, is, are</span></h1>
+   <p>По-русски мы говорим «Я готов» и «Она дома». Отдельного глагола в этих фразах нет. По-английски на его месте нужна одна из форм <b lang="en">to be</b>:</p>
+   <dl class="rule-examples">
+    <div><dt>Как себя чувствую?</dt><dd><span lang="en">I <mark>am</mark> ready.</span> — Я готов.</dd></div>
+    <div><dt>Где она?</dt><dd><span lang="en">She <mark>is</mark> at home.</span> — Она дома.</dd></div>
+    <div><dt>Кто они?</dt><dd><span lang="en">They <mark>are</mark> friends.</span> — Они друзья.</dd></div>
+   </dl>
+   <p class="rule-key" lang="en">I <b>am</b> · he / she / it <b>is</b> · you / we / they <b>are</b></p>
+   <figure class="rule-circle"><img src="art/rachel-is.webp" width="600" height="600" alt="Рейчел готова. Пишем is: She is ready. Is связывает «она» и «готова»."></figure>
+   <div class="rule-nav"><button id="rule-next" type="button" class="rule-btn">Когда они не нужны</button></div>
+  </section>
+  <section id="rule-two" class="rules rule-page" aria-labelledby="rule-title-two" hidden>
+   <p class="rule-step">Слайд 2 из 6</p>
+   <h1 id="rule-title-two" tabindex="-1">Когда <span lang="en">am, is, are</span> не нужны</h1>
+   <p>Посмотри, есть ли в русском предложении глагол: «катаюсь», «люблю», «вижу». Когда говорим о привычке или о том, что обычно верно, в английском этот глагол идёт после <i lang="en">I, you, he, she…</i> Формы <i lang="en">am, is, are</i> перед ним не ставим.</p>
+   <dl class="rule-examples">
+    <div><dt lang="en">I <mark>ride</mark> my bike.</dt><dd>Я катаюсь на велосипеде.</dd></div>
+    <div><dt lang="en">We <mark>like</mark> music.</dt><dd>Мы любим музыку.</dd></div>
+    <div><dt lang="en">She <mark>rides</mark> her bike.</dt><dd>Она катается на велосипеде. С <i lang="en">she</i> здесь меняется сам глагол: <i lang="en">ride → rides</i>.</dd></div>
+   </dl>
+   <p class="rule-key"><del lang="en">I am ride my bike.</del> → <b lang="en">I ride my bike.</b> Глагола <i lang="en">ride</i> достаточно.</p>
+   <details class="rule-note"><summary>А почему бывает <span lang="en">I am riding</span>?</summary><p><i lang="en">I ride my bike</i> — катаюсь вообще. <i lang="en">I am riding my bike</i> — еду прямо сейчас. Это другая конструкция: <i lang="en">am</i> + глагол на <i lang="en">-ing</i>. Разберём её позже.</p></details>
+   <figure class="rule-circle"><img src="art/rachel-no-is.webp" width="600" height="600" alt="Рейчел слушает музыку. Не пишем is: She likes music. Likes уже значит «любит»."></figure>
+   <div class="rule-nav"><button id="rule-back" type="button" class="rule-btn quiet">Назад</button><button id="rule-start" type="button" class="rule-btn">Оживить сцену</button></div>
+  </section>
+ </div>
+ <section id="game" aria-labelledby="scene-title" hidden>
+  <section class="opening scene-opening"><p class="rule-step">Слайд 3 из 6</p><h2 id="scene-title" tabindex="-1">У развилки</h2></section>
+ <div class="stage" id="stage" data-scene="park">
+  <img class="art" data-art="park" src="art/park.webp" alt="Рейчел, Лео, Брэд и Анджелина остановились с велосипедами у развилки в осеннем парке." fetchpriority="high">
+  <div id="spots" class="spots" aria-label="Герои и предметы в сцене"></div>
+ </div>
+ <section class="interaction" id="play" aria-labelledby="guide">
+  <p class="guide" id="guide" role="status"></p>
+  <div id="dialogue" class="dialogue" hidden>
+   <div><p id="speaker" class="eyebrow"></p><p id="phrase" class="phrase" lang="en"></p></div>
+   <button id="listen" type="button" class="small" aria-label="Повторить реплику">🔊</button>
+   <p id="ru" class="inline-translation" lang="ru" aria-live="polite" hidden></p>
+  </div>
+ </section>
+ <aside class="scene-notes" id="scene-notes" aria-labelledby="scene-notes-title">
+  <h2 id="scene-notes-title">Почему здесь <span lang="en">am</span>, а там нет?</h2>
+  <p>Смотри на слово после «я».</p>
+  <p><b>Я дома.</b> «Дома» говорит где, но не говорит, что я делаю. По-русски этого достаточно, а по-английски нужен глагол: <span lang="en">I <mark>am</mark> at home.</span> Здесь <i lang="en">am</i> передаёт смысл «нахожусь»: «Я нахожусь дома».</p>
+  <p><b>Я катаюсь.</b> Тут глагол уже есть: «катаюсь» = <i lang="en">ride</i>. Поэтому <span lang="en">I <mark>ride</mark> my bike.</span> Если добавить <i lang="en">am</i>, получится примерно «Я нахожусь катаюсь».</p>
+  <p>В этих двух фразах место глагола занимает либо <b lang="en">am</b> («нахожусь»), либо <b lang="en">ride</b> («катаюсь»).</p>
+ </aside>
+  <div class="rule-nav scene-next"><button type="button" class="rule-btn" id="to-practice">Далее</button></div>
+ </section>
+ <section id="practice" class="rules rule-page practice-page" aria-labelledby="practice-title" hidden>
+  <p class="rule-step">Слайд 4 из 6</p>
+  <h2 id="practice-title" tabindex="-1">Вставь слово</h2>
+  <p>Выбери одно слово. После правильного ответа появится картинка и прозвучит вся фраза.</p>
+  <p class="practice-progress" id="practice-progress" role="status">0 из 5</p>
+  <div id="exercises" class="exercises"></div>
+  <div class="rule-nav"><button type="button" id="to-ride" class="rule-btn" disabled>Поехать домой</button></div>
+ </section>
+ <section id="ride" class="rules rule-page ride-page" aria-labelledby="ride-title" hidden>
+  <p class="rule-step">Слайд 5 из 6</p>
+  <h2 id="ride-title" tabindex="-1">По дороге домой</h2>
+  <p>Лео и Рейчел едут домой. Кот выглядывает из корзины велосипеда.</p>
+  <figure class="ride-art"><img src="art/ride-basket.webp" width="510" height="510" loading="lazy" decoding="async" alt="Лео и Рейчел едут на велосипедах. Рыжий кот сидит в корзине на руле велосипеда Лео.">
+   <figcaption><button id="basket" type="button" class="small" aria-label="Послушать слово basket"><span lang="en" data-word="basket" data-ru="корзина">basket</span> — корзина 🔊</button></figcaption>
+  </figure>
+  <h3 class="ride-label">Разговор по дороге</h3>
+  <div id="ride-lines" class="ride-lines"></div>
+  <div class="rule-nav"><button type="button" class="rule-btn" id="ride-next" hidden>Следующая реплика</button></div>
+  <div class="rule-nav scene-next"><button type="button" class="rule-btn" id="to-kitchen">Далее</button></div>
+ </section>
+ <section id="kitchen" class="rules rule-page ride-page" aria-labelledby="kitchen-title" hidden>
+  <p class="rule-step">Слайд 6 из 6</p>
+  <h2 id="kitchen-title" tabindex="-1">Дома</h2>
+  <figure class="ride-art"><img src="art/cat-kitchen.webp" width="1000" height="1000" decoding="async" alt="Рыжий кот с пушистым хвостом встал на табурет у кастрюли с едой и хитро оглянулся через плечо."></figure>
+  <section class="picture-description" aria-labelledby="picture-title">
+   <h3 id="picture-title">Опиши картинку по-английски</h3>
+   <h4>Сначала посмотри на слова</h4>
+   <dl class="picture-vocab">
+    <div><dt lang="en" data-word="the cat" data-ru="кот">the cat</dt><dd>кот</dd></div>
+    <div><dt lang="en" data-word="he" data-ru="он">he</dt><dd>он</dd></div>
+    <div><dt lang="en" data-word="is" data-ru="здесь: «находится»">is</dt><dd>здесь: «находится»</dd></div>
+    <div><dt lang="en" data-word="in" data-ru="в">in</dt><dd>в</dd></div>
+    <div><dt lang="en" data-word="the kitchen" data-ru="кухня">the kitchen</dt><dd>кухня</dd></div>
+    <div><dt lang="en" data-word="on" data-ru="на">on</dt><dd>на</dd></div>
+    <div><dt lang="en" data-word="a stool" data-ru="табурет">a stool</dt><dd>табурет</dd></div>
+    <div><dt lang="en" data-word="sees" data-ru="видит">sees</dt><dd>видит</dd></div>
+    <div><dt lang="en" data-word="a pot" data-ru="кастрюля">a pot</dt><dd>кастрюля</dd></div>
+    <div><dt lang="en" data-word="wants" data-ru="хочет">wants</dt><dd>хочет</dd></div>
+    <div><dt lang="en" data-word="food" data-ru="еда">food</dt><dd>еда</dd></div>
+   </dl>
+   <p><strong>Подсказка:</strong> говорим, <strong>где</strong> кот, — нужно <b lang="en">is</b>. Говорим, что он <strong>видит</strong> или <strong>хочет</strong>, — глагол уже есть: <b lang="en">sees</b> или <b lang="en">wants</b>. С ними <b lang="en">is</b> не ставим.</p>
+   <h4>Теперь собери четыре предложения</h4>
+   <p>Нажимай на слова в нужном порядке. Слова вроде <b lang="en">a pot</b> идут одной кнопкой.</p>
+   <div id="describe-tasks" class="exercises"></div>
+   <div id="describe-complete" class="picture-complete" hidden>
+    <h4>Вот что получилось</h4>
+    <p id="describe-text" lang="en" tabindex="-1"></p>
+   </div>
+  </section>
+  <section class="lesson-score" aria-labelledby="lesson-score-title">
+   <div class="lesson-score-heading"><h3 id="lesson-score-title">Правильные ответы за урок</h3><span id="lesson-score-percent">0%</span></div>
+   <progress class="lesson-score-bar" id="lesson-score-bar" aria-labelledby="lesson-score-title" max="9" value="0"></progress>
+   <p class="lesson-score-count" id="lesson-score-count" role="status">0 из 9</p>
+  </section>
+ </section>
+</main>
+<footer>English Logic · Урок 7 · <a href="../">Все уроки</a></footer>
+</body></html>
