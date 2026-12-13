@@ -79,7 +79,7 @@ wheel = '<div class="wheel" aria-label="Выбор урока" tabindex="0">'+ca
 root.write_text(root.read_text(encoding='utf-8').replace('</style>', '</style>'+wheel_css,1).replace('</main>',wheel+'</main>')+'<script src="lesson-audio.js"></script>',encoding='utf-8')
 def shared_header(s, root_link):
     # Replace only a recognizable existing top header, never lesson content.
-    header = '<header data-el-global-header="1" style="position:relative;z-index:50;background:#f7f0e6;color:#243b34;padding:12px 12px 9px;border-bottom:1px solid #ded8cb;box-sizing:border-box;font:14px system-ui"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><strong style="font:bold 22px Georgia,serif">▤ English Logic</strong><span style="font-size:12px;white-space:nowrap">🔥 0 дней　⭐ 0　👤</span></div><nav style="display:flex;gap:4px;flex-wrap:wrap">' + ''.join('<button type="button" style="border:0;border-radius:22px;padding:9px 10px;background:'+('#e4e6cc' if i==0 else 'transparent')+';color:#243b34;font:inherit;cursor:pointer">'+n+'</button>' for i,n in enumerate(['Уроки','Практика','Прогресс','Библиотека']))+'<a href="'+html.escape(root_link)+'books/" style="position:static;left:auto;top:auto;width:auto;height:auto;display:inline-flex;align-items:center;padding:9px 10px;color:inherit;text-decoration:none">Книги</a></nav></header>'
+    header = '<header data-el-global-header="1" style="position:relative;z-index:50;background:#f7f0e6;color:#243b34;padding:12px 12px 9px;border-bottom:1px solid #ded8cb;box-sizing:border-box;font:14px system-ui"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><strong style="font:bold 22px Georgia,serif">▤ English Logic</strong><span style="font-size:12px;white-space:nowrap">🔥 0 дней　⭐ 0　👤</span></div><nav style="display:flex;gap:4px;flex-wrap:wrap">' + ''.join('<button type="button" style="border:0;border-radius:22px;padding:9px 10px;background:'+('#e4e6cc' if i==0 else 'transparent')+';color:#243b34;font:inherit;cursor:pointer">'+n+'</button>' for i,n in enumerate(['Уроки','Практика','Прогресс','Библиотека']))+'<a href="'+html.escape(root_link)+'books/" style="position:static;left:auto;top:auto;width:auto;height:auto;display:inline-flex;align-items:center;padding:9px 10px;color:inherit;text-decoration:none">Книги</a><a href="'+html.escape(root_link)+'words/" style="position:static;left:auto;top:auto;width:auto;height:auto;display:inline-flex;align-items:center;padding:9px 10px;color:inherit;text-decoration:none">Слова</a></nav></header>'
     pattern = r'<header\b[^>]*>.*?</header\s*>'
     m = re.search(pattern,s,re.I|re.S)
     if m and 'English Logic' in m.group() and not re.search(r'<(?:main|section)\b',m.group(),re.I):
@@ -111,3 +111,7 @@ for page in pathlib.Path('site').rglob('*.html'):
         page.write_text(updated,encoding='utf-8')
 
 shutil.copytree('books', 'site/books')
+
+shutil.copytree("words", "site/words", ignore=shutil.ignore_patterns("glossary.json"))
+from word_catalog import build_catalog
+build_catalog("site")

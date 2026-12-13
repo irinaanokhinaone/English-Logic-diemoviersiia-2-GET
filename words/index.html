@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Слова · English Logic</title>
+<link rel="stylesheet" href="words.css">
+<script defer src="catalog.js"></script>
+<script defer src="words.js"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="../">▤ English Logic</a>
+ <nav aria-label="Разделы курса">
+  <a href="../">Уроки</a><a href="../books/">Книги</a><a href="./" aria-current="page">Слова</a><a href="../subscription/">Подписка</a>
+ </nav>
+</header>
+<main>
+ <section class="intro">
+  <p class="eyebrow">ENGLISH LOGIC · A0</p>
+  <h1>Слова</h1>
+  <p>Подготовься к уроку или чтению: выбери материал и повтори нужные слова и выражения.</p>
+ </section>
+ <div class="controls">
+  <div class="switch" aria-label="Откуда слова">
+   <button id="lessons" type="button" aria-pressed="true">Из уроков</button>
+   <button id="books" type="button" aria-pressed="false">Из книг</button>
+  </div>
+  <label for="source" id="source-label">Урок</label>
+  <select id="source"></select>
+  <label for="search">Поиск по этому списку</label>
+  <input id="search" type="search" placeholder="Например: tired или устал" autocomplete="off">
+  <label class="only" id="only-wrap"><input id="only" type="checkbox"> Только новые для этого урока</label>
+ </div>
+ <div class="summary"><p role="status" id="count"></p><a id="open-source" href="../">Открыть материал →</a></div>
+ <ul id="results" class="cards"></ul>
+ <noscript><p>Чтобы увидеть словарь, открой страницу в браузере с включённым JavaScript.</p></noscript>
+</main>
+</body>
+</html>
