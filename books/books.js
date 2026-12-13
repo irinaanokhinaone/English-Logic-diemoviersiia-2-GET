@@ -12,7 +12,7 @@
     "The ball is under the chair. Cheburashka and Gena are happy."
    ]}
   ]},
-  light:{title:"A Little Light in Prostokvashino",min:5,parts:[
+  light:{title:"A Little Light in Prostokvashino",min:1,parts:[
    {art:"prostokvashino-1.webp",alt:"Uncle Fyodor holds a lantern while Matroskin and Sharik look at the bridge.",text:[
     "Uncle Fyodor, Matroskin and Sharik are on a path in the forest. The sun is low, and the path is dark.",
     "“Where are we?” asks Sharik. “We are near the stream,” says Matroskin.",
@@ -26,10 +26,6 @@
   ]
  }};
  const level=window.englishLogicBooks?.level()??1;
- const light=document.querySelector("#light-link");
- if(light&&level>=books.light.min){
-  light.href="read.html?book=light";light.textContent="Читать сказку";document.querySelector("#light-note").hidden=true;
- }
  const reader=document.querySelector("#reader");if(!reader)return;
  const id=new URLSearchParams(location.search).get("book");
  const book=Object.prototype.hasOwnProperty.call(books,id)?books[id]:null;
