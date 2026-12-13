@@ -1,0 +1,1 @@
+Synthetic English speech: Piper en_US-lessac-medium and en_US-libritts_r-medium. LibriTTS-R dataset: https://www.openslr.org/141/ (CC BY 4.0). Voice model credits: https://huggingface.co/rhasspy/piper-voices.

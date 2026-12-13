@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Что любит кот? · English Logic</title><link rel="stylesheet" href="style.css?v=13"><script defer src="scene.js?v=14"></script></head>
+<body><header><strong>English Logic</strong><span>Урок 8 · A0</span></header>
+<main>
+<section id="scene" aria-labelledby="scene-title">
+<p class="step">Слайд 1 из 7</p><h1 id="scene-title">Что любит кот?</h1>
+<figure><img src="cat-pot-meat.webp" width="1000" height="1000" alt="Вид из кастрюли: кот тянется за мясом, которое отражается в его глазах. За котом Рейчел и Лео ловят его с поличным."><figcaption><b lang="en">Meat</b> <button type="button" class="listen-mini" aria-label="Слушать: Meat" data-audio="word-meat">🔊</button> — мясо.</figcaption></figure>
+<section class="lesson-rule" aria-labelledby="rule-title">
+<h2 id="rule-title">Зачем нужны do и does?</h2>
+<p>В русском достаточно изменить интонацию: «Он любит мясо.» → «Он любит мясо?» Слова остаются на месте.</p>
+<p>В английском мы уже умеем делать вопрос со словом <b lang="en">is</b>: <i lang="en">He is hungry.</i> <button type="button" class="listen-mini" aria-label="Слушать: He is hungry." data-audio="rule-hungry">🔊</button> → <i lang="en">Is he hungry?</i> <button type="button" class="listen-mini" aria-label="Слушать: Is he hungry?" data-audio="rule-is-hungry">🔊</button> Мы просто переставили <b lang="en">is</b> в начало.</p>
+<p>А во фразе <i lang="en">He likes meat</i> <button type="button" class="listen-mini" aria-label="Слушать: He likes meat" data-audio="say-0">🔊</button> слова <b lang="en">is</b> нет, и <b lang="en">likes</b> нельзя переставить в начало. Поэтому для вопроса английский добавляет отдельное слово: <b lang="en">do</b> или <b lang="en">does</b>. По-русски мы его не переводим. Оно нужно, чтобы построить вопрос.</p>
+<p><b lang="en">Do</b> ставим перед <i lang="en">I, you, we, they</i>: <i lang="en">Do you like meat?</i> <button type="button" class="listen-mini" aria-label="Слушать: Do you like meat?" data-audio="rachel-do">🔊</button> — Ты любишь мясо?<br>
+<b lang="en">Does</b> ставим перед <i lang="en">he, she, it</i>: <i lang="en">Does he like meat?</i> <button type="button" class="listen-mini" aria-label="Слушать: Does he like meat?" data-audio="rachel-does">🔊</button> — Он любит мясо?</p>
+<p>Вот почему мы их ставим: <strong>в вопросе с <i lang="en">is</i> есть что переставить, а в вопросе с <i lang="en">like</i> нужно добавить <i lang="en">do</i> или <i lang="en">does</i>.</strong></p>
+</section>
+<div class="nav"><button type="button" class="primary" id="start">Далее</button></div>
+</section>
+<section id="question" aria-labelledby="question-title" hidden>
+<p class="step">Слайд 2 из 7</p><h2 id="question-title" tabindex="-1">Из фразы в вопрос</h2>
+<p>Прочитай утверждение и собери из слов вопрос.</p>
+<div id="question-cards" class="question-cards"></div>
+<div class="nav"><button id="back" type="button">Назад</button><button type="button" class="primary" id="to-interview">Далее</button></div>
+</section>
+<section id="interview" aria-labelledby="interview-title" hidden>
+<p class="step">Слайд 3 из 7</p><h2 id="interview-title" tabindex="-1">Допрос кота</h2>
+<figure class="interview-scene">
+ <img id="interview-base" src="cat-interview.webp" width="1000" height="1000" alt="Рейчел разводит руками, а кот косится на неё рядом с кастрюлей. Лео наблюдает за ними.">
+ <img id="cat-no-picture" src="cat-interview-no.webp" width="1000" height="1000" alt="" class="interview-layer">
+ <img id="cat-yes-picture" src="cat-interview-yes.webp" width="1000" height="1000" alt="" class="interview-layer">
+ <figcaption id="cat-reaction" aria-live="polite">Рейчел ждёт ответа, а кот делает невинный вид.</figcaption>
+</figure>
+<div class="sample"><b>Рейчел спрашивает кота:</b><p lang="en">Do you like meat?</p><p>Ты любишь мясо?</p><button id="hear-rachel" type="button">🔊 Слушать вопрос</button></div>
+<p>Кот не говорит, но мы можем его озвучить. Вот два коротких ответа:</p>
+<dl class="answer-meanings">
+ <div><dt><span lang="en">Yes, I do.</span> <button type="button" class="listen-mini" aria-label="Слушать: Yes, I do." data-audio="cat-yes">🔊</button></dt><dd>Да, люблю.</dd></div>
+ <div><dt><span lang="en">No, I don’t.</span> <button type="button" class="listen-mini" aria-label="Слушать: No, I don’t." data-audio="cat-no">🔊</button></dt><dd>Нет, не люблю.</dd></div>
+</dl>
+<p>Какую реплику озвучит кот?</p>
+<div class="choices"><button type="button" id="cat-yes" lang="en">Yes, I do.</button><button type="button" id="cat-no" lang="en">No, I don’t.</button></div>
+<section id="short-practice" class="short-practice" aria-labelledby="short-title" hidden>
+ <h3 id="short-title">Пять коротких вопросов</h3>
+ <p>Посмотри на сцену и выбери короткий ответ.</p>
+ <div id="short-cards" class="question-cards"></div>
+</section>
+<div class="nav"><button type="button" id="interview-back">Назад</button><button type="button" class="primary" id="to-reading">Далее</button></div>
+</section>
+<section id="reading" class="reading-page" aria-labelledby="reading-title" hidden>
+ <p class="step">Слайд 4 из 7</p>
+ <h2 id="reading-title" tabindex="-1" lang="en">A Cat in the Park</h2>
+ <p>Прочитай историю. Потом напиши ответы по-английски.</p>
+ <div class="story-reading">
+  <p id="reading-part-1" lang="en">Leo and Rachel are in the park. Brad and Angelina are with them. They are here for a bike ride. Leo is tired. Rachel sees a cat. He is big and orange.</p>
+  <button type="button" class="listen-mini" aria-label="Слушать первый абзац" id="hear-part-1">🔊</button>
+  <p id="reading-part-2" lang="en">Leo looks at the cat. The cat is lost. Rachel and Leo take him home. The cat sits in a basket on Leo’s bike. At home, he sees meat in a pot. He likes meat.</p>
+  <button type="button" class="listen-mini" aria-label="Слушать второй абзац" id="hear-part-2">🔊</button>
+ </div>
+ <details class="reading-note">
+  <summary>Памятка: зачем здесь <span lang="en">are</span>?</summary>
+  <div class="reading-note-body">
+   <p>По-русски можно сказать «Лео и Рейчел в парке». Слово «находятся» мы пропускаем. В английском в такой фразе его место занимает <b lang="en">are</b>:</p>
+   <p><span lang="en">Leo and Rachel <b>are</b> in the park.</span> <button type="button" class="listen-mini" aria-label="Слушать: Leo and Rachel are in the park." data-audio="note-park-pair">🔊</button></p>
+   <p>Почему <b lang="en">are</b>, а не <b lang="en">is</b>? Лео и Рейчел — это «они» (<i lang="en">they</i>). Сравни:</p>
+   <ul>
+    <li><span lang="en">Leo <b>is</b> in the park.</span> <button type="button" class="listen-mini" aria-label="Слушать: Leo is in the park." data-audio="note-park-leo">🔊</button> — Лео в парке.</li>
+    <li><span lang="en">They <b>are</b> in the park.</span> <button type="button" class="listen-mini" aria-label="Слушать: They are in the park." data-audio="note-park-they">🔊</button> — Они в парке.</li>
+   </ul>
+   <p><span lang="en">Brad and Angelina <b>are</b> with them.</span> <button type="button" class="listen-mini" aria-label="Слушать: Brad and Angelina are with them." data-audio="note-with-them">🔊</button> — Брэд и Анджелина с ними. Здесь тоже можно мысленно подставить «находятся».</p>
+   <p>А в <span lang="en">Rachel <b>sees</b> a cat.</span> <button type="button" class="listen-mini" aria-label="Слушать: Rachel sees a cat." data-audio="written-0">🔊</button> слово «видит» уже есть: <b lang="en">sees</b>. Тут <b lang="en">are</b> не нужно.</p>
+  </div>
+ </details>
+ <h3>Ответь письменно</h3>
+ <p>Можно ответить коротко или полным предложением.</p>
+ <div id="reading-cards" class="question-cards"></div>
+ <div class="nav"><button type="button" id="reading-back">Назад</button><button type="button" class="primary" id="to-shop">Далее</button></div>
+</section>
+<section id="petshop" aria-labelledby="shop-title" hidden>
+ <p class="step">Слайд 5 из 7</p>
+ <h2 id="shop-title" tabindex="-1">В зоомагазине</h2>
+ <figure><img src="petshop.webp" width="1000" height="1000" alt="В зоомагазине Лео держит рыжего кота на руках, Рейчел гладит его, а продавщица наклоняется к нему."></figure>
+ <p>Лео и Рейчел принесли кота в зоомагазин. Продавщица улыбается и обращается прямо к нему.</p>
+ <h3>Сначала новые слова</h3>
+ <div id="shop-vocab" class="shop-vocab"></div>
+ <div class="sample"><b>Продавщица:</b>
+  <span lang="en">What a cute cat!</span> <button type="button" class="listen-mini" aria-label="Слушать: What a cute cat!" data-audio="shop-greeting">🔊</button><br>
+  Какой милый котик!
+ </div>
+ <p><b lang="en">What kind of…?</b> — «Какой именно…?» <b lang="en">Or</b> — «или».</p>
+ <h3>Ответь за кота</h3>
+ <p>Прочитай или послушай вопрос и напиши ответ по-английски. Ты говоришь от лица кота, поэтому отвечай от <b lang="en">I</b> («я»). Про мясо вспомни историю, а остальные предпочтения можешь выбрать сама.</p>
+ <div id="shop-cards" class="question-cards"></div>
+ <div class="nav"><button type="button" id="shop-back">Назад</button><button type="button" class="primary" id="to-negatives">Далее</button></div>
+</section>
+<section id="negatives" aria-labelledby="negatives-title" hidden>
+ <p class="step">Слайд 6 из 7</p>
+ <h2 id="negatives-title" tabindex="-1">Кот отвечает «нет»</h2>
+ <figure><img src="cat-bed-leo.webp" width="1000" height="1000" alt="Рыжий кот сидит в зелёной лежанке, окружённый игрушками и тремя мисками с кормом. Лео обращается к нему."></figure>
+ <p>Кот дома. У него есть лежанка, игрушки и три миски с кормом. Лео спрашивает, не нужно ли ему чего-нибудь ещё.</p>
+ <h3>Как сказать «нет»?</h3>
+ <div class="sample">
+  <p>Если вопрос начинается с <b lang="en">Do you…?</b>, в ответе говорим <b lang="en">I don’t</b> («я не…»). <i lang="en">Don’t</i> — коротко от <i lang="en">do not</i>.</p>
+  <p><span lang="en">Do you want a bowl?</span> <button type="button" class="listen-mini" aria-label="Слушать: Do you want a bowl?" data-audio="neg-example-bowl">🔊</button> — Хочешь миску?<br>
+  <b lang="en">No, I don’t.</b> <button type="button" class="listen-mini" aria-label="Слушать: No, I don’t." data-audio="cat-no">🔊</button> — Нет, не хочу.</p>
+ </div>
+ <div class="sample">
+  <p>Если вопрос начинается с <b lang="en">Are you…?</b>, в ответе говорим <b lang="en">I’m not</b>. Это коротко от <i lang="en">I am not</i>.</p>
+  <p><span lang="en">Are you tired?</span> <button type="button" class="listen-mini" aria-label="Слушать: Are you tired?" data-audio="neg-example-tired">🔊</button> — Ты устал?<br>
+  <b lang="en">No, I’m not.</b> <button type="button" class="listen-mini" aria-label="Слушать: No, I’m not." data-audio="neg-short-not">🔊</button> — Нет, не устал.</p>
+ </div>
+ <p><b lang="en">More</b> <button type="button" class="listen-mini" aria-label="Слушать: More" data-audio="neg-more">🔊</button> — «ещё», например <i lang="en">more food</i> — «ещё еды».</p>
+ <h3>Ответь за кота</h3>
+ <p>На каждый вопрос Лео напиши отрицательный ответ по-английски. Можно коротко или полным предложением.</p>
+ <div id="negative-cards" class="question-cards"></div>
+ <div class="nav"><button type="button" id="negatives-back">Назад</button><button type="button" class="primary" id="to-dinner">Далее</button></div>
+</section>
+<section id="dinner" aria-labelledby="dinner-title" hidden>
+ <p class="step">Слайд 7 из 7</p>
+ <h2 id="dinner-title" tabindex="-1">Ужин для кота</h2>
+ <figure><img src="cat-dinner.webp" width="1000" height="1000" alt="Лео держит две миски перед рыжим котом в зелёной лежанке.">
+ <figcaption>На следующий вечер Лео выбирает, чем угостить кота.</figcaption></figure>
+ <h3>Прочитай записку Рейчел</h3>
+ <div class="sample dinner-note">
+  <p lang="en">The cat is hungry. He likes chicken. He likes beef, too. He is not tired.</p>
+  <button type="button" aria-label="Слушать: The cat is hungry. He likes chicken. He likes beef, too. He is not tired." data-audio="dinner-note">🔊 Слушать записку</button>
+ </div>
+ <h3>Напиши по-английски</h3>
+ <p>Сначала напиши семь вопросов по-английски. Потом ответь на два вопроса за кота. Ответы на них ищи в записке.</p>
+ <details class="dinner-tip"><summary>Подсказка: Do, Does, Is или Are?</summary>
+  <p>Если спрашиваем «Ты любишь…?», начинаем с <b lang="en">Do you like…?</b> Если спрашиваем «Он любит…?», начинаем с <b lang="en">Does he like…?</b> После <b lang="en">does</b> пишем <b lang="en">like</b> без <b>-s</b>.</p>
+  <p>Если спрашиваем «Ты устал?», слово <b lang="en">are</b> уже есть в утверждении <b lang="en">You are tired.</b> <button type="button" class="listen-mini" aria-label="Слушать: You are tired." data-audio="dinner-tip-tired">🔊</button> Просто переставляем его в начало: <b lang="en">Are you tired?</b> <button type="button" class="listen-mini" aria-label="Слушать: Are you tired?" data-audio="neg-example-tired">🔊</button> Добавлять <b lang="en">do</b> не нужно.</p>
+  <p>С «он» правило то же: <b lang="en">He is hungry.</b> <button type="button" class="listen-mini" aria-label="Слушать: He is hungry." data-audio="rule-hungry">🔊</button> → <b lang="en">Is he hungry?</b> <button type="button" class="listen-mini" aria-label="Слушать: Is he hungry?" data-audio="rule-is-hungry">🔊</button> Просто ставим <b lang="en">is</b> в начало.</p>
+ </details>
+ <div id="dinner-cards" class="question-cards"></div>
+ <div id="dinner-result" hidden>
+  <figure class="dinner-celebration"><img src="cat-dinner-finish.webp" width="1000" height="1000" loading="lazy" alt="Довольный рыжий кот облизывается у миски после ужина."><figcaption>Ты молодец!</figcaption></figure>
+  <div class="lesson-score">
+   <h3 id="lesson-score-title">Правильные ответы за урок</h3>
+   <progress id="lesson-meter" aria-labelledby="lesson-score-title" value="0" max="35"></progress>
+   <p id="lesson-score-text" role="status"></p>
+   <p class="step">Можно вернуться к заданиям и исправить ответы.</p>
+  </div>
+ </div>
+ <div class="nav"><button type="button" id="dinner-back">Назад</button></div>
+</section>
+<template id="lesson-vocabulary"><span data-word="bowl" data-ru="миска"></span><span data-word="bed" data-ru="лежанка"></span><span data-word="chicken" data-ru="курица"></span><span data-word="turkey" data-ru="индейка"></span><span data-word="beef" data-ru="говядина"></span><span data-word="cute" data-ru="милый"></span><span data-word="do not" data-ru="не (в отрицании)"></span><span data-word="does" data-ru="слово-помощник с he, she, it"></span><span data-word="do" data-ru="слово-помощник с I, you, we, they"></span><span data-word="like" data-ru="любить, нравиться"></span><span data-word="likes" data-ru="любит"></span><span data-word="want" data-ru="хотеть"></span><span data-word="meat" data-ru="мясо"></span><span data-word="pot" data-ru="кастрюля"></span><span data-word="more" data-ru="ещё"></span></template></main><footer><a href="../">Все уроки</a> · English Logic</footer></body></html>
