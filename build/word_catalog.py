@@ -7,7 +7,7 @@ from pathlib import Path
 TOKEN = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)?")
 STR = re.compile(r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`''', re.S)
 ARRAY = re.compile(r'\b(?:const|let|var)\s+(?:words|vocab(?:ulary)?|glossary|groups|builds|transforms|supplemental|lesson|dialogue|finalReading|lessonData)\s*=\s*(?=[\[{])')
-EXCLUDE = set('english logic a0 brad leo rachel angelina nox pip get https http url html css webp png jpg mp3 svg javascript const return document class context observation discovery practice production transfer reflection recognition translation understand own language build chapters look'.split())
+EXCLUDE = set('english logic a0 brad leo rachel angelina nox pip cheburashka gena fyodor matroskin sharik prostokvashino get https http url html css webp png jpg mp3 svg javascript const return document class context observation discovery practice production transfer reflection recognition translation understand own language build chapters'.split())
 
 class Lesson(HTMLParser):
     def __init__(self):
