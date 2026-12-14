@@ -1,0 +1,26 @@
+body[data-scene=reverse]{background:#293b2b}
+.reverse{--floor:#293b2b;--leaf:#91aa6e;--accent:#dce7ab;color:#eff3d9}
+.reverse-head.scene-title{position:relative;inset:auto;padding:43px 15px 9px;background:#293b2b}
+.reverse-head h2{color:#fff3d4;margin:0;font:700 clamp(1.7rem,6.6vw,2.1rem)/1.12 Georgia,serif}
+.reverse-art{margin:0}.reverse-art img{display:block;width:100%;height:auto}
+.reverse-art figcaption{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;background:#364f35;color:#f1efd9;font-size:.81rem;padding:6px 0}
+.reverse-art figcaption span+span{border-left:1px solid #83946c}
+.reverse-body{padding:10px 13px 15px}
+/* Plain dialogue: one fluid text column, with a small audio control in its own space. */
+.reverse-body{background:#fcfaee;color:#26382c}
+.reverse-vocab{color:#3d543f;font-size:.88rem;margin-bottom:8px}
+.reverse-group{margin:12px 0}
+.reverse-group h3{margin:0 0 3px;color:#25382b;font:700 1.03rem/1.3 Georgia,serif}
+.reverse-line{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px;align-items:center}
+.reverse-line p{margin:0;font:400 1rem/1.45 system-ui,sans-serif}
+.reverse-line p strong{color:#263d2d}
+.reverse-line .listen{position:static;display:grid;place-items:center;min-height:44px;width:44px;height:44px;padding:0;border:0;border-radius:8px;transform:none;background:transparent;color:#365c40}
+.reverse-line .listen .speaker{position:static;transform:none;width:17px;height:17px;fill:currentColor}
+.reverse-line .listen[aria-pressed=true]{background:#e2ebcc}
+.reverse-retell{margin:12px 0 0}
+.reverse-retell label{display:block;font-weight:700;margin-bottom:7px}
+.reverse-retell textarea{display:block;width:100%;min-height:80px;font:inherit;font-size:16px;color:#202f23;resize:vertical;border:1px solid #8a9b70;border-radius:7px;padding:9px;background:#fff}
+.reverse-translation{font-size:.875rem;margin:10px 0 0;color:#3d543f}
+.reverse-translation summary{cursor:pointer}
+.reverse-translation ul{padding-left:17px;margin:6px 0 3px}.reverse-translation li+li{margin-top:5px}
+.reverse .scene-nav{justify-content:flex-start}.messenger .chat-nav{justify-content:space-between}

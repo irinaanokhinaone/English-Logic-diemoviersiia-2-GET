@@ -1,0 +1,33 @@
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color:#27342a;background:#fff;font:16px/1.53 system-ui,sans-serif}
+body{margin:0}.wrap{max-width:640px;margin:auto;padding-inline:clamp(16px,5vw,25px)}
+header{border-bottom:1px solid #e3e9df}.brand{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand strong{font:700 1.24rem Georgia,serif}.eyebrow,.brand span,figcaption,footer,.muted{color:#51634f}.eyebrow,.brand span,figcaption,footer{font-size:.875rem}
+main{padding-block:20px 30px}.eyebrow{margin:0 0 5px}
+h1,h2{font-family:Georgia,serif;line-height:1.13;color:#243127}h1{font-size:clamp(1.7rem,5.5vw,2.2rem);margin:0 0 13px}h2{font-size:clamp(1.32rem,4.7vw,1.66rem);margin:0 0 11px}h3{font-size:1.05rem;margin:0}
+figure{margin:0}figure>img{display:block;width:100%;height:auto;border-radius:13px}figcaption{margin-top:7px}
+section{margin-top:28px;scroll-margin-top:14px}
+p{margin:0 0 9px}p:last-child{margin-bottom:0}
+.cards,.examples,.practice-grid{display:grid;gap:9px}
+.word,.example,.practice,.rule-example{padding:10px 12px;border:1px solid #dfe7dc;border-radius:10px}
+.word,.rule-example{background:#f3f7ef}.rule-example{margin:9px 0}
+.line{display:flex;flex-wrap:wrap;align-items:center;column-gap:5px;line-height:1.4;margin:0}
+.ru{color:#51634f;margin:0 0 2px}
+button,input{font:inherit;min-height:44px}
+button{color:#2e492f;background:#eef3eb;border:1px solid #dce5d8;border-radius:9px;padding:7px 12px;cursor:pointer}
+.listen{min-width:44px;display:inline-grid;place-items:center;padding:0;border-color:transparent;background:transparent;vertical-align:middle}
+.listen:hover,.listen[aria-pressed=true]{background:#e2ecdf}
+.listen svg{width:20px;height:20px;fill:currentColor}
+input{display:block;width:100%;min-width:0;margin:6px 0 9px;border:1px solid #9cad98;border-radius:8px;padding:7px 10px;color:inherit;background:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid #3c662f;outline-offset:3px}
+label{font-weight:620}.feedback{margin-top:7px;color:#8a3030}.feedback[data-ok=true]{color:#35582e}.feedback:empty{display:none}
+footer{padding-block:0 20px}
+
+/* Paint an opaque frame throughout navigation, even at the document edges. */
+html{background:#293b2b}
+.el9-outgoing{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden}
+::view-transition-group(root){animation-duration:270ms}
+::view-transition-old(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:el9-enter 270ms ease-in-out both;mix-blend-mode:normal}
+@keyframes el9-enter{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root),::view-transition-old(root){animation:none}}
