@@ -112,3 +112,15 @@ body[data-album-view=page]{padding-bottom:calc(58px + env(safe-area-inset-bottom
 }
 .album-dock button{min-width:76px;font-size:.94rem}
 body[data-album-keyboard] .album-dock{visibility:hidden;pointer-events:none}
+
+/* Full-bleed album: the controls retain comfortable text insets, not the photos. */
+.album,.album-dock{width:100%;max-width:none}
+.album-header{padding-inline:clamp(16px,4vw,36px)}
+.leaf,.leaf.is-cover{--album-inset:clamp(16px,4vw,36px);padding-inline:var(--album-inset);background:#fbf5e5}
+.print,.cover-print{
+ margin-inline:calc(-1 * var(--album-inset));padding:0;border:0;border-radius:0;
+ background:transparent;box-shadow:none;transform:none;
+}
+.print::before,.print::after,.cover-print::before{display:none}
+.print img,.cover-print img{display:block;width:100%;height:auto;aspect-ratio:auto}
+.cover-print figcaption{padding-inline:var(--album-inset);margin-top:7px}
