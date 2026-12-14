@@ -49,7 +49,7 @@
  const earned=new Set(Array.from({length:number},(_,i)=>i).filter(i=>typeof drafts[i]==='string'&&check(drafts[i],data[i].groups)));
  const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify({drafts}));}catch{}};
  const getHash=()=>{const h=location.hash;if(h==='#result')return number;const m=/^#page-([1-9])$/.exec(h);return m?Number(m[1])-1:-1;};
- const photoUrl=i=>i===-1?'rachel-album-cover.webp':i===0?'photo-1.webp?v=2':'photo-'+(i+1)+'.webp';
+ const photoUrl=i=>i===-1?'rachel-album-cover.webp':i===0?'photo-1.webp?v=2':i===5?'photo-6.webp?v=2':'photo-'+(i+1)+'.webp';
  function stopVoice(){audio.pause();replay.setAttribute('aria-pressed','false');}
  audio.addEventListener('ended',()=>replay.setAttribute('aria-pressed','false'));
  audio.addEventListener('error',()=>replay.setAttribute('aria-pressed','false'));
