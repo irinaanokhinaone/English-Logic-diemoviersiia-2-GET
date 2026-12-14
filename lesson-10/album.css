@@ -124,3 +124,10 @@ body[data-album-keyboard] .album-dock{visibility:hidden;pointer-events:none}
 .print::before,.print::after,.cover-print::before{display:none}
 .print img,.cover-print img{display:block;width:100%;height:auto;aspect-ratio:auto}
 .cover-print figcaption{padding-inline:var(--album-inset);margin-top:7px}
+
+/* Keep the iPhone from enlarging the page when the answer field is focused. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#album-answer,.leaf .cloned-album-answer{font-size:18px;line-height:1.45;min-width:0;max-width:100%}
+@media (pointer:coarse){
+ #album-answer,.leaf .cloned-album-answer{font-size:20px}
+}
