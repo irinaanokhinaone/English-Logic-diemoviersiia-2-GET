@@ -2,7 +2,8 @@
 :root{color:#24362a;background:#1a3326}
 body{background:#1b372a;transition:background-color .26s ease}
 body[data-scene=glade]{background:#263c2b}
-.lesson-stage{display:grid;grid-template-columns:minmax(0,1fr);margin:0 auto;width:min(100%,520px);overflow:clip}
+.lesson-stage{display:grid;grid-template-columns:minmax(0,1fr);margin:0 auto;padding:0;width:100%;overflow:clip}
+@media (min-width:1025px) and (hover:hover) and (pointer:fine){.lesson-stage{max-width:760px}}
 .story{position:relative;grid-area:1/1;isolation:isolate;color:#24362a;background:var(--floor)}
 .grove{--picture:url(cat-mouse-bike.webp);--floor:#263e2b;--mat:#edf2db;--card:#f7f8e9;--rim:#809969;--muted-ink:#475843;--leaf:#91ba69;--leaf-dark:#3b6640;--accent:#bbd794;--text-bark:#ffefcf;--tint:#253f2c}
 .glade{--picture:url(scene-two.jpg);--floor:#25402e;--mat:#f3dfb7;--card:#fff3d9;--rim:#ae905b;--muted-ink:#465843;--leaf:#a8c170;--leaf-dark:#4b6a3b;--accent:#a8c779;--text-bark:#fff2dc;--tint:#304526}
