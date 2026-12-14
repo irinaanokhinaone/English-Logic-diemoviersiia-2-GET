@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Девять фотографий для повторения английского из уроков 1–9.">
+<title>Фотоальбом Рейчел · English Logic</title>
+<link rel="stylesheet" href="album.css?v=9">
+<script defer src="album-data.js?v=6"></script><script defer src="page-curl.js?v=7"></script><script defer src="album.js?v=9"></script>
+</head><body data-album-view="cover">
+<header>English Logic</header>
+<header class="album-header"><div class="topline"><b>English Logic</b><span>Урок 10 · Повторение</span></div><h1>Фотоальбом Рейчел</h1></header>
+<main class="album" aria-label="Фотоальбом">
+<nav class="album-top" aria-label="Листать альбом"><button data-prev type="button" aria-label="Назад">‹</button><span id="album-position" role="status">Обложка</span><button data-next type="button" aria-label="Следующий снимок">›</button></nav>
+<div class="leaves" id="album-leaves">
+<article class="leaf" id="album-page">
+<section class="album-cover" id="album-cover">
+<p class="cover-kicker">Фотоальбом Рейчел</p>
+<figure class="cover-print">
+<img src="rachel-album-cover.webp?v=3" width="1448" height="1086" alt="Рейчел листает альбом, а рыжий кот заглядывает в него со спинки дивана." draggable="false">
+<figcaption>Девять снимков, девять историй</figcaption>
+</figure>
+<h2 id="cover-title" tabindex="-1">Помоги Рейчел закончить альбом</h2>
+<p class="cover-copy">Рейчел собрала девять фотографий и хочет подписать их все по-английски. Помоги ей: листай альбом и пиши подписи по подсказкам под снимками.</p>
+<button class="cover-ribbon" id="open-album" type="button">Открыть альбом</button>
+</section>
+<div id="album-interior" hidden>
+<div class="folio"><span id="album-source"></span><span id="album-folio"></span></div>
+<h2 id="album-title" tabindex="-1"></h2>
+<figure class="print"><img id="album-photo" width="990" height="660" draggable="false" alt=""></figure>
+<form id="album-exercise" novalidate>
+<details class="album-rule" id="album-rule">
+<summary>Правило: <span class="album-rule-name"></span></summary>
+<div class="album-rule-body">
+<p class="album-rule-intro"></p>
+<ul class="album-rule-rows"></ul>
+<p class="album-rule-note"></p>
+</div>
+</details>
+<label id="album-prompt" for="album-answer"></label>
+<textarea id="album-answer" rows="2" lang="en" placeholder="Напиши по-английски…" autocomplete="off" spellcheck="false"></textarea>
+<div class="check-line"><button id="album-check" type="submit">Проверить</button><p id="album-feedback" role="status"></p></div>
+<div class="answer" id="album-model" hidden><span id="album-model-text" lang="en"></span><button id="album-listen" type="button" aria-label="Слушать правильный вариант" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm11 0v6a3 3 0 0 0 0-6zm0-4v2a5 5 0 0 1 0 10v2a7 7 0 0 0 0-14z"/></svg></button></div>
+</form>
+
+</div>
+</article>
+</div>
+<p class="gesture">Листай влево или вправо по фотографии</p>
+</main>
+<nav class="page-end album-dock" id="album-dock" aria-label="Листать страницы" hidden>
+<button data-prev type="button">‹ Назад</button><button data-next id="album-dock-next" type="button">Далее ›</button>
+</nav>
+<footer class="album-footnote">English Logic · Урок 10</footer>
+</body></html>
