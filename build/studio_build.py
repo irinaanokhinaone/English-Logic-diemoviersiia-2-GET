@@ -6,6 +6,12 @@ import shutil
 def install(root):
     shutil.copytree(Path(__file__).parent / 'studio', root / 'studio')
 
+    studio = root / "studio"
+    app = studio / "app.js"
+    workshop = studio / "workshop.js"
+    app.write_text(app.read_text().replace("// Insert workshop", workshop.read_text()))
+    workshop.unlink()
+
     def hook(path, marker, expression, condition=''):
         p = root / path
         source = p.read_text(encoding='utf8')

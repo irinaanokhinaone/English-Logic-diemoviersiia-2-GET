@@ -17,13 +17,16 @@
   let favorites = false;
   function show() {
     filters.forEach((button, i) => button.setAttribute('aria-pressed', String(Boolean(i) === favorites)));
+    const query=document.querySelector('#findLesson')?.value.trim().toLowerCase()||'';
     for (const card of cards) {
       const saved = read('star.' + card.dataset.number) === '1';
       card.querySelector('button').setAttribute('aria-pressed', String(saved));
-      card.hidden = favorites && !saved;
+      card.hidden = (favorites && !saved) || (query && (/^\d+$/.test(query) ? card.dataset.number!==query : !card.innerText.toLowerCase().includes(query)&&!card.textContent.toLowerCase().includes(query)));
     }
+    wheel.querySelector('p').textContent=query?'Нет таких уроков. Попробуй другую тему.':'Нажми на закладку рядом с уроком, чтобы добавить его в избранное.';
     wheel.querySelector('p').hidden = cards.some(card => !card.hidden);
   }
+  document.addEventListener('el:filter',show);
   function refresh() {
     const last = read('last');
     const current = cards.find(card => card.dataset.number === last) || cards[0];
@@ -50,8 +53,10 @@
   }
   header.querySelector('strong').textContent = 'English Logic';
   header.querySelector('nav button').onclick = () => {
+    document.querySelector('#findLesson').value='';
     filters[0].click();
-    wheel.focus();
+    wheel.focus({preventScroll:true});
+    document.querySelector('.catalog').scrollIntoView();
   };
   document.addEventListener('click', event => {
     const link = event.target.closest('a');

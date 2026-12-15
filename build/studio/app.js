@@ -54,9 +54,10 @@ const sentence=i=>deck[i][1].replace('_',deck[i][2]);
 const shuffle=list=>{for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list};
 function total(){return Object.values(state.scores).reduce(([a,b],[x,y])=>[a+x,b+y],[0,0])}
 function streak(){let day=localDay(),n=0;if(!state.days.includes(day))day--;while(state.days.includes(day--))n++;return n}
-function activity(){if(!state.days.includes(localDay()))state.days.push(localDay())}
+function activity(correct=false){if(correct){state.daily||={};state.daily[localDay()]=(state.daily[localDay()]||0)+1}if(!state.days.includes(localDay()))state.days.push(localDay())}
 let panel, box, recognition, current=lesson<=topics.length&&lesson||1;
 function stats(){
+ daily();
  const [hits,attempts]=total();
  const el=$('#elStats');
  if(el)el.textContent='Серия · '+streak()+' дн.   ✓ '+hits;
@@ -67,7 +68,7 @@ function record(ok,n,id){
  if(!n||n>topics.length)return;
  const pair=state.scores[n] ||= [0,0];
  pair[1]++; if(ok)pair[0]++;
- activity();
+ activity(ok);
  if(!ok&&!state.errors.includes(id))state.errors.push(id);
  if(ok&&typeof id==='number'&&!miss){
   state.errors=state.errors.filter(x=>x!==id&&x!=='topic'+n);
@@ -117,13 +118,13 @@ function draw(title,content){
 function practice(){
  draw('Практика',pick()+art(current)+'<p>'+rules[current-1]+'</p>'+
  btn('start','Начать · 3 задания →','primary')+
- btn('voice','Произношение')+btn('retry','Работа над ошибками · '+state.errors.length)+btn('words','Личный словарь · '+state.words.length)+btn('progress','Прогресс и карта курса'));
+ workshops()+btn('voice','Произношение')+btn('retry','Работа над ошибками · '+state.errors.length)+btn('words','Личный словарь · '+state.words.length)+btn('progress','Прогресс и карта курса'));
 }
 function progress(){
  const [hits,attempts]=total(),percent=attempts?Math.round(100*hits/attempts):0;
  draw('Мой прогресс','<div class="metrics"><b>'+percent+'%<small>Точность</small></b><b>'+hits+'/'+attempts+'<small>Верно</small></b><b>'+streak()+'<small>Дней подряд</small></b></div>'+
  '<p>Точность учитывает проверенные ответы в уроках и практике, включая повторные попытки.</p>'+
- btn('retry','Повторить ошибки · '+state.errors.length,'primary')+
+ week()+btn('retry','Повторить ошибки · '+state.errors.length,'primary')+
  '<h3>Маршрут обучения</h3><div class="route"><b>A0</b> → A1 → A2 → B1 → B2</div><p>Доступен A0. Остальные уровни в планах.</p><h3>Без подсказок · '+state.mastered.length+' из 30</h3>'+
  topics.map((t,i)=>btn('topic:'+i,'<span>'+(i+1)+' · '+t+'</span><b>'+state.mastered.filter(x=>Math.floor(x/3)===i).length+'/3</b>','row')).join(''));
 }
@@ -213,10 +214,11 @@ const actions={
  theme:()=>{state.dark=!state.dark;save();theme();$('#elTheme').textContent=state.dark?'Светлая':'Тёмная'},
  library:()=>draw('Библиотека',btn('words','Личный словарь','primary')+'<a href="'+new URL('books/',root).href+'">Книги →</a><a href="'+new URL('words/',root).href+'">Слова курса →</a>')
 };
+// Insert workshop
 window.addEventListener('click',e=>{
  const target=e.target.closest('button');
  if(!target)return;
- let action=target.closest('#elPanel,.elBar')?target.dataset.act:null;
+ let action=target.closest('#elPanel,.elBar,.hub')?target.dataset.act:null;
  if(target.closest('[data-el-global-header] nav'))action=({'Практика':'practice','Прогресс':'progress','Библиотека':'library'})[target.textContent.trim()];
  if(!action||!panel)return;
  e.preventDefault();e.stopImmediatePropagation();
@@ -225,7 +227,7 @@ window.addEventListener('click',e=>{
 function init(){
  panel=document.createElement('dialog');panel.id='elPanel';panel.setAttribute('aria-label','English Logic');
  panel.innerHTML='<div id="elBox"></div>';document.body.append(panel);box=panel.firstChild;
- panel.onclose=stop;
+ panel.onclose=()=>{stop();daily()};
  panel.onclick=e=>{if(e.target===panel)panel.close()};
  const header=$('[data-el-global-header]')||$('header');
  if(!header)return;
@@ -234,8 +236,8 @@ function init(){
  btn(role==='words'?'words':'practice',role==='words'?'Мой словарь':'Практика','elMain')+
  '<button id="elMeter" data-act="progress">Мой прогресс</button><button id="elTheme" data-act="theme">'+(state.dark?'Светлая':'Тёмная')+'</button>';
  if(role==='home'){
-  const resume=$('.feature');
-  resume.after(bar);
+  try{current=Math.min(10,Math.max(1,Number(localStorage.getItem('english-logic.home.v1.last'))||1))}catch{}
+  mountWorkshop();
   document.querySelectorAll('.wheel article').forEach((el,i)=>{
    if(i>=10)return;
    const pic=new Image();pic.loading='lazy';pic.src=photo(i+1);pic.alt='';pic.className='elMini';

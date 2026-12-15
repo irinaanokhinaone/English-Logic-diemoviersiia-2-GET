@@ -153,3 +153,15 @@ html[data-el-page=home] .feature h2{color:#fffdf6!important}
 #elBox .elReaction{display:flex;align-items:center;gap:12px;margin:12px 0}
 #elBox .elReaction img{object-fit:cover;width:46px;height:46px;border-radius:50%}
 #elBox .elReaction p{margin:0}
+#elBox .workshops,#elBox .pairGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 9px}
+#elBox .pairGrid button{min-height:56px;padding-inline:4px}
+#elBox .pairGrid button[aria-pressed=true]:enabled,#elBox .pairGrid button:focus-visible{background:var(--el-primary);color:var(--el-on)}
+#elBox .tokens{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#elBox .tokens button{width:auto;margin:0;min-width:55px}
+#answerLine,#elBox .speech{border-radius:13px;background:var(--el-bg);padding:16px;margin:14px 0;font:600 18px/1.4 system-ui;min-height:58px}
+#elBox .speech button{display:block;font-size:13px;min-height:32px}
+#elBox .week,#elBox .soundwave{display:flex;justify-content:space-evenly;align-items:flex-end;gap:4px;margin:18px 0 10px}
+#elBox .week div{text-align:center;font-size:12px}
+#elBox .week i{display:block;margin:6px 0;border-radius:8px;width:23px;background:#86ab75}
+#elBox .soundwave{align-items:center;background:var(--el-soft);padding:24px;border-radius:18px}
+#elBox .soundwave i{background:var(--el-ink);border-radius:8px;width:4px}

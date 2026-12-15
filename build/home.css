@@ -83,3 +83,58 @@ article button[aria-pressed=true] svg{fill:var(--ink);color:var(--ink)}
   .wheel{mask-image:linear-gradient(black calc(100% - 32px),transparent);padding-bottom:32px}
 }
 @media(max-width:370px){header strong{font-size:18px!important;gap:4px}header strong:before{width:20px;height:20px}header span{font-size:10px!important;gap:4px}header span button{width:32px;height:32px}}
+html[data-el-page=home] main{gap:34px 5%;grid-template-columns:1fr 1.08fr;align-items:center;margin-top:32px}
+html[data-el-page=home] .catalog{grid-column:1/-1;grid-row:auto}
+html[data-el-page=home] .wheel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-height:none;mask-image:none;overflow:visible;padding:0}
+html[data-el-page=home] article{margin:0;position:relative;display:block;padding:0;overflow:hidden}
+html[data-el-page=home] article[hidden]{display:none}
+html[data-el-page=home] article a{display:block;padding:0}
+html[data-el-page=home] article a>span{display:block;padding:14px 16px 19px}
+html[data-el-page=home] article small{font-size:13px;margin:0 0 6px}
+html[data-el-page=home] article:after{content:'';position:absolute;left:0;bottom:0;height:4px;width:var(--progress,0%);background:#83b078}
+html[data-el-page=home] .elMini{width:100%;height:auto;aspect-ratio:2;display:block;object-position:50% 40%;border-radius:0}
+html[data-el-page=home] article button{position:absolute;right:10px;top:10px;background:var(--el-paper);color:var(--el-ink);width:38px;height:38px}
+.hub{display:grid;gap:18px}
+.dayHead,.goal,.quick,.modes button{display:flex;align-items:center}
+.dayHead{justify-content:space-between}
+.dayHead h2{font:normal clamp(33px,3.8vw,52px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:0}
+.switch{border:1px solid var(--el-line);border-radius:20px;padding:8px 14px;font-size:13px}
+.switch:before{content:'◐';margin-right:6px}
+.goal{gap:18px;text-align:left;background:#1a493b;color:#fffdf6;padding:20px;border-radius:22px}
+.goal i{margin-left:auto;font:26px Georgia;color:#ffdb91}
+#goalRing{position:relative;display:grid;place-items:center;isolation:isolate;width:66px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ffdb91 var(--done),#ffffff36 0);font-size:18px;flex-shrink:0}
+#goalRing:before{content:'';position:absolute;inset:5px;background:#1a493b;border-radius:50%;z-index:-1}
+.hub strong{font:600 19px/1.2 system-ui}
+.hub small{font:14px/1.35 system-ui;color:inherit;opacity:.8;text-transform:none;letter-spacing:0;margin-top:4px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.modes button{background:var(--el-paper);color:var(--el-ink);border:1px solid var(--el-line);border-radius:19px;text-align:left;padding:9px;gap:12px}
+.modes img{width:36%;aspect-ratio:.86;object-fit:cover;border-radius:13px}
+.modes strong{font-size:16px}
+.modes small{font-size:13px}
+.quick{gap:6px;justify-content:space-between}
+.quick button{padding:10px 8px;flex:1;background:var(--el-soft);border-radius:22px;font:600 14px system-ui}
+.quick b{margin-left:3px}
+#findLesson{width:100%;max-width:100%;margin-bottom:18px;font:16px system-ui;border-radius:15px;border:1px solid var(--el-line);padding:13px 15px;color:var(--el-ink);background:var(--el-paper)}
+@media(hover:hover){
+ .modes button:hover,.goal:hover,.wheel article:hover{transform:translateY(-3px);box-shadow:0 6px 12px #203b2814}
+}
+@media(max-width:1000px){
+ .hub{gap:10px}.modes button{gap:7px}.modes strong{font-size:14px}.modes small{font-size:12px}
+ .goal{padding:14px}.quick button{font-size:12px}
+ html[data-el-page=home] .wheel{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ html[data-el-page=home] main{margin-top:14px}
+ .hub{margin-top:24px;gap:12px}.modes{gap:8px}.modes img{width:32%;aspect-ratio:.74}.modes button{padding:6px;border-radius:14px}
+ .modes small{font-size:11px}.modes strong{font-size:13px}
+ .goal strong{font-size:16px}.goal small{font-size:12px}
+ #goalRing{width:50px;font-size:15px}.goal{gap:11px}
+ html[data-el-page=home] .wheel{gap:10px}
+ html[data-el-page=home] article a>span{padding:10px 10px 14px}
+ html[data-el-page=home] article small{font-size:11px;letter-spacing:0}
+ html[data-el-page=home] article strong{font-size:13px}
+ html[data-el-page=home] .elMini{aspect-ratio:1.35}
+ html[data-el-page=home] article button{width:34px;height:34px;right:6px;top:6px}
+ .quick button{padding:10px 2px;font-size:11px}
+}
+@media(max-width:370px){.modes small{display:none}.modes strong{font-size:12px}.quick b{margin-left:0}}

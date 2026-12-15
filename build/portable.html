@@ -1,0 +1,71 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Logic · Все уроки</title>
+<style>body{margin:0;background:#193f33;color:#fff4d9;font:18px system-ui}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}p{text-align:center;margin-top:30vh}</style></head>
+<body><p id="loading">Открываем English Logic…</p>
+<script>
+const files=/*ARCHIVE*/;
+const originURL='https://course.invalid', cache=new Map();
+let frame, page;
+function resolve(value,base=page){
+ if(!value||/^(data:|blob:)/.test(value))return value;
+ const u=new URL(value,base),k=decodeURI(u.pathname);
+ if(u.origin!==originURL||!files[k]||k===base.pathname||k.endsWith('.html'))return value;
+ if(cache.has(k))return cache.get(k);
+ const [type,data]=files[k];
+ const bytes=type?Uint8Array.from(atob(data),c=>c.charCodeAt(0)):rewrite(data,u);
+ const url=URL.createObjectURL(new Blob([bytes],{type:type||(k.endsWith('.css')?'text/css':'text/javascript')}));
+ cache.set(k,url);return url;
+}
+function rewrite(s,base){
+ return s.replace(/(\bsrc\s*=\s*["'])([^"'<>\s]{1,180})(["'])/g,(m,a,v,b)=>a+resolve(v,base)+b)
+ .replace(/(url\(["']?)([^"')\s]{1,180})(["']?\))/g,(m,a,v,b)=>a+resolve(v,base)+b)
+ .replace(/(<link\b[^>]*?href=")([^"]+)(")/g,(m,a,v,b)=>a+resolve(v,base)+b);
+}
+function bridge(){
+ const asset=url=>parent.resolve(url,document.baseURI);
+ for(const proto of [HTMLImageElement.prototype,HTMLMediaElement.prototype]){
+  const descriptor=Object.getOwnPropertyDescriptor(proto,'src');
+  Object.defineProperty(proto,'src',{...descriptor,set(value){descriptor.set.call(this,asset(value))}});
+ }
+ const AudioClass=window.Audio;
+ window.Audio=function(url){return url?new AudioClass(asset(url)):new AudioClass()};
+ window.Audio.prototype=AudioClass.prototype;
+ const markup=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+ Object.defineProperty(Element.prototype,'innerHTML',{...markup,set(value){
+   const text=typeof value==='string'?value.replace(/(\b(?:src|href)=["'])([^"'<>\s]{1,180})(["'])/g,(m,a,v,b)=>a+asset(v)+b):value;
+   markup.set.call(this,text);
+ }});
+ const attr=Element.prototype.setAttribute;
+ Element.prototype.setAttribute=function(k,v){return attr.call(this,k,k==='src'?asset(v):v)};
+ document.addEventListener('click',event=>{
+  const a=event.target.closest('a[href]');if(!a)return;
+  const u=new URL(a.getAttribute('href'),document.baseURI);
+  if(u.origin!=='https://course.invalid'){a.target='_blank';a.rel='noopener';return}
+  event.preventDefault();
+  if(a.getAttribute('href').startsWith('#')){location.hash=u.hash;return}
+  parent.navigate(u.pathname+u.search+u.hash);
+ },true);
+}
+function anchor(hash){history.replaceState(null,'','#'+page.pathname+page.search+hash)}
+function navigate(path){
+ if(location.hash==='#'+path)render();
+ else location.hash=path;
+}
+function render(){
+ page=new URL(location.hash.slice(1)||'/',originURL);
+ if(page.origin!==originURL)page=new URL('/',originURL);
+ let k=page.pathname;if(k.endsWith('/'))k+='index.html';
+ if(!files[k]||!k.endsWith('.html')){navigate('/');return}
+ let source=rewrite(files[k][1],page);
+ const prefix='<base href="'+page.href.replaceAll('"','%22').replaceAll('<','%3C')+'"><script>('+bridge.toString()+')();<\/script>';
+ if(!/<head\b/i.test(source))source=source.replace(/<html[^>]*>/i,m=>m+'<head>');
+ source=source.replace(/<head\b[^>]*>/i,m=>m+prefix);
+ if(frame)frame.remove();
+ frame=document.createElement('iframe');frame.title='English Logic';
+ frame.allow='microphone';frame.srcdoc=source;
+ document.body.append(frame);document.querySelector('#loading').hidden=true;
+}
+window.addEventListener('hashchange',render);
+render();
+</script></body></html>
