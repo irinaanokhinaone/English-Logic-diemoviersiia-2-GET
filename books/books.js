@@ -57,6 +57,29 @@
     "The friends are inside the house.",
     "The friends smile together."
    ]}
+  ]},
+  boat:{title:"The Little Red Boat",min:1,parts:[
+   {art:"boat.webp",text:[
+    "Two cats sit by the pond.",
+    "They see a little red boat.",
+    "“Help! I can’t swim!” says a little mouse.",
+    "“I can’t reach you!” says the gray cat.",
+    "“Can you help him?” she asks the orange cat.",
+    "“Yes, I can!” He finds a long stick.",
+    "“Can you hold on?” he asks.",
+    "“Yes, I can!” The mouse holds on. The cat pulls the boat in.",
+    "“Thank you!” says the mouse. Now the two cats have a little friend."
+   ],scenes:[
+    "Two cats sit together under an apple tree by a pond.",
+    "A red paper boat floats between water lilies.",
+    "A mouse waves for help from the boat.",
+    "The gray cat stretches out a paw, but the boat is too far away.",
+    "The gray cat turns to the orange cat.",
+    "The orange cat picks up a stick in the grass.",
+    "The orange cat reaches out to the mouse with the stick.",
+    "The mouse holds the stick with both paws.",
+    "The mouse snuggles between the two cats on the grass."
+   ]}
   ]
  }};
  const level=window.englishLogicBooks?.level()??1;
@@ -89,6 +112,8 @@
  const next=node("button","→","read leaf-button",nav);
  prev.type=next.type="button";prev.setAttribute("aria-label","Предыдущая страница");next.setAttribute("aria-label","Следующая страница");
  const end=link("К списку книг","./");end.classList.add("leaf-end");
+ const words=link("Слова этой сказки","../words/?from=books&book="+encodeURIComponent(id));
+ words.classList.add("leaf-end");
  const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
  let turn;
  function render(dir=0){

@@ -7,6 +7,10 @@
  let kind=params.get('from')==='books'?'books':'lessons';
  const picks={lessons:0,books:0};
  if(params.has('lesson')&&/^\d+$/.test(params.get('lesson'))){const i=data.lessons.findIndex(x=>x.href==='../lesson-'+Number(params.get('lesson'))+'/');if(i>=0)picks.lessons=i;}
+ if(kind==='books'&&params.has('book')){
+  const index=data.books.findIndex(x=>new URL(x.href,location.href).searchParams.get('book')===params.get('book'));
+  if(index>=0)picks.books=index;
+ }
  const canSpeak='speechSynthesis' in window && typeof SpeechSynthesisUtterance==='function';
  function node(tag,value,cls,parent){
   const n=document.createElement(tag); n.textContent=value;
