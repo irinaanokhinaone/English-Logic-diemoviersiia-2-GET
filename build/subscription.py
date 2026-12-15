@@ -14,7 +14,7 @@ dest.mkdir(exist_ok=True)
 
 subscription = root / 'subscription/index.html'
 subscription.write_text(subscription.read_text().replace('</head>', '''
-<link rel="stylesheet" href="../studio/theme.css">
-<link rel="stylesheet" href="../studio/design.css?v=mobile1">
-<script src="../studio/app.js" data-role="subscription" data-lesson="0"></script>
+<link rel="stylesheet" href="../studio/theme.css?v=phone2">
+<link rel="stylesheet" href="../studio/design.css?v=phone2">
+<script src="../studio/app.js?v=phone2" data-role="subscription" data-lesson="0"></script>
 <script defer src="../studio/design.js"></script></head>'''))

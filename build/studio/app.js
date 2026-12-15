@@ -4,6 +4,26 @@ const tag=document.currentScript, lesson=+tag.dataset.lesson, role=tag.dataset.r
 const root=tag.src?new URL('../',tag.src):new URL(document.baseURI);
 const doc=document.documentElement;
 doc.dataset.elPage=role;
+// Some phone browsers report a tablet-sized layout viewport at reduced page zoom.
+// Use layout measurements, never visualViewport.scale (pinch zoom stays available).
+function fitPhone(){
+ const w=doc.clientWidth||window.innerWidth;
+ const screenShort=Math.min(screen.width,screen.height);
+ const touch=matchMedia('(pointer:coarse)').matches;
+ const phone=touch && w>540 && (screenShort<=540 || (w<=1100 && matchMedia('(max-aspect-ratio:2/3)').matches));
+ const target=screenShort>0 && screenShort<=540 ? screenShort : 393;
+ const scale=phone && matchMedia('(orientation:portrait)').matches ? Math.min(2.6,w/target) : 1;
+ if(scale>1.1){
+  doc.style.setProperty('--el-scale',String(scale));
+  doc.style.zoom=String(scale);
+ }else{
+  doc.style.removeProperty('--el-scale');
+  doc.style.removeProperty('zoom');
+ }
+}
+fitPhone();
+addEventListener('resize',fitPhone);
+addEventListener('pageshow',fitPhone);
 const key='english-logic.studio.v2';
 const $=(s,p=document)=>p.querySelector(s);
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');

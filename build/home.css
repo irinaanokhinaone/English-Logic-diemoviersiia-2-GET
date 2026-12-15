@@ -61,7 +61,7 @@ article button[aria-pressed=true] svg{fill:var(--ink);color:var(--ink)}
   .resume{padding:18px}
   .filters button{padding:10px;font-size:13px}
 }
-@media(max-width:800px){
+@media (max-width:800px), (pointer:coarse) and (orientation:portrait) and (max-width:1100px) and (max-aspect-ratio:2/3), (pointer:coarse) and (orientation:portrait) and (max-device-width:540px){
   main{width:min(92%,540px);margin:16px auto;display:block}
   .feature{border-radius:21px}
   .resume{padding:16px}
@@ -74,7 +74,7 @@ article button[aria-pressed=true] svg{fill:var(--ink);color:var(--ink)}
   header nav>*{font-size:13px!important}
 }
 @media(max-width:370px){h1{font-size:24px}.filters button{font-size:12px;padding:10px 8px}.resume{padding:12px}}
-@media(max-width:800px){
+@media (max-width:800px), (pointer:coarse) and (orientation:portrait) and (max-width:1100px) and (max-aspect-ratio:2/3), (pointer:coarse) and (orientation:portrait) and (max-device-width:540px){
   header nav{flex-wrap:wrap!important;justify-content:center;gap:2px!important}
   header nav>*{padding:10px 8px!important}
 }
@@ -123,7 +123,7 @@ html[data-el-page=home] article button{position:absolute;right:10px;top:10px;bac
  .goal{padding:14px}.quick button{font-size:12px}
  html[data-el-page=home] .wheel{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:800px){
+@media (max-width:800px), (pointer:coarse) and (orientation:portrait) and (max-width:1100px) and (max-aspect-ratio:2/3), (pointer:coarse) and (orientation:portrait) and (max-device-width:540px){
  html[data-el-page=home] main{margin-top:14px}
  .hub{margin-top:24px;gap:12px}.modes{gap:8px}.modes img{width:32%;aspect-ratio:.74}.modes button{padding:6px;border-radius:14px}
  .modes small{font-size:11px}.modes strong{font-size:13px}

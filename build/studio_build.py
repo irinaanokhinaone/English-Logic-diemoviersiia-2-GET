@@ -53,14 +53,21 @@ def install(root):
         match = re.match(r'lesson-(\d+)',rel.parts[0])
         lesson = match[1] if match else '0'
         role = 'home' if len(rel.parts)==1 else ('lesson' if match else rel.parts[0])
-        tags = (f'<link rel="stylesheet" href="{base}studio/theme.css">'
-                f'<script src="{base}studio/app.js" data-role="{role}" data-lesson="{lesson}"></script>')
+        tags = (f'<link rel="stylesheet" href="{base}studio/theme.css?v=phone2">'
+                f'<script src="{base}studio/app.js?v=phone2" data-role="{role}" data-lesson="{lesson}"></script>')
         s, count = re.subn(r'<meta charset="utf-8"\s*/?>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         if not count:
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
-        finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=mobile1"><script defer src="{base}studio/design.js"></script>'
+        finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=phone2"><script defer src="{base}studio/design.js"></script>'
         s = s.replace('</head>',finish+'</head>',1) if '</head>' in s else s + finish
         assert 'studio/app.js' in s, rel
         # Respect the safe area of phones with a cutout and allow pinch zoom.
-        s = re.sub(r'<meta name="viewport"[^>]*>', '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">', s, count=1, flags=re.I)
+        viewport = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
+        s = re.sub(r'<meta name="viewport"[^>]*>', '', s, flags=re.I)
+        s = s.replace(tags, viewport + tags, 1).replace('href="home.css"', 'href="home.css?v=phone2"')
+        # Legacy lessons ship their own phone breakpoints inside the archived HTML.
+        if lesson in ('1', '2', '3'):
+            narrow = (', (pointer:coarse) and (orientation:portrait) and (max-width:1100px) and (max-aspect-ratio:2/3)'
+                      ', (pointer:coarse) and (orientation:portrait) and (max-device-width:540px)')
+            s = re.sub(r'@media\(max-width:(?:520|740|850)px\)', lambda m: m[0] + narrow, s)
         page.write_text(s,encoding='utf8')
