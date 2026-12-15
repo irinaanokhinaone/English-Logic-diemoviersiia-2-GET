@@ -1,4 +1,4 @@
-import zipfile, pathlib, re
+import zipfile, pathlib, re, base64
 import json, html
 sources = sorted((p for p in pathlib.Path('.').iterdir() if p.is_dir() and re.fullmatch(r'lesson-[1-9]\d*', p.name) and int(p.name.split('-')[1]) > 3), key=lambda p:int(p.name.split('-')[1]))
 numbers = [1,2,3] + [int(p.name.split('-')[1]) for p in sources]
@@ -119,3 +119,12 @@ build_catalog("site")
 
 from studio_build import install
 install(pathlib.Path("site"))
+
+# Bundle the five garden frames in the lesson so changing slides never waits on the network.
+garden = pathlib.Path('site/lesson-11/index.html')
+if garden.exists():
+    def inline_frame(match):
+        data = (garden.parent / match[1]).read_bytes()
+        return 'src="data:image/webp;base64,' + base64.b64encode(data).decode('ascii') + '"'
+    page = re.sub(r'src="(scene-\d+\.webp)"', inline_frame, garden.read_text(encoding="utf-8"))
+    garden.write_text(page, encoding="utf-8")
