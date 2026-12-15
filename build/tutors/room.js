@@ -14,7 +14,8 @@ const topics=[
  ['У кастрюли','Does he like meat?','Когда начинать вопрос с does?'],
  ['Кот и мышонок','He doesn’t see me.','В чём разница между don’t и doesn’t?'],
  ['Фотоальбом Рейчел','Who is in this photo?','Как описать фотографию по-английски?'],
- ['Кот на яблоне','Can you help me?','Как попросить о помощи с помощью can?']
+ ['Кот на яблоне','Can you help me?','Как попросить о помощи с помощью can?'],
+ ['Тайное свидание','Are they watching football?','Как рассказать о действии прямо сейчас?']
 ];
 const $=id=>document.getElementById(id);
 const show=(id,on=true)=>$(id).hidden=!on;

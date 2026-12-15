@@ -72,7 +72,7 @@ function render(){
  $('story').textContent=end?'Рыжий свернулся на коленях у Рейчел. В альбоме теперь будет ещё одна фотография.':tasks[i][1];
  $('exercise').hidden=end;$('finish').hidden=!end;$('again').hidden=!end;
  $('back').textContent=i?'← Назад':'← Альбом';
- $('next').textContent=end?'К урокам →':i===5?'К финалу →':'Далее →';
+ $('next').textContent=end?'Урок 12 →':i===5?'К финалу →':'Далее →';
  $('next').disabled=false;
  $('rule').open=i===0&&done===0;$('vocab').open=false;
  $('audioStatus').textContent='';
@@ -89,7 +89,7 @@ function move(j){i=j;render();window.scrollTo(0,0);$('title').focus({preventScro
 $('undo').onclick=()=>{choice.pop();update()};
 $('clear').onclick=()=>{choice=[];update()};
 $('back').onclick=()=>i?move(i-1):location.assign('../lesson-10/#result');
-$('next').onclick=()=>{if(i===tasks.length)location.assign('../');else if(i<done)move(i+1)};
+$('next').onclick=()=>{if(i===tasks.length)location.assign('../lesson-12/');else if(i<done)move(i+1)};
 $('again').onclick=e=>{e.preventDefault();done=0;save();move(0)};
 for(const [, ,ru,en] of tasks){const b=button(en,'Послушать '+en,()=>play(en));const hint=document.createElement('small');hint.textContent=ru;b.append(hint);$('review').append(b)}
 for(const el of $('terms').children){const {word,ru}=el.dataset;el.append(speaker(word),document.createTextNode(word+' — '+ru))}
