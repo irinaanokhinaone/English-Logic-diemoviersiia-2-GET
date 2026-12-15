@@ -36,6 +36,32 @@
 #review small{display:block;font-weight:400;margin:5px 0 0 19px}
 #again{display:block;text-align:center;margin:14px 18px;text-decoration:none}
 #audioStatus:empty{display:none}
-@media(min-width:761px){.spread{display:grid;grid-template-columns:1.05fr 1fr}.spread figure{border-bottom-right-radius:20px}}
-@media(max-width:760px){#garden{max-width:530px;border-radius:0}#garden .leaf{padding:12px 16px}#garden section{padding:14px}#garden figcaption{font-size:17px;padding:12px 15px 16px}#terms{grid-template-columns:1fr}#garden #vocab,#garden .nav{margin-inline:14px}}
+/* Use actual lesson width even when iOS reports a large layout viewport. */
+#garden{container:lesson / inline-size}
+#garden .spread{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr))}
+#garden .spread>*{min-width:0}
+#garden #bank>div{display:grid;grid-template-columns:minmax(0,1fr) 44px}
+#garden .pick{width:100%;overflow-wrap:anywhere;line-height:1.25}
+#garden #line{display:grid;grid-template-columns:minmax(0,1fr) 44px}
+#garden #answer{overflow-wrap:anywhere}
+#garden .examples>div{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:6px;padding:8px 0;border-top:1px solid #76988050;font-size:15px}
+#garden .examples b{font-weight:850}
+#garden #rule p{margin:5px 0 12px}
+#garden #rule summary{font-size:16px}
+#garden #vocab{margin-top:4px}
+@container lesson (max-width:739px){
+ #garden .leaf{padding:12px 16px}
+ #garden section{padding:14px}
+ #garden figcaption{font-size:17px;padding:12px 15px 16px}
+ #terms{grid-template-columns:1fr}
+ #garden #vocab,#garden .nav{margin-inline:14px}
+ #garden h1{font-size:31px}
+}
+@container lesson (max-width:360px){
+ #garden section{padding:10px}
+ #garden .examples>div{grid-template-columns:1fr;gap:1px;padding:5px 0}
+ #garden .pick{font-size:15px}
+ #garden #rule summary{font-size:14px}
+}
+@media(max-width:760px),(pointer:coarse) and (orientation:portrait){#garden{max-width:560px;border-radius:0}}
 @media(prefers-reduced-motion:no-preference){#scene,#bank>div{animation:gardenIn .35s ease-out}@keyframes gardenIn{from{opacity:.5;transform:translateY(4px)}}}

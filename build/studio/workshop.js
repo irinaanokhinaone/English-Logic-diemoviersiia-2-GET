@@ -23,7 +23,7 @@ const lexicon=[
  'meat мясо|pot кастрюля|eat есть|like нравиться|milk молоко',
  'mouse мышь|catch ловить|want хотеть|help помогать|know знать',
  'photo фотография|album альбом|look смотреть|remember помнить|story история',
- 'climb взбираться|tree дерево|reach дотянуться|ladder лестница|garden сад'
+ 'jump прыгать|tree дерево|reach дотянуться|ladder лестница|garden сад'
 ].map(set=>set.split('|').map(pair=>pair.split(' ')));
 let mode='talk', round=0, right=0, order=[], picked=[], left=null, pairs=[], misses=new Set();
 const workshopNames={talk:'Диалог',build:'Собери фразу',ear:'На слух',match:'Пары'};

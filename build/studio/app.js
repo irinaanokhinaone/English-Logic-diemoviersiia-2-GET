@@ -42,7 +42,7 @@ read();
 const theme=()=>doc.dataset.elTheme=state.dark?'night':'day';
 theme();
 const topics=['На рыбалке','На кухне','После ужина','На пикнике','У озера','На развилке','Рейчел и кот','У кастрюли','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне'];
-const rules=['С I ставим am, с you — are.','С he, she и it ставим is.','С we и they ставим are.','Для отрицания поставь not после am, is или are.','В вопросе с to be перенеси am, is или are в начало.','Where — где, who — кто, why — почему, what — что.','Для действия нужен смысловой глагол. С he, she и it добавь -s или -es.','В вопросе о действии ставь does с he, she, it. С остальными используй do. После них глагол без -s.','После don’t и doesn’t глагол идёт без -s. С he, she и it выбирай doesn’t.','Повтори формы to be и вопросы о действиях.','После can и can’t ставь глагол без to и без -s. В вопросе перенеси can в начало.'];
+const rules=['С I ставим am, с you — are.','С he, she и it ставим is.','С we и they ставим are.','Для отрицания поставь not после am, is или are.','В вопросе с to be перенеси am, is или are в начало.','Where — где, who — кто, why — почему, what — что.','Для действия нужен смысловой глагол. С he, she и it добавь -s или -es.','В вопросе о действии ставь does с he, she, it. С остальными используй do. После них глагол без -s.','После don’t и doesn’t глагол идёт без -s. С he, she и it выбирай doesn’t.','Повтори формы to be и вопросы о действиях.','Can — могу, can’t — не могу. I can jump. Я умею прыгать. Чтобы спросить, начни с can. Can I jump?'];
 // Each row contains a translation, a sentence, the missing word and distractors.
 const deck=[
 ['Я Лео.','I _ Leo.','am','are','is'],
@@ -75,7 +75,7 @@ const deck=[
 ['Они сыты?','_ they full?','Are','Is','Do'],
 ['Он хочет помочь мышонку?','_ he want to help the mouse?','Does','Is','Do'],
 ['Она не дома.','She _ not at home.','is','are','does'],
-['Кот умеет лазать по деревьям.','The cat _ climb trees.','can','is','does'],
+['Кот умеет прыгать.','The cat _ jump.','can','is','does'],
 ['Я не могу до него дотянуться.','I _ reach him.','can’t','am not','doesn’t'],
 ['Ты можешь мне помочь?','_ you help me?','Can','Does','Are']
 ];
