@@ -35,7 +35,7 @@ const scenes=[
 ['Четыре билета','Брэд и Анджелина зовут друзей на футбол. Что происходит прямо сейчас? За каждую верную фразу получишь гол.',25],
 ['На стадион!','Кто выполняет действие? Выбери am, is или are.',0],
 ['На трибуне','Ты комментатор. Расскажи, что видишь на трибуне.',2],
-['Гол! А где кот?','Все вскочили с мест. Скажи, чего сейчас не происходит. Поставь not после помощника.',31],
+['Гол! А где кот?','Все вскочили с мест. Скажи, чего сейчас не происходит. Поставь not после am, is или are.',31],
 ['Камера поцелуев','Перерыв. Кого покажут на экране? Послушай и собери фразу.',29],
 ['Так вот он где!','Чтобы задать вопрос, перенеси am, is или are в начало.',10],
 ['Взгляд на трибунах','Зрители замерли. Задай вопросы о том, что видишь.',13],
@@ -48,40 +48,65 @@ const key='english-logic.match.1';
 let done=0,pos=-1,ambient=true,slide=-1;
 try{const n=Number(localStorage.getItem(key));if(Number.isInteger(n)&&n>=0&&n<=25)done=n}catch{}
 function save(){try{localStorage.setItem(key,done)}catch{}}
-const voice=new Audio(),crowd=new Audio('audio/crowd.mp3'),effect=new Audio();
-crowd.loop=true;effect.volume=.48;
-let ctx,bed,accent;
+const voice=new Audio(),effect=new Audio();
+const track='stands.mp3';
+let ctx,bed,accent,buffer,source,loading,fallback,stopped=false;
 function mixer(){
- if(ctx){ctx.resume().catch(()=>{});return}
- try{
-  ctx=new (window.AudioContext||window.webkitAudioContext)();
-  function channel(a){
-   const gain=ctx.createGain();
-   ctx.createMediaElementSource(a).connect(gain).connect(ctx.destination);
-   a.volume=1;return gain
-  }
-  bed=channel(crowd);accent=channel(effect)
- }catch{}
+ if(fallback)return;
+ if(!ctx){
+  try{
+   ctx=new (window.AudioContext||window.webkitAudioContext)();
+   bed=ctx.createGain();bed.connect(ctx.destination);
+   accent=ctx.createGain();
+   ctx.createMediaElementSource(effect).connect(accent).connect(ctx.destination);
+  }catch{if(!bed)useFallback()}
+ }
+ if(!ctx)return;
+ if(ctx.state!=='running')ctx.resume().catch(()=>{});
+ if(!loading&&!buffer){
+  loading=fetch(track).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()})
+   .then(bytes=>ctx.decodeAudioData(bytes))
+   .then(data=>{buffer=data;sound()}).catch(useFallback);
+ }
 }
-document.addEventListener('click',()=>{mixer();sound()}, {once:true,capture:true});
-function stop(){for(const a of [voice,crowd,effect])a.pause()}
+function useFallback(){
+ fallback=new Audio(track);fallback.loop=true;sound()
+}
+function silence(){
+ if(source){source.stop();source.disconnect();source=null}
+ fallback?.pause();effect.pause()
+}
+function stop(){stopped=true;voice.pause();silence()}
 function sound(event=false){
- if(bed)bed.gain.setTargetAtTime(voice.paused ? .22 : .035,ctx.currentTime,.045);else crowd.volume=voice.paused ? .22 : .035;
- if(accent)accent.gain.setTargetAtTime(voice.paused ? .5 : .08,ctx.currentTime,.045);else effect.volume=voice.paused ? .5 : .08;
- if(!ambient||slide<2||slide>8||document.hidden){crowd.pause();effect.pause();return}
- if(crowd.paused)crowd.play().catch(()=>{});
+ if(stopped||!ambient||slide<2||slide>8||document.hidden){silence();return}
+ const level=voice.paused ? .26:.035;
+ if(bed)bed.gain.setTargetAtTime(level,ctx.currentTime,.055);
+ if(accent)accent.gain.setTargetAtTime(voice.paused ? .5:.08,ctx.currentTime,.045);
+ else effect.volume=voice.paused ? .5:.08;
+ if(buffer&&!source){
+  source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;
+  source.connect(bed);source.start()
+ }
+ if(fallback){
+  fallback.volume=level;
+  if(!voice.paused)fallback.pause();
+  else if(fallback.paused)fallback.play().catch(()=>{})
+ }
  if(event){
   effect.pause();
   const file=({2:'whistle',3:'clap',4:'whistle',7:'chant',8:'clap'})[slide];
   if(file){effect.src='audio/'+file+'.mp3';effect.play().catch(()=>{})}
  }
 }
-voice.onplay=voice.onended=()=>sound();
+$('match').addEventListener('click',()=>{stopped=false;mixer();sound()},true);
+voice.onplay=voice.onended=voice.onerror=()=>sound();
 function speak(i){
  voice.src='audio/'+i+'.mp3';
  voice.play().catch(err=>{if(err.name!=='AbortError')$('status').textContent='Повтори звук кнопкой ▷'});
 }
-document.addEventListener('visibilitychange',()=>document.hidden?stop():sound());
+function resumeMatch(){if(!stopped){if(ctx)mixer();sound()}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){voice.pause();silence()}else resumeMatch()});
+addEventListener('pageshow',e=>{if(e.persisted){stopped=false;resumeMatch()}});
 addEventListener('pagehide',stop);
 document.addEventListener('el:practice',stop);
 $('fx').onclick=()=>{ambient=!ambient;$('fx').textContent='Трибуны · '+(ambient?'вкл':'выкл');$('fx').setAttribute('aria-pressed',String(ambient));sound(true)};
@@ -133,7 +158,7 @@ function exercise(t){
   const go=button('В эфир →',()=>{});go.type='submit';form.onsubmit=e=>{e.preventDefault();check(input.value)};form.append(input,go);
   const hint=el('details');hint.append(el('summary','Нужна подсказка?'),el('p',en));t.append(form,hint)
  }else{
-  if(kind==='hear')t.append(button('▷ Послушать фразу',()=>speak(pos),'primary'));
+  if(kind==='hear')t.append(button('▷ Послушать фразу',()=>speak(pos),'primary listen'));
   bank(t,en)
  }
 }

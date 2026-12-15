@@ -37,3 +37,6 @@ body{margin:0}
 #match svg{width:17px;height:17px}
 @media(max-width:800px){#match{max-width:530px;display:block;margin-top:8px}#match section+section{padding:14px}#match .board{padding:8px 13px}#match #fx,#match #comment{min-height:38px;font-size:14px}#match .row{margin:6px 0}}
 @media(max-width:370px){#match .pair{flex-basis:45%}#match .board{letter-spacing:0}#match output{font-size:17px}}
+
+#match #task small + .listen{display:flex;width:100%;margin:12px 0 8px;min-height:48px}
+#match #samples button+button{margin-top:9px}
