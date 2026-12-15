@@ -48,66 +48,110 @@ const key='english-logic.match.1';
 let done=0,pos=-1,ambient=true,slide=-1;
 try{const n=Number(localStorage.getItem(key));if(Number.isInteger(n)&&n>=0&&n<=25)done=n}catch{}
 function save(){try{localStorage.setItem(key,done)}catch{}}
-const voice=new Audio(),effect=new Audio();
 const track='stands.mp3?v=soft1';
-let ctx,bed,accent,buffer,source,loading,fallback,stopped=false;
+const effects={2:'audio/whistle.mp3',3:'applause.mp3',4:'audio/whistle.mp3',7:'audio/chant.mp3',8:'applause.mp3'};
+const sceneAt=n=>n<0?0:n>=tasks.length?9:tasks[n][0];
+const speechURL=i=>'audio/'+i+'.mp3';
+const frames=new Map(),clips=new Map();
+let ctx,bed,accent,stopped=false,transition=0;
 function mixer(){
- if(fallback)return;
  if(!ctx){
   try{
    ctx=new (window.AudioContext||window.webkitAudioContext)();
    bed=ctx.createGain();bed.connect(ctx.destination);
-   accent=ctx.createGain();
-   ctx.createMediaElementSource(effect).connect(accent).connect(ctx.destination);
-  }catch{if(!bed)useFallback()}
+   accent=ctx.createGain();accent.connect(ctx.destination);
+  }catch{return}
  }
- if(!ctx)return;
  if(ctx.state!=='running')ctx.resume().catch(()=>{});
- if(!loading&&!buffer){
-  loading=fetch(track).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()})
-   .then(bytes=>ctx.decodeAudioData(bytes))
-   .then(data=>{buffer=data;sound()}).catch(useFallback);
+}
+function picture(id){
+ if(!frames.has(id)){
+  const img=id===0&&slide<=0?$('frame'):new Image();
+  if(!img.getAttribute('src'))img.src=id+'.webp';
+  const ready=img.decode().then(()=>img,()=>{frames.delete(id);return null});
+  frames.set(id,ready);
  }
+ return frames.get(id)
 }
-function useFallback(){
- fallback=new Audio(track);fallback.loop=true;sound()
+function prepare(url){
+ if(!clips.has(url)){
+  const bytes=fetch(url).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()})
+   .catch(()=>{clips.delete(url);return null});
+  clips.set(url,{bytes})
+ }
+ const entry=clips.get(url);
+ if(!ctx)return entry.bytes;
+ return entry.decoded??=entry.bytes.then(data=>data?ctx.decodeAudioData(data):null).catch(()=>null)
 }
-function silence(){
- if(source){source.stop();source.disconnect();source=null}
- fallback?.pause();effect.pause()
+function warmScene(id){
+ const list=[picture(id)];
+ if(ambient&&effects[id])list.push(prepare(effects[id]));
+ if(id===4||id===9)list.push(prepare(speechURL(scenes[id][2])));
+ return Promise.all(list)
 }
-function stop(){stopped=true;voice.pause();silence()}
+function warm(){
+ const next=slide===0&&done?sceneAt(done):slide+1;
+ if(next<scenes.length)warmScene(next);
+ if(slide>0)picture(slide-1);
+ if(slide===0&&next!==1)warmScene(1);
+ if(ambient&&next>=2&&next<=8)prepare(track);
+ for(const i of [pos,pos+1,slide===0?done:-1,scenes[slide][2]])
+  if(i>=0&&i<words.length)prepare(speechURL(i));
+ for(const id of frames.keys())if(Math.abs(id-slide)>1&&id!==next)frames.delete(id);
+}
+function channel(loop=false){
+ const audio=new Audio();audio.loop=loop;
+ let node,serial=0,url='';
+ function pause(){
+  ++serial;url='';audio.pause();
+  if(node){node.onended=null;node.stop();node.disconnect();node=null}
+ }
+ function play(path,output){
+  if(loop&&url===path)return;
+  pause();url=path;
+  const token=serial;
+  function end(failed){
+   if(token!==serial)return;
+   url='';node=null;
+   if(!loop)sound();
+   if(failed&&audio===voice.audio)$('status').textContent='Повтори звук кнопкой ▷'
+  }
+  function nativePlay(){
+   audio.onended=()=>end(false);audio.src=path;
+   audio.play().catch(()=>end(true))
+  }
+  if(!ctx){nativePlay();return}
+  prepare(path).then(data=>{
+   if(serial!==token)return;
+   if(!data){nativePlay();return}
+   node=ctx.createBufferSource();node.buffer=data;node.loop=loop;
+   node.connect(output||ctx.destination);node.onended=()=>end(false);node.start()
+  })
+ }
+ return {audio,pause,play,get paused(){return !url}}
+}
+const voice=channel(),effect=channel(),crowd=channel(true);
+function silence(){crowd.pause();effect.pause()}
+function stop(){transition++;$('match').removeAttribute('aria-busy');stopped=true;voice.pause();silence()}
 function sound(event=false){
  if(stopped||!ambient||slide<2||slide>8||document.hidden){silence();return}
  const level=voice.paused ? .26:.035;
- if(bed)bed.gain.setTargetAtTime(level,ctx.currentTime,.055);
- const strength=(slide===3||slide===8) ? .31 : .5;
- const volume=voice.paused ? strength : strength*.16;
- if(accent)accent.gain.setTargetAtTime(volume,ctx.currentTime,.035);
- else effect.volume=volume;
- if(buffer&&!source){
-  source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;
-  source.connect(bed);source.start()
- }
- if(fallback){
-  fallback.volume=level;
-  if(!voice.paused)fallback.pause();
-  else if(fallback.paused)fallback.play().catch(()=>{})
- }
+ const volume=((slide===3||slide===8) ? .31 : .5)*(voice.paused?1:.16);
+ if(bed)bed.gain.setTargetAtTime(level,ctx.currentTime,.045);
+ if(accent)accent.gain.setTargetAtTime(volume,ctx.currentTime,.025);
+ crowd.audio.volume=level;effect.audio.volume=volume;
+ crowd.play(track,bed);
  if(event){
   effect.pause();
-  const file=({2:'whistle',3:'clap',4:'whistle',7:'chant',8:'clap'})[slide];
-  if(file){effect.src=file==='clap'?'applause.mp3':'audio/'+file+'.mp3';effect.play().catch(()=>{})}
+  if(effects[slide])effect.play(effects[slide],accent)
  }
 }
 $('match').addEventListener('click',()=>{stopped=false;mixer();sound()},true);
-voice.onplay=voice.onended=voice.onerror=()=>sound();
 function speak(i){
- voice.src='audio/'+i+'.mp3';
- voice.play().catch(err=>{if(err.name!=='AbortError')$('status').textContent='Повтори звук кнопкой ▷'});
+ voice.play(speechURL(i));sound()
 }
 function resumeMatch(){if(!stopped){if(ctx)mixer();sound()}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){voice.pause();silence()}else resumeMatch()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){transition++;$('match').removeAttribute('aria-busy');voice.pause();silence()}else resumeMatch()});
 addEventListener('pageshow',e=>{if(e.persisted){stopped=false;resumeMatch()}});
 addEventListener('pagehide',stop);
 document.addEventListener('el:practice',stop);
@@ -138,6 +182,8 @@ function bank(parent,text){
  const display=w=>['i','brad','rachel'].includes(w)?w[0].toUpperCase()+w.slice(1):w;
  function update(){result.textContent=choice.map(display).join(' ')||'…';$('status').textContent='';if(choice.length===target.length)check(choice.join(' '))}
  for(const w of pool){
+  const id=words.indexOf(w);
+  if(id>=0)prepare(speechURL(id));
   const pair=el('div','','pair'),play=button('',()=>speak(words.indexOf(w)));
   play.setAttribute('aria-label','Послушать '+w);
   play.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14" stroke="currentColor" fill="none" stroke-width="2"/></svg>';
@@ -164,17 +210,20 @@ function exercise(t){
   bank(t,en)
  }
 }
-function render(){
- const scene=pos<0?0:pos===tasks.length?9:tasks[pos][0];
+function render(img){
+ const scene=sceneAt(pos);
  const [title,story]=scenes[scene],t=$('task');
  if(scene!==slide){
-  slide=scene;$('frame').src=slide+'.webp';$('frame').alt=title+'. '+story;
+  slide=scene;
+  if(img&&img!==$('frame')){
+   img.id='frame';img.width=1536;img.height=1024;$('frame').replaceWith(img)
+  }else if(!img&&slide!==0)$('frame').src=slide+'.webp';
+  $('frame').alt=title+'. '+story;
   $('number').textContent=(slide+1)+' / 10';$('title').textContent=title;$('story').textContent=story;
   $('rule').open=slide===0;$('call').hidden=true;
   $('stage').textContent=slide===0?'ТАЙНОЕ СВИДАНИЕ':slide<3?'УТВЕРЖДЕНИЕ':slide<5?'ОТРИЦАНИЕ':slide<7?'ВОПРОС':slide<9?'КОММЕНТАТОР':'ФИНАЛ';
-  sound(true);
   if(slide===4||slide===9)speak(scenes[slide][2]);
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('frame').animate?.([{opacity:.25},{opacity:1}],350)
+  sound(true);
  }
  $('score').textContent=String(done).padStart(2,'0')+' / 25';$('fill').style.width=done*4+'%';
  $('status').textContent='';t.replaceChildren();
@@ -185,10 +234,27 @@ function render(){
   t.append(button('▷ They are sleeping.',()=>speak(28)),el('p','Они спят.'),button('Пройти ещё раз',()=>{done=0;save();move(-1)}))
  }else if(pos===-1){if(done)t.append(button(done===25?'К финалу':'Продолжить · '+(done+1),()=>move(done)))}
  else exercise(t)
+ warm();
 }
-function move(n){
- if(n< -1||n>done)return;
- voice.pause();const was=slide;pos=n;render();
+async function move(n){
+ if(n< -1||n>done||$('match').hasAttribute('aria-busy'))return;
+ const was=slide,target=sceneAt(n),token=++transition;
+ voice.pause();sound();
+ let img;
+ if(was!==target){
+  $('match').setAttribute('aria-busy','true');
+  const timer=setTimeout(()=>{if(token===transition)$('status').textContent='Загружаем сцену…'},240);
+  const media=warmScene(target);
+  // A slow effect must not hold up the lesson.
+  let limit;
+  const ready=Promise.race([media,new Promise(resolve=>{limit=setTimeout(resolve,450)})]);
+  let imgLimit;
+  [img]=await Promise.all([Promise.race([picture(target),new Promise(resolve=>{imgLimit=setTimeout(()=>resolve(null),8000)})]),ready]);
+  clearTimeout(timer);clearTimeout(limit);clearTimeout(imgLimit);
+  if(token!==transition)return;
+  $('match').removeAttribute('aria-busy');
+ }
+ voice.pause();pos=n;render(img);
  if(was!==slide)window.scrollTo(0,0);
  else if($('task').getBoundingClientRect().bottom>innerHeight)$('task').scrollIntoView({block:'nearest'});
  sound()
