@@ -159,7 +159,7 @@ const art=n=>'<img class="elArt" src="'+photo(n)+'" alt="'+topics[n-1]+'">';
 const pick=()=>'<select aria-label="Тема тренировки" id="elTopic">'+topics.map((t,i)=>'<option value="'+(i+1)+'" '+(current===i+1?'selected':'')+'>'+(i+1)+' · '+t+'</option>').join('')+'</select>';
 function draw(title,content){
  stop();
- box.innerHTML='<div class="top">'+btn('practice','English Logic','link')+btn('close','Закрыть ×','link')+'</div><h2>'+title+'</h2>'+content+
+ box.innerHTML='<div class="top">'+'<a class="link" href="'+root.href+'">English Logic</a>'+btn('close','Закрыть ×','link')+'</div><h2>'+title+'</h2>'+content+
  '<div role="status" id="elMessage"></div>'+(offline?'<p>Браузер блокирует сохранение. Данные доступны до закрытия страницы.</p>':'');
  if(!panel.open){
   document.dispatchEvent(new Event('el:practice'));

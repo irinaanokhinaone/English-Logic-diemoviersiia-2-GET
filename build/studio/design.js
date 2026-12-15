@@ -1,4 +1,5 @@
 (() => {
+ const home=new URL('../',document.currentScript.src || new URL('studio/design.js',document.baseURI));
  const paths={
  book:'M12 6Q7 2 2 4v15q5-2 10 1 5-3 10-1V4q-5-2-10 2v14',
  practice:'m13 2-10 12h8l-1 8 11-13h-9z',
@@ -58,7 +59,14 @@
   if(header){
    const brand=$('strong',header), top=$('div',header), nav=$('nav',header);
    const logo=document.createElement('a');
-   logo.className='elLogo';logo.href=role==='home'?'./':$('a',bar).href;
+   logo.className='elLogo';logo.href=home.href;
+   logo.setAttribute('aria-label','English Logic — главное меню');
+   if(role==='home')logo.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;
+    e.preventDefault();
+    if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+    window.scrollTo({top:0,behavior:'instant'});
+   });
    logo.innerHTML=icon('book')+'English Logic';brand.replaceWith(logo);
    const music=$('span button',top);
    if(music){music.innerHTML=icon('music');music.classList.add('elTool')}
