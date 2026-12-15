@@ -151,3 +151,111 @@ html.polished #elBox .week i{transform-origin:bottom}
 @media(prefers-reduced-motion:reduce){
  .polished *,.polished *::before,.polished *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Compact layout follows the viewport, including split view and phone rotation. */
+@media (max-width:700px), (pointer:coarse) and (max-width:960px) and (max-height:520px) {
+ html.polished {
+  --phone-gutter:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));
+  --phone-bottom:env(safe-area-inset-bottom,0px);
+  -webkit-text-size-adjust:100%;
+  scroll-padding-block:12px calc(18px + var(--phone-bottom))
+ }
+ html.polished body{min-height:100svh}
+ html.polished[data-el-page] body header[data-el-global-header]{
+  padding:calc(6px + env(safe-area-inset-top,0px)) var(--phone-gutter) 6px!important;
+  gap:4px!important;align-items:center!important
+ }
+ html.polished [data-el-global-header] button.elTool{
+  height:44px!important;width:44px!important;background:transparent!important;border:none!important
+ }
+ html.polished [data-el-global-header] button.elTool.elMore{display:grid!important}
+ html.polished .elTools{gap:0;margin-inline-end:-6px}
+ html.polished .elLogo{letter-spacing:-.7px!important}
+ html.polished[data-el-page] body [data-el-global-header]:not(.moreOpen) nav>a{display:none!important}
+ html.polished[data-el-page] body [data-el-global-header] nav{flex-wrap:wrap!important;width:100%}
+ html.polished[data-el-page] body [data-el-global-header] nav>a{flex:1 0 29%;height:44px!important}
+ html.polished[data-el-page] body [data-el-global-header] nav button{
+  flex:1 0 22%;font:500 12px/1.1 system-ui!important;min-height:44px;
+  padding:4px 1px!important;border-radius:12px!important
+ }
+ html.polished[data-el-page=home]{scroll-padding-bottom:calc(90px + var(--phone-bottom))}
+ html.polished[data-el-page=home] body{padding-bottom:calc(82px + var(--phone-bottom))}
+ html.polished[data-el-page=home] body [data-el-global-header] nav{
+  position:fixed;inset:auto 0 0;z-index:60;box-sizing:border-box;
+  background:var(--forest);box-shadow:0 -4px 24px #0e2e221a;
+  border-top:1px solid #ffffff24;display:flex!important;
+  gap:3px!important;padding:6px var(--phone-gutter) calc(6px + var(--phone-bottom))!important
+ }
+ html.polished[data-el-page=home] body [data-el-global-header] nav button{
+  flex-direction:column;gap:4px;height:53px!important
+ }
+ html.polished[data-el-page=home] body [data-el-global-header] nav button .elGlyph{width:21px!important;height:21px!important}
+ html.polished[data-el-page=home] body [data-el-global-header] nav a{order:-1}
+ html.polished[data-el-page=home] body:has(#findLesson:focus) [data-el-global-header] nav{display:none!important}
+ html.polished[data-el-page=home] main{margin:12px auto;width:min(calc(100% - 2 * var(--phone-gutter)),520px)}
+ html.polished .feature{border-radius:20px}
+ html.polished .resume{padding:12px 14px}
+ html.polished .resume h2{font-size:clamp(14px,4.2vw,18px)}
+ html.polished #open{min-height:46px;gap:6px;font-size:14px;padding:12px 14px}
+ html.polished .hub{margin-top:19px;gap:10px}
+ html.polished .dayHead h2{font-size:30px}
+ html.polished .goal{padding:12px 14px;border-radius:17px}
+ html.polished .goal strong{font-size:16px}
+ html.polished .modes{gap:9px}
+ html.polished .modes button{min-height:76px;padding:7px;gap:8px;line-height:1.15}
+ html.polished .modes img{width:31%;height:60px;border-radius:10px}
+ html.polished .modes strong{font-size:14px}
+ html.polished .modes small{font-size:12px;line-height:1.2}
+ html.polished .quick button,html.polished .filters button{min-height:44px;font-size:12px}
+ html.polished[data-el-page=home] .wheel article button{width:44px;height:44px}
+ html.polished .wheel article strong{overflow-wrap:anywhere}
+ html.polished .elBar{margin:6px auto;gap:4px;padding-inline:var(--phone-gutter)}
+ html.polished .elBar :is(button,a),html.polished .elSave{min-height:44px}
+ html.polished .elBar .elFocus,html.polished .elSave{min-width:44px}
+ html.polished #elPulse{font-size:12px;text-align:center;padding:0;flex:1}
+ html.polished[data-el-page=lesson] .elBar .elMain{display:none}
+ html.polished.focusMode .elBar{margin:0}
+ html.polished.focusMode .elFocus{top:calc(8px + env(safe-area-inset-top));right:var(--phone-gutter)}
+ html.polished :is(input:not([type=radio],[type=checkbox],[type=range]),select,textarea){font-size:16px!important;max-width:100%;box-sizing:border-box}
+ html.polished :is(.task,.exercise,.card,.step-card) :is(.choice,.verify,.exercise-choice,.word-btn){min-height:44px}
+ html.polished :is(.slide-nav,.bottom,footer){padding-bottom:max(10px,var(--phone-bottom))}
+ html.polished [data-el-lesson-menu]{max-height:calc(100dvh - 135px - env(safe-area-inset-top))!important;overflow-y:auto;overscroll-behavior:contain}
+ html.polished[data-el-page] #elPanel{
+  margin:auto auto 0;width:100%;max-width:540px;max-height:calc(100dvh - 12px - env(safe-area-inset-top));
+  border-radius:24px 24px 0 0;padding:0 0 var(--phone-bottom)
+ }
+ html.polished #elBox{padding:4px 16px 18px}
+ html.polished #elBox .top{position:sticky;top:0;z-index:3;background:var(--el-paper);padding:4px 0}
+ html.polished #elBox button{min-height:44px}
+ html.polished #elBox h2{font-size:28px;margin:6px 0 12px}
+ html.polished #elBox .elArt{max-height:24dvh}
+ html.polished:is([data-el-page=words],[data-el-page=books],[data-el-page=subscription]) header{padding:calc(12px + env(safe-area-inset-top)) var(--phone-gutter) 8px}
+ html.polished:is([data-el-page=words],[data-el-page=books],[data-el-page=subscription]) nav{gap:3px;justify-content:space-between}
+ html.polished:is([data-el-page=words],[data-el-page=books],[data-el-page=subscription]) nav a{display:flex;align-items:center;min-height:44px;font-size:14px;padding:6px}
+ html.polished[data-el-page=books] nav a.brand{flex-basis:100%;font-size:22px}
+ html.polished:is([data-el-page=books],[data-el-page=words]) main{padding:12px var(--phone-gutter) calc(16px + var(--phone-bottom))}
+ html.polished[data-el-page=words] .controls{padding:14px}
+}
+@media (max-width:380px){
+ html.polished [data-el-global-header] .elLogo{font-size:18px!important}
+ html.polished .goal i{display:none}
+ html.polished .modes strong{font-size:13px}
+ html.polished .modes button{padding:5px;min-height:66px}
+ html.polished .modes img{height:54px}
+ html.polished .quick button{font-size:11px}
+ html.polished .elBar #elPulse{display:inline}
+ html.polished .elBar button{padding-inline:7px}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:960px) and (pointer:coarse){
+ html.polished[data-el-page=home] main{display:grid;grid-template-columns:1fr 1fr;width:calc(100% - 2 * var(--phone-gutter));gap:16px;align-items:start}
+ html.polished .hub{margin:0;gap:8px}
+ html.polished .modes img{height:48px}
+ html.polished .modes button{min-height:58px}
+ html.polished .modes small,html.polished .modes .elGlyph,html.polished .goal i{display:none}
+ html.polished[data-el-page=home] .wheel{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html.polished[data-el-page=home] body [data-el-global-header] nav button{flex-direction:row;height:44px!important}
+ html.polished[data-el-page=home] body [data-el-global-header] nav{padding-block:3px calc(3px + var(--phone-bottom))!important}
+ html.polished[data-el-page=lesson] body{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+ html.polished #elBox .top{position:static}
+ html.polished[data-el-page] #elPanel{max-width:92vw}
+}

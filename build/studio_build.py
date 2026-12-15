@@ -58,7 +58,9 @@ def install(root):
         s, count = re.subn(r'<meta charset="utf-8"\s*/?>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         if not count:
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
-        finish = f'<link rel="stylesheet" href="{base}studio/design.css"><script defer src="{base}studio/design.js"></script>'
+        finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=mobile1"><script defer src="{base}studio/design.js"></script>'
         s = s.replace('</head>',finish+'</head>',1) if '</head>' in s else s + finish
         assert 'studio/app.js' in s, rel
+        # Respect the safe area of phones with a cutout and allow pinch zoom.
+        s = re.sub(r'<meta name="viewport"[^>]*>', '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">', s, count=1, flags=re.I)
         page.write_text(s,encoding='utf8')
