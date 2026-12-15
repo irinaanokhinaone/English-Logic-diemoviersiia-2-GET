@@ -104,18 +104,19 @@ function stepMode(){
  let content='<progress max="3" value="'+round+'"></progress>';
  if(mode==='talk'){
   const scene=scenes[current-1];
-  content+=art(current)+'<div class="speech">'+escape(scene[round][0])+btn('sayLine','▶ Слушать','link')+'</div><p>Ответь по-английски · '+ru+'</p>'+
+  content+=art(current)+'<div class="speech">'+escape(scene[round][0])+btn('sayLine','▷ Слушать','link')+'</div><p>Ответь по-английски · '+ru+'</p>'+
    '<div id="attempt">'+shuffle([0,1,2]).map(i=>btn('reply:'+i,scene[i][1])).join('')+'</div>';
  }else{
   const words=en.replace(/[.?!]$/,'').split(' ');
   order=shuffle(words.slice());picked=[];
   const sequential=()=>[order,order.slice().reverse()].some(v=>v.join(' ')===words.join(' '));
   if(sequential()&&words.length>2)[order[0],order[1]]=[order[1],order[0]];
-  content+=(mode==='ear'?'<div class="soundwave">'+Array.from({length:29},(_,i)=>'<i style="height:'+(10+Math.abs(Math.sin(i*37))*44)+'px"></i>').join('')+'</div>'+btn('speakLine','▶ Слушать фразу','primary')+btn('hint','Показать перевод'):'<p>'+ru+'</p>')+
+  content+=(mode==='ear'?'<div class="soundwave">'+Array.from({length:29},(_,i)=>'<i style="height:'+(10+Math.abs(Math.sin(i*37))*44)+'px"></i>').join('')+'</div>'+btn('speakLine','▷ Слушать фразу','primary')+btn('hint','Показать перевод'):'<p>'+ru+'</p>')+
    '<div id="attempt"><div id="answerLine" aria-live="polite"></div><div class="tokens">'+order.map((w,j)=>btn('token:'+j,escape(w))).join('')+'</div>'+
    btn('undo','← Убрать слово','link')+btn('checkLine','Проверить','primary')+'</div>';
  }
  draw(workshopNames[mode]+' · '+(round+1)+'/3',content+'<div id="feedbackLine" role="status"></div>');
+ if(mode!=='talk')updateLine();
  if(mode==='ear')speak(en);
 }
 function updateLine(){
@@ -125,12 +126,16 @@ function updateLine(){
 }
 function verdict(ok){
  modeScore(ok);
- if(!ok){$('#feedbackLine').innerHTML=reaction(false);return}
+ if(!ok){
+  $('#feedbackLine').innerHTML=reaction(false);
+  if(mode==='talk')$('.bad',$('#feedbackLine')).textContent='Неверно. Сверь ответ с переводом реплики.';
+  return;
+ }
  const [en,ru]=sample();
  $('#attempt').remove();$('progress',box).value=round+1;
- $('#feedbackLine').innerHTML=reaction(true)+'<h3>'+escape(en)+'</h3><p>'+escape(ru)+'</p>'+btn('forwardLine',round===2?'Итоги':'Далее →','primary')+btn('keepLine','В словарь')+btn('speakLine','▶ Послушать');
+ $('#feedbackLine').innerHTML=reaction(true)+'<h3>'+escape(en)+'</h3><p>'+escape(ru)+'</p>'+btn('forwardLine',round===2?'Итоги':'Далее →','primary')+btn('keepLine','В словарь')+btn('speakLine','▷ Послушать');
  $('[data-act="forwardLine"]').focus({preventScroll:true});
- speak(en);
+ if(window.speechSynthesis?.getVoices().some(v=>v.lang.startsWith('en')))speak(en);
 }
 function goal(){
  const pending=state.errors;

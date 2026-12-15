@@ -122,7 +122,7 @@ html[data-el-theme=night] :is(.goal,.logic-card,.logic-intro,.key-row,.lesson-co
 html[data-el-theme=night] :is(.memo div,.logic-card b,.goal b,.album-top span,main mark,.rule-key,.logic-intro b){
  background-color:var(--el-soft)!important;color:var(--el-ink)!important
 }
-html[data-el-theme=night] main :is(small,.small,.muted,.mini-label,.rule-title,.eyebrow,.topline,.subtitle,figcaption,.step-title,.rule-example){color:#c3d6c6!important}
+html[data-el-theme=night][data-el-page=lesson] main :is(small,.small,.muted,.mini-label,.rule-title,.eyebrow,.topline,.subtitle,figcaption,.step-title,.rule-example){color:#c3d6c6!important}
 html[data-el-theme=night] main button.el-word-audio:not(.correct):not(.wrong){background:#e8e8d9!important;color:#173b31!important}
 html[data-el-theme=night] .album-top button{color:var(--el-ink)!important}
 html[data-el-theme=night] main .filters button[aria-pressed=true]{background:var(--el-accent);color:#163d34}

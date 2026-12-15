@@ -1,0 +1,153 @@
+html.polished{
+ --el-bg:#f5f4eb;--el-paper:#fffef9;--el-ink:#193f35;--el-line:#dce1d4;--el-soft:#e2edde;
+ --forest:#133c33;--sand:#ffda8b;--shadow:0 12px 35px #2636260b,0 2px 6px #26362606;
+ background:var(--el-bg);scroll-padding-top:18px
+}
+html.polished[data-el-theme=night]{
+ --el-bg:#0d231f;--el-paper:#19362f;--el-ink:#f6f7e9;--el-soft:#2b5146;--el-line:#36574f;--forest:#102f29
+}
+html.polished body{min-height:100vh;background:radial-gradient(ellipse at 86% 0%,#b4ceaa30,transparent 45rem),var(--el-bg)!important}
+.elGlyph{width:20px!important;height:20px!important;display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;pointer-events:none}
+html.polished[data-el-page] body header[data-el-global-header]{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+ background:var(--forest)!important;padding:13px max(4%,(100% - 1140px)/2)!important;box-shadow:none!important;
+ width:100%!important;max-width:none!important;margin:0!important;line-height:1!important;letter-spacing:normal!important
+}
+html.polished [data-el-global-header]>div:first-child{display:contents!important}
+html.polished [data-el-global-header]>div>span{display:flex!important;align-items:center!important;order:3;gap:4px!important}
+html.polished [data-el-global-header] .elLogo{
+ display:flex!important;align-items:center;gap:9px;color:#fff9eb!important;white-space:nowrap;letter-spacing:-.7px;
+ font:bold 23px/1 Georgia,serif!important;width:auto!important;position:static!important;padding:0!important;text-decoration:none!important
+}
+.elLogo .elGlyph{color:var(--sand);width:29px!important;height:29px!important;stroke-width:1.45}
+html.polished .elTools{display:flex;gap:6px;align-items:center;order:4;flex:none}
+html.polished [data-el-global-header] button.elTool{
+ display:grid!important;place-items:center;opacity:1!important;width:36px!important;height:36px!important;margin:0!important;
+ color:#f8f4dc!important;border:1px solid #ffffff36!important;border-radius:50%!important;padding:0!important;background:#ffffff08!important;cursor:pointer
+}
+html.polished [data-el-global-header] button.elTool[aria-pressed=true]{color:var(--sand)!important;background:#ffffff24!important}
+html.polished [data-el-global-header] button.elTool.elMore{display:none!important}
+html.polished[data-el-page] body [data-el-global-header] nav{display:flex!important;order:2;align-items:center;flex-wrap:nowrap!important;padding:0!important;gap:2px!important;margin:0!important}
+html.polished[data-el-page] body [data-el-global-header] nav>*{
+ display:flex!important;align-items:center;justify-content:center;gap:6px;
+ color:#fff9e9!important;text-decoration:none!important;padding:9px!important;
+ height:38px!important;margin:0!important;font:500 13px/1.1 system-ui!important;white-space:nowrap
+}
+html.polished [data-el-global-header] nav .elGlyph{width:16px!important;height:16px!important}
+html.polished[data-el-page] body [data-el-global-header] nav a[data-el-subscription]{color:var(--sand)!important}
+html.polished .elBar{max-width:730px;padding:0 12px;justify-content:space-between;margin:16px auto;gap:6px}
+html.polished .elBar a{display:flex;gap:4px;align-items:center;background:transparent;border:none;padding:6px 0}
+.elBar .elGlyph{width:17px!important;height:17px!important}
+.elBar .elFocus{padding:9px;border-radius:50%}
+html.polished .elBar [hidden],html.polished .hub [hidden]{display:none!important}
+html.polished.focusMode[data-el-page] body header[data-el-global-header],html.polished.focusMode .elBar>*:not(.elFocus){display:none!important}
+html.focusMode .elBar{margin:0;padding:0}
+html.focusMode .elFocus{position:fixed;top:10px;right:9px;z-index:100;box-shadow:0 3px 15px #05261b40}
+html.polished .elDate{font:500 13px system-ui;opacity:.8;text-align:right}
+html.polished .elDate::first-letter{text-transform:uppercase}
+html.polished .goal{background:radial-gradient(ellipse at 100% 140%,#46715a,transparent 67%),#17483b;box-shadow:var(--shadow)}
+html.polished .goal i{display:grid;place-items:center;border:1px solid #ffda8b60;width:34px;height:34px;border-radius:100%;flex:none}
+html.polished .modes button{position:relative;overflow:hidden;border:none;gap:12px;box-shadow:inset 0 0 0 1px #163c3010}
+html.polished[data-el-theme=day] .modes button:nth-child(1){background:#e2ebd6}
+html.polished[data-el-theme=day] .modes button:nth-child(2){background:#f6e5cb}
+html.polished[data-el-theme=day] .modes button:nth-child(3){background:#dcebe8}
+html.polished[data-el-theme=day] .modes button:nth-child(4){background:#f4dfd5}
+html.polished .modes .elGlyph{position:absolute;top:10px;right:11px;width:15px!important;height:15px!important;transform:rotate(-38deg);opacity:.65}
+html.polished .quick button{background:var(--el-paper);border:1px solid var(--el-line);font-weight:550}
+html.polished .quick b{color:var(--el-ink);padding:2px 6px;background:var(--el-soft);border-radius:8px}
+html.polished .feature{box-shadow:0 10px 22px #1f392018,0 22px 65px #1f392012;background:var(--forest)}
+html.polished .resume{position:relative;padding:23px}
+html.polished .resume:before{content:'';position:absolute;bottom:100%;left:0;right:0;height:15px;background:linear-gradient(transparent,#172e241e)}
+html.polished .elIndex{position:absolute;top:12px;left:12px;pointer-events:none;font:600 14px/1 system-ui;font-variant-numeric:tabular-nums;color:#fff9e9;background:#123429d9;border:1px solid #ffffff60;padding:8px 11px;border-radius:24px}
+html.polished .wheel article{box-shadow:var(--shadow)}
+html.polished .wheel article a>span{position:relative;background:var(--el-paper)}
+html.polished .wheel article.current a>span{background:var(--el-soft)}
+html.polished .wheel article small{font:500 13px system-ui;margin-bottom:4px;letter-spacing:0}
+html.polished .wheel article strong{letter-spacing:-.3px;line-height:1.3}
+html.polished .wheel article button{backdrop-filter:blur(8px)}
+html.polished #findLesson{padding:14px 18px;font:16px system-ui}
+html.polished #findLesson:focus{outline:2px solid #86aa88;outline-offset:1px}
+html.polished[data-el-page=lesson] :is(main,#app,#slide,.lesson-work) :is(.task,.exercise,.exercise-card,.step-card,.card,.memo,.goal,.logic-card,.rule-examples>div,.lesson-rules p,.slide-surface,.analysis-block,.grammar-block){
+ background:var(--el-paper)!important;border:1px solid var(--el-line)!important;box-shadow:var(--shadow)!important;
+ border-radius:20px!important;color:var(--el-ink)!important
+}
+html.polished[data-el-page=lesson] :is(.rule-examples>div,.lesson-rules p,.memo,.logic-card,.grammar-block){padding:15px!important}
+html.polished[data-el-page=lesson] :is(.rule-key,.mini-label,.step-title,.lesson-count,.ride-label){
+ color:var(--el-ink)!important;background:var(--el-soft)!important;border-radius:12px;padding:6px 10px;font:600 13px/1.5 system-ui
+}
+html.polished[data-el-page=lesson] :is(.slide-surface,.logic-intro,.step-card,#slide,#app,main) :is(h1,h2):not(.album-title){
+ font-family:Georgia,'Times New Roman',serif;letter-spacing:-.65px;line-height:1.14;text-wrap:balance
+}
+html.polished[data-el-page=lesson] main :is(details,summary){border-radius:14px;border-color:var(--el-line)}
+html.polished[data-el-page=lesson] :is(details>summary,.rule-key){background:var(--el-soft);color:var(--el-ink);padding:12px;font:600 15px/1.4 system-ui}
+html.polished[data-el-page=lesson] main progress{accent-color:#447b5b}
+html.polished[data-el-page=lesson] :is(button.next,button.start,button.forward,.rule-btn:not(.quiet),button.verify){border:0;border-radius:30px;background:var(--el-primary);color:var(--el-on);padding:12px 20px;font:600 15px system-ui}
+html.polished[data-el-page=lesson] :is(.task,.exercise,.step-card,.card) :is(input[type=text],textarea){
+ border:1px solid var(--el-line);border-radius:14px;font-size:16px;padding:12px 14px
+}
+html.polished:is([data-el-page=books],[data-el-page=words],[data-el-page=subscription]) header{background:var(--forest);color:#fffdf6;padding-block:16px}
+html.polished:is([data-el-page=books],[data-el-page=words]) :is(.book-card,.controls,.results li,.reader,.intro){border-radius:20px;border-color:var(--el-line);box-shadow:var(--shadow);background:var(--el-paper);color:var(--el-ink)}
+html.polished:is([data-el-page=books],[data-el-page=words]) .intro{padding:20px}
+html.polished[data-el-page=subscription] main{padding:26px;margin:24px auto;border:1px solid var(--el-line);background:var(--el-paper);border-radius:24px;box-shadow:var(--shadow)}
+html.polished[data-el-page=subscription] label{background:var(--el-bg);margin-bottom:10px;border:1px solid var(--el-line);border-radius:16px}
+html.polished[data-el-page=subscription] label:has(input:checked){background:var(--el-soft);border-color:#6a9372}
+html.polished #elBox .top button:first-child{font:bold 20px Georgia;letter-spacing:-.6px}
+html.polished #elBox .top button:last-child{font:500 13px system-ui}
+html.polished #elBox h2{margin:10px 0 18px;font-weight:500;letter-spacing:-1px}
+html.polished #elBox .elArt{max-height:28dvh;box-shadow:var(--shadow)}
+html.polished #elBox .primary{border-radius:30px;padding:15px}
+html.polished #elBox #elMessage{font-weight:600}
+html.polished #elBox .week i{transform-origin:bottom}
+.elSpark,.elFlying{position:fixed;z-index:2147483647;pointer-events:none}
+.elSpark{width:6px;height:9px;border-radius:5px}
+.elFlying{font:600 16px system-ui;border-radius:9px;background:#ffe1a3;color:#193f33;padding:7px 12px}
+@media(min-width:1051px){
+ html.polished[data-el-page=lesson] body>main:not(.album):not(.messenger){padding:30px;border-radius:26px;background:var(--el-paper);box-shadow:var(--shadow);margin:14px auto 40px}
+}
+@media(max-width:1120px){
+ html.polished[data-el-page] body header[data-el-global-header]{flex-wrap:wrap!important;gap:10px!important;padding:11px max(12px,4%) 8px!important}
+ html.polished [data-el-global-header]>div>span{margin-left:auto}
+ html.polished[data-el-page] body [data-el-global-header] nav{width:100%;order:5;justify-content:center!important;flex-wrap:wrap!important}
+}
+@media(max-width:700px){
+ html.polished [data-el-global-header] .elLogo{font-size:20px!important;gap:6px}
+ html.polished [data-el-global-header] .elLogo .elGlyph{width:24px!important;height:24px!important}
+ html.polished [data-el-global-header] button.elTool.elMore{display:grid!important}
+ html.polished[data-el-page] body [data-el-global-header]:not(.moreOpen) nav>a{display:none!important}
+ html.polished[data-el-page] body [data-el-global-header] nav>*{padding:6px 1px!important;font:500 12px/1.2 system-ui!important;gap:4px;min-height:36px;flex:1}
+ html.polished[data-el-page] body [data-el-global-header] nav>button{flex-basis:22%;flex-direction:column;height:47px!important;border-radius:13px!important}
+ html.polished[data-el-page] body [data-el-global-header] nav>button .elGlyph{height:18px!important;width:18px!important}
+ html.polished[data-el-page] body [data-el-global-header] nav>a{flex-basis:30%;color:var(--sand)!important}
+ html.polished #elStats{font-size:0!important}
+ html.polished #elStats:after{content:attr(data-streak);font-size:12px}
+ html.polished .elTools{gap:4px}
+ html.polished .elBar{margin:10px auto;padding:0 10px;gap:4px}
+ html.polished .elBar>*{font-size:12px}
+ html.polished .elBar button{padding:9px}
+ html.polished .elBar .elFocus{padding:8px}
+ html.polished .resume{padding:15px}
+ html.polished .modes button{gap:7px}
+ html.polished .modes .elGlyph{display:none}
+ html.polished .dayHead h2{font-size:32px}
+ html.polished .elDate{font-size:12px}
+ html.polished .quick button{font-size:11px;padding:11px 1px}
+ html.polished .wheel article small{font-size:11px}
+ html.polished .elIndex{padding:7px;font-size:12px;left:7px;top:7px}
+ html.polished[data-el-page=subscription] main{width:92%}
+}
+@media(max-width:380px){
+ html.polished [data-el-global-header] button.elTool{width:32px!important;height:32px!important}
+ html.polished .elTools{margin-left:auto}
+ html.polished [data-el-global-header]>div>span{display:none!important}
+ html.polished .elBar #elPulse{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .feature{transition:transform .28s ease-out}
+ .modes button,.goal,.wheel article,.elMini,.elTool{transition:box-shadow .3s ease,transform .28s ease,background-color .3s}
+ .wheel article:hover .elMini{transform:scale(1.035)}
+ .elTool:active,.modes button:active,.goal:active{transform:scale(.97)}
+ .week i{transition:height .3s}
+}
+@media(prefers-reduced-motion:reduce){
+ .polished *,.polished *::before,.polished *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

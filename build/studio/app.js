@@ -60,6 +60,7 @@ function stats(){
  daily();
  const [hits,attempts]=total();
  const el=$('#elStats');
+ if(el)el.dataset.streak=streak()+' дн.';
  if(el)el.textContent='Серия · '+streak()+' дн.   ✓ '+hits;
  const meter=$('#elMeter');
  if(meter)meter.textContent=attempts?Math.round(hits/attempts*100)+'% верно':'Мой прогресс';
@@ -85,9 +86,9 @@ window.elTrack=ok=>{
 document.addEventListener('el9:correct',()=>window.elTrack(true));
 function stop(){if(recognition){recognition.onend=recognition.onerror=recognition.onresult=null;recognition.abort();recognition=null}window.speechSynthesis?.cancel()}
 function speak(text){
- if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){notice('Озвучка недоступна в этом браузере.');return}
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){notice('Озвучка недоступна. Для задания на слух можно открыть перевод.');return}
  stop(); const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.83;
- u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))notice('Не удалось воспроизвести речь.')};
+ u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))notice('Голос недоступен. В режиме «На слух» можно открыть перевод.')};
  speechSynthesis.speak(u);
 }
 function notice(text){const el=$('#elMessage');if(el)el.textContent=text}
@@ -222,6 +223,7 @@ window.addEventListener('click',e=>{
  if(target.closest('[data-el-global-header] nav'))action=({'Практика':'practice','Прогресс':'progress','Библиотека':'library'})[target.textContent.trim()];
  if(!action||!panel)return;
  e.preventDefault();e.stopImmediatePropagation();
+ document.dispatchEvent(new CustomEvent('el:action',{detail:target}));
  const [name,arg]=action.split(':');actions[name](Number(arg));
 },true);
 function init(){

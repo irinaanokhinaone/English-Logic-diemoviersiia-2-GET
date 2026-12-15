@@ -58,5 +58,7 @@ def install(root):
         s, count = re.subn(r'<meta charset="utf-8"\s*/?>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         if not count:
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
+        finish = f'<link rel="stylesheet" href="{base}studio/design.css"><script defer src="{base}studio/design.js"></script>'
+        s = s.replace('</head>',finish+'</head>',1) if '</head>' in s else s + finish
         assert 'studio/app.js' in s, rel
         page.write_text(s,encoding='utf8')
