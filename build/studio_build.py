@@ -1,0 +1,56 @@
+"""Install the optional study tools in generated files only."""
+from pathlib import Path
+import re
+import shutil
+
+def install(root):
+    shutil.copytree(Path(__file__).parent / 'studio', root / 'studio')
+
+    def hook(path, marker, expression, condition=''):
+        p = root / path
+        source = p.read_text(encoding='utf8')
+        assert marker in source, (path, marker)
+        code = ("if(" + condition + ") " if condition else "") + "window.elTrack?.(" + expression + ");"
+        p.write_text(source.replace(marker, code + marker), encoding='utf8')
+
+    for p in root.glob('lesson-*/*.html'):
+        if 'results.set(t,ok)' in p.read_text():
+            hook(p.relative_to(root), 'results.set(t,ok)', 'ok')
+    p = 'lesson-4/index.html'
+    for test in ["w===groups[s][i][3]", "a.join(' ')===builds[i][2]", "p===2"]:
+        hook(p, 'if('+test+')', test)
+    for result, marker in [('true','solved.add(k)'),('false','errors.add(k)')]:
+        hook('lesson-5/index.html',marker,result)
+    p = 'lesson-6/index.html'
+    hook(p, 'wrongAnswers.add(', 'false')
+    hook(p, 'done++;progress.value=done','true')
+    p = 'lesson-7/scene.js'
+    hook(p, 'if(option!==t.right)', 'option===t.right')
+    hook(p, 'if(!picked.every((v,n)=>v===prompt.order[n]))', 'picked.every((v,n)=>v===prompt.order[n])')
+    p = 'lesson-8/scene.js'
+    hook(p, 'feedback.dataset.ok=String(ok)', 'ok')
+    hook(p, 'if(i!==correct)', 'i===correct')
+    hook(p, 'status.dataset.ok=String(correct)', 'correct')
+    hook('lesson-9/scene.js','if(ok)document.dispatchEvent','false','!ok && value')
+    hook('lesson-9/messenger.js','feedback.textContent=raw?', 'false','raw')
+    hook('lesson-9/ending.js',"roadNote.dataset.ok='false'",'false','roadInput.value.trim()')
+    hook('lesson-9/ending.js','note.textContent=input.value.trim()?', 'false','input.value.trim()')
+    hook('lesson-10/album.js','showAnswer(correct);','correct')
+    words = root/'words/words.js'
+    words.write_text(words.read_text().replace('if(canSpeak){',
+        'if(ru)window.elSaveButton?.(li,term.textContent,ru);if(canSpeak){'))
+    for page in root.rglob('*.html'):
+        s = page.read_text(encoding='utf8')
+        if 'http-equiv="refresh"' in s: continue
+        rel = page.relative_to(root)
+        base = '../' * (len(rel.parts)-1)
+        match = re.match(r'lesson-(\d+)',rel.parts[0])
+        lesson = match[1] if match else '0'
+        role = 'home' if len(rel.parts)==1 else ('lesson' if match else rel.parts[0])
+        tags = (f'<link rel="stylesheet" href="{base}studio/theme.css">'
+                f'<script src="{base}studio/app.js" data-role="{role}" data-lesson="{lesson}"></script>')
+        s, count = re.subn(r'<meta charset="utf-8"\s*/?>',lambda m:m[0]+tags,s,count=1,flags=re.I)
+        if not count:
+            s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
+        assert 'studio/app.js' in s, rel
+        page.write_text(s,encoding='utf8')
