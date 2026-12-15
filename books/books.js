@@ -59,7 +59,7 @@
    ]}
   ]},
   boat:{title:"The Little Red Boat",min:1,parts:[
-   {art:"boat.webp",text:[
+   {art:"boat-hd.webp",text:[
     "Two cats sit by the pond.",
     "They see a little red boat.",
     "“Help! I can’t swim!” says a little mouse.",
