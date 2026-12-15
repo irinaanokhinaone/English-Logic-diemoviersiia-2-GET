@@ -7,12 +7,17 @@ def install_app(root):
     manifest = {
         "id": "./", "scope": "./", "start_url": "./app.html",
         "name": "English Logic", "short_name": "English Logic", "lang": "ru",
+        "icons": [{"src": f"./studio/cat-{size}.png", "sizes": f"{size}x{size}", "type": "image/png"}
+                  for size in (192, 512)],
         "display": "standalone", "theme_color": "#133c33", "background_color": "#f5f4eb"
     }
     (root / "manifest.webmanifest").write_text(json.dumps(manifest), encoding="utf-8")
     page = root / "index.html"
     source = page.read_text(encoding="utf-8")
-    meta = '''<link rel="manifest" href="./manifest.webmanifest">
+    source = re.sub(r'<title>[^<]*</title>', '<title>English Logic</title>', source, count=1, flags=re.I)
+    meta = '''<link rel="manifest" href="./manifest.webmanifest?v=cat4">
+<link rel="apple-touch-icon" sizes="180x180" href="./studio/cat-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./studio/cat-32.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="English Logic">
