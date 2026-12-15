@@ -9,10 +9,15 @@ doc.dataset.elPage=role;
 function fitPhone(){
  const w=doc.clientWidth||window.innerWidth;
  const screenShort=Math.min(screen.width,screen.height);
- const touch=matchMedia('(pointer:coarse)').matches;
- const phone=touch && w>540 && (screenShort<=540 || (w<=1100 && matchMedia('(max-aspect-ratio:2/3)').matches));
+ const portrait=matchMedia('(orientation:portrait)').matches;
+ const iphone=/iPhone|iPod/i.test(navigator.userAgent);
+ const installed=navigator.standalone===true || matchMedia('(display-mode: standalone)').matches;
+ const entry=doc.dataset.elLaunch==='app';
+ const tall=w<=1100 && matchMedia('(max-aspect-ratio:2/3)').matches;
+ const mobile=entry || installed || iphone || matchMedia('(pointer:coarse)').matches;
+ const phone=mobile && (iphone || screenShort<=540 || tall);
  const target=screenShort>0 && screenShort<=540 ? screenShort : 393;
- const scale=phone && matchMedia('(orientation:portrait)').matches ? Math.min(2.6,w/target) : 1;
+ const scale=phone && w>540 && portrait ? Math.min(2.8,w/target) : 1;
  if(scale>1.1){
   doc.style.setProperty('--el-scale',String(scale));
   doc.style.zoom=String(scale);
@@ -24,6 +29,8 @@ function fitPhone(){
 fitPhone();
 addEventListener('resize',fitPhone);
 addEventListener('pageshow',fitPhone);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fitPhone()});
+addEventListener('orientationchange',()=>requestAnimationFrame(fitPhone));
 const key='english-logic.studio.v2';
 const $=(s,p=document)=>p.querySelector(s);
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
