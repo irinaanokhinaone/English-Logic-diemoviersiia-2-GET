@@ -111,12 +111,33 @@ window.elTrack=ok=>{
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate?.([{transform:'scale(.94)'},{transform:'scale(1.05)'},{transform:'none'}],350);}
 };
 document.addEventListener('el9:correct',()=>window.elTrack(true));
-function stop(){if(recognition){recognition.onend=recognition.onerror=recognition.onresult=null;recognition.abort();recognition=null}window.speechSynthesis?.cancel()}
-function speak(text){
- if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){notice('Озвучка недоступна. Для задания на слух можно открыть перевод.');return}
- stop(); const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.83;
- u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))notice('Голос недоступен. В режиме «На слух» можно открыть перевод.')};
+const clips=new Set(/* voice manifest */);
+let player=null,utterance=null;
+function stop(){
+ if(recognition){recognition.onend=recognition.onerror=recognition.onresult=null;recognition.abort();recognition=null}
+ if(player){player.pause();player=null}
+ if(utterance){utterance=null;window.speechSynthesis?.cancel()}
+}
+function useVoice(text){
+ const fail=()=>notice('Не удалось воспроизвести звук. Проверь подключение и нажми ещё раз.');
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){fail();return}
+ const u=utterance=new SpeechSynthesisUtterance(text);
+ u.lang='en-US';u.rate=.83;
+ u.onend=()=>{if(utterance===u)utterance=null};
+ u.onerror=()=>{if(utterance===u){utterance=null;fail()}};
+ speechSynthesis.resume();
  speechSynthesis.speak(u);
+}
+function speak(text){
+ stop();
+ const file=text.toLowerCase().trim().replace(/[’',]/g,'').replace(/[.?!]+$/,'').replace(/ +/g,'-')+'.mp3';
+ if(!clips.has(file)){useVoice(text);return}
+ // Start playback inside the tap handler, including on iOS.
+ const audio=player=new Audio(new URL('studio/voice/'+file,root).href);
+ const fallback=()=>{if(player===audio){player=null;useVoice(text)}};
+ audio.onerror=fallback;
+ audio.onended=()=>{if(player===audio)player=null};
+ audio.play().catch(fallback);
 }
 function notice(text){const el=$('#elMessage');if(el)el.textContent=text}
 function saveWord(word,ru){

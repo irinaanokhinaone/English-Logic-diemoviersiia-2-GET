@@ -135,7 +135,7 @@ function verdict(ok){
  $('#attempt').remove();$('progress',box).value=round+1;
  $('#feedbackLine').innerHTML=reaction(true)+'<h3>'+escape(en)+'</h3><p>'+escape(ru)+'</p>'+btn('forwardLine',round===2?'Итоги':'Далее →','primary')+btn('keepLine','В словарь')+btn('speakLine','▷ Послушать');
  $('[data-act="forwardLine"]').focus({preventScroll:true});
- if(window.speechSynthesis?.getVoices().some(v=>v.lang.startsWith('en')))speak(en);
+ speak(en);
 }
 function goal(){
  const pending=state.errors;

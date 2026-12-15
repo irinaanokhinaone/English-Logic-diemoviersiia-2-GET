@@ -274,3 +274,6 @@ html.polished #elBox .week i{transform-origin:bottom}
  html.polished body{min-height:calc(100svh / var(--el-scale,1))}
  html.polished [data-el-lesson-menu]{max-height:calc(100dvh / var(--el-scale,1) - 145px)!important}
 }
+
+/* The generic lesson header divider must not separate artwork from its title. */
+.lesson-close > .close-header{border-bottom:0}

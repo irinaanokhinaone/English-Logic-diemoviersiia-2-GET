@@ -2,6 +2,8 @@
 from pathlib import Path
 import re
 import shutil
+import json
+import zipfile
 
 def install(root):
     shutil.copytree(Path(__file__).parent / 'studio', root / 'studio')
@@ -9,7 +11,13 @@ def install(root):
     studio = root / "studio"
     app = studio / "app.js"
     workshop = studio / "workshop.js"
-    app.write_text(app.read_text().replace("// Insert workshop", workshop.read_text()))
+    # Standalone Flite SLT clips for practice only. Keep lesson audio separate.
+    with zipfile.ZipFile(Path(__file__).with_name("practice-voice.zip")) as clips:
+        names = [name for name in clips.namelist() if Path(name).suffix == ".mp3"]
+        clips.extractall(studio / "voice", names)
+    app.write_text(app.read_text()
+                   .replace("// Insert workshop", workshop.read_text())
+                   .replace("/* voice manifest */", json.dumps(names)))
     workshop.unlink()
 
     def hook(path, marker, expression, condition=''):
@@ -54,11 +62,11 @@ def install(root):
         lesson = match[1] if match else '0'
         role = 'home' if len(rel.parts)==1 else ('lesson' if match else rel.parts[0])
         tags = (f'<link rel="stylesheet" href="{base}studio/theme.css?v=phone2">'
-                f'<script src="{base}studio/app.js?v=phone2" data-role="{role}" data-lesson="{lesson}"></script>')
+                f'<script src="{base}studio/app.js?v=practice3" data-role="{role}" data-lesson="{lesson}"></script>')
         s, count = re.subn(r'<meta charset="utf-8"\s*/?>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         if not count:
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
-        finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=phone2"><script defer src="{base}studio/design.js"></script>'
+        finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=practice3"><script defer src="{base}studio/design.js"></script>'
         s = s.replace('</head>',finish+'</head>',1) if '</head>' in s else s + finish
         assert 'studio/app.js' in s, rel
         # Respect the safe area of phones with a cutout and allow pinch zoom.
