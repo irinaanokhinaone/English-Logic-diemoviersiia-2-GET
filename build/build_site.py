@@ -59,41 +59,22 @@ for source in sources:
         content = content[:match.start()]+fragment+content[match.start():] if match else content+fragment
         page.write_text(content,encoding='utf-8')
 shutil.copyfile('5030729F-36C1-4375-9A17-FD3776902C98.png', 'site/menu-cover.png')
-from PIL import Image, ImageDraw, ImageFilter
-cover = Image.open('site/menu-cover.png').convert('RGB')
-w,h = cover.size
-# Reuse the original leaf texture below the printed cards, preserving the outer foliage.
-texture = cover.crop((0,int(h*.95),w,h)).resize((w,int(h*.405)),Image.Resampling.BICUBIC)
-layer = cover.copy()
-layer.paste(texture,(0,int(h*.595)))
-mask = Image.new('L',(w,h))
-draw = ImageDraw.Draw(mask)
-draw.rectangle((int(w*.055),int(h*.595),int(w*.945),int(h*.965)),fill=255)
-mask = mask.filter(ImageFilter.GaussianBlur(max(2,int(w*.009))))
-Image.composite(layer,cover,mask).save('site/menu-clean.jpg',quality=95)
-pathlib.Path('site/index.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Logic</title><style>*{box-sizing:border-box}body{margin:0;background:#333c29;font-family:system-ui;color:#302b24}main{position:relative;width:min(100%,660px);margin:auto;background:#777b53} .cover{position:relative;aspect-ratio:3/4;background:url(menu-cover.png) center/100% 100% no-repeat}a{position:absolute;left:7%;width:86%;height:10%;border-radius:24px;display:block;text-decoration:none;color:transparent}a:focus-visible{outline:3px solid white;outline-offset:3px}a:nth-of-type(1){top:61.2%}a:nth-of-type(2){top:72.2%}a:nth-of-type(3){top:83.3%}</style><main><div class="cover" role="group" aria-label="English Logic — Английский с нуля A0"><a href="lesson-1/" aria-label="Урок 1 — I AM / YOU ARE">Урок 1</a><a href="lesson-2/" aria-label="Урок 2 — HE IS / SHE IS / IT IS">Урок 2</a><a href="lesson-3/" aria-label="Урок 3 — WE ARE / THEY ARE">Урок 3</a></div></main></html>''', encoding='utf-8')
-root=pathlib.Path('site/index.html')
-cards = ''.join(f'<a class="wheel-card" href="lesson-{n}/"><span><em>Урок {n}</em><strong>{html.escape(labels.get(n,""))}</strong></span><b aria-hidden="true">›</b></a>' for n in numbers)
-wheel_css = """<style>
-main{container-type:inline-size;overflow:hidden;isolation:isolate;background:#333c29}
-.cover{position:relative;aspect-ratio:3/4;background:url(menu-clean.jpg) center/100% 100% no-repeat;margin-bottom:22.75cqw;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 85%,rgba(0,0,0,.85) 89%,rgba(0,0,0,.49) 93%,rgba(0,0,0,.14) 96%,transparent 98%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 85%,rgba(0,0,0,.85) 89%,rgba(0,0,0,.49) 93%,rgba(0,0,0,.14) 96%,transparent 98%,transparent 100%)}
-.cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#333c29 0%,transparent 5%,transparent 95%,#333c29 100%),linear-gradient(180deg,#333c29 0%,transparent 4%,transparent 80%,#333c29 100%)}
-.cover>a{display:none}
-.wheel-window{position:absolute;z-index:2;top:79.33cqw;bottom:1%;left:0;right:0;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.24) 3%,rgba(0,0,0,.8) 8%,#000 13%,#000 85%,rgba(0,0,0,.76) 91%,rgba(0,0,0,.21) 97%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.24) 3%,rgba(0,0,0,.8) 8%,#000 13%,#000 85%,rgba(0,0,0,.76) 91%,rgba(0,0,0,.21) 97%,transparent 100%)}
-.wheel{--row:13.2cqw;position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scroll-padding-block:5.7cqw 6.4cqw;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:5.7cqw 8.2% 6.4cqw}
-.wheel-window::before,.wheel-window::after{content:"";position:absolute;z-index:1;left:0;right:0;pointer-events:none;-webkit-backdrop-filter:blur(clamp(2px,.55cqw,5px));backdrop-filter:blur(clamp(2px,.55cqw,5px))}
-.wheel-window::before{top:0;height:6.5cqw;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
-.wheel-window::after{bottom:0;height:7.8cqw;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
-.wheel::-webkit-scrollbar{display:none}
-.wheel-card{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:var(--row)!important;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#29281f!important;background:linear-gradient(145deg,rgba(239,225,199,.96),rgba(224,205,172,.93));border:0;border-radius:3cqw;padding:1.15cqw 4cqw;scroll-snap-align:start;margin:0 0 1.4cqw;box-shadow:none}
-.wheel-card em{display:block;color:#465637;font-style:normal;font-weight:500;font-size:3.1cqw;line-height:1.15}
-.wheel-card strong{display:block;font-size:4.2cqw;line-height:1.15;margin-top:3px}
-.wheel-card b{flex:none;border:0;width:5.7cqw;height:6.3cqw;display:grid;place-items:center;color:#4c4736;font-size:5.6cqw;line-height:1}
-.wheel-card:focus-visible{outline:2px solid #fff4e2;outline-offset:-3px}
-.wheel-hint{display:none}
-</style>"""
-wheel = '<div class="wheel-window"><div class="wheel" role="region" aria-label="Выбор урока" tabindex="0">'+cards+'</div></div><div class="wheel-hint">Прокрути, чтобы выбрать урок</div>'
-root.write_text(root.read_text(encoding='utf-8').replace('</style>', '</style>'+wheel_css,1).replace('</main>',wheel+'</main>')+'<script src="lesson-audio.js"></script>',encoding='utf-8')
+# Home uses the same catalog and lesson URLs as the dropdown menu.
+assets = pathlib.Path('build')
+cards = ''.join(
+    f'<article data-number="{n}"><a href="lesson-{n}/">'
+    f'<span class="number">{n:02}</span><span><small>Урок {n}</small>'
+    f'<strong>{html.escape(label or f"Урок {n}")}</strong></span></a>'
+    f'<button type="button" aria-label="Урок {n} в избранном" aria-pressed="false">'
+    '<svg width="20" height="22" viewBox="0 0 24 24" aria-hidden="true">'
+    '<path d="M6 3H18Q19 3 19 5V21L12 16L5 21V5Q5 3 6 3Z"/></svg></button></article>'
+    for n, label in catalog
+)
+home = (assets/'home.html').read_text(encoding='utf-8').replace('<!-- cards -->', cards)
+pathlib.Path('site/index.html').write_text(home, encoding='utf-8')
+for asset in ('home.css', 'home.js'):
+    shutil.copyfile(assets/asset, pathlib.Path('site')/asset)
+
 def shared_header(s, root_link):
     # Replace only a recognizable existing top header, never lesson content.
     header = '<header data-el-global-header="1" style="position:relative;z-index:50;background:#f7f0e6;color:#243b34;padding:12px 12px 9px;border-bottom:1px solid #ded8cb;box-sizing:border-box;font:14px system-ui"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><strong style="font:bold 22px Georgia,serif">▤ English Logic</strong><span style="font-size:12px;white-space:nowrap">🔥 0 дней　⭐ 0　👤</span></div><nav style="display:flex;gap:4px;flex-wrap:wrap">' + ''.join('<button type="button" style="border:0;border-radius:22px;padding:9px 10px;background:'+('#e4e6cc' if i==0 else 'transparent')+';color:#243b34;font:inherit;cursor:pointer">'+n+'</button>' for i,n in enumerate(['Уроки','Практика','Прогресс','Библиотека']))+'<a href="'+html.escape(root_link)+'books/" style="position:static;left:auto;top:auto;width:auto;height:auto;display:inline-flex;align-items:center;padding:9px 10px;color:inherit;text-decoration:none">Книги</a><a href="'+html.escape(root_link)+'words/" style="position:static;left:auto;top:auto;width:auto;height:auto;display:inline-flex;align-items:center;padding:9px 10px;color:inherit;text-decoration:none">Слова</a></nav></header>'
@@ -114,6 +95,8 @@ for page in pathlib.Path('site').rglob('*.html'):
         if lesson_match:
             books_tag=f'<script src="{root_link}books/books-progress.js" data-lesson="{lesson_match.group(1)}"></script>'
             updated+=books_tag
+            updated += ("<script>try{localStorage.setItem('english-logic.home.v1.last','"
+                        + lesson_match.group(1) + "')}catch{}</script>")
         if page == pathlib.Path('site/index.html'):
             updated=re.sub(r'<header data-el-global-header="1".*?</header>', lambda m: m.group().replace('background:#f7f0e6','background:#333c29').replace('color:#243b34','color:#f7f0e6').replace('border-bottom:1px solid #ded8cb','border:0;box-shadow:none').replace('background:#e4e6cc','background:#65794a'), updated, count=1, flags=re.S)
             # Homepage uses a separate navigation-only variant of the shared script.
