@@ -3,12 +3,12 @@
 const tasks=[
  [0,'Рейчел закрывает фотоальбом и слышит шорох в саду. Рыжий прыгнул на яблоню!','Кот умеет прыгать.','The cat can jump.','is do up tree can’t he','Начни с The cat. «Умеет» — can, «прыгать» — jump.'],
  [1,'Сверху сад выглядит совсем иначе. Кот прижал уши и жалобно мяукнул.','Он не может спуститься.','He can’t get down.','can does gets trees up is','«Не может» — can’t. «Спуститься» — get down.'],
- [4,'Рейчел тянется к ветке. А на заборе серая кошка прикрывает лапкой улыбку. Кажется, ей очень смешно!','Я не могу до него дотянуться.','I can’t reach him.','can reaches he me am to','«Дотянуться до него» — reach him.'],
+ [4,'Рейчел тянется к ветке. С забора за ней наблюдает серо-белая кошка. Глядя на рыжего, она хитро ухмыляется.','Я не могу до него дотянуться.','I can’t reach him.','can reaches he me am to','«Дотянуться до него» — reach him.'],
  [1,'На дорожке показался Лео. Рейчел зовёт его к яблоне.','Ты можешь мне помочь?','Can you help me?','do I helps him to are','В вопросе поставь Can перед you.'],
  [2,'Лео принёс лестницу. Рейчел придерживает её, а он протягивает руку к коту.','Да, я могу.','Yes, I can.','no can’t am do he help you','В коротком ответе повтори can. Начни с Yes.'],
  [2,'Ещё немного — и рыжий сам придвигается поближе к Лео.','Лео может до него дотянуться.','Leo can reach him.','does he reaches can’t to her','После Leo can ставь reach, без окончания -s.']
 ];
-const alt=['Рыжий кот лезет на яблоню','Рейчел тянется к коту на ветке','Лео на лестнице протягивает руку к коту','Рейчел и Лео с котом на скамейке','Серая кошка на заборе посмеивается над рыжим котом на яблоне'];
+const alt=['Рыжий кот лезет на яблоню','Рейчел тянется к коту на ветке','Лео на лестнице протягивает руку к коту','Рейчел и Лео с котом на скамейке','Серо-белая кошка на заборе посмеивается над рыжим котом на яблоне'];
 const $=id=>document.getElementById(id);
 const key='english-logic.garden.1';
 let done=0,i=0,choice=[],audio=null;
@@ -60,31 +60,16 @@ function update(){
  $('marks').children[i].classList.toggle('ok',solved);
  for(const b of $('bank').querySelectorAll('button.pick'))b.disabled=choice.includes(b)||choice.length===words.length
 }
-const frames=[...$('film').querySelectorAll('button')];
-function showFrame(id){
- const current=i===tasks.length?3:tasks[i][0];
- for(const button of frames){
-  const active=Number(button.dataset.scene)===id;
-  button.setAttribute('aria-pressed',String(active));
-  if(active){
-   $('scene').src=button.querySelector('img').src;
-   $('scene').alt=alt[id];
-  }
- }
- $('story').textContent=id!==current?alt[id]+'.':i===tasks.length?
-  'Рыжий свернулся на коленях у Рейчел. В альбоме теперь будет ещё одна фотография.':tasks[i][1];
-}
-for(const button of frames){
- const id=Number(button.dataset.scene);
- button.setAttribute('aria-label',alt[id]);
- button.onclick=()=>showFrame(id);
-}
+const frames=$('frames').content.querySelectorAll('img');
 function render(){
  stop();choice=[];const end=i===tasks.length;
  $('title').textContent=end?'Снова вместе':'Кот на яблоне';
  $('counter').textContent=end?'Финал':'Фраза '+(i+1)+' из 6';
  $('marks').replaceChildren(...tasks.map((_,j)=>{const e=document.createElement('i');e.className=j<done?'ok':j===i?'now':'';return e}));
- showFrame(end?3:tasks[i][0]);
+ const picture=end?3:tasks[i][0];
+ $('scene').src=frames[picture].getAttribute('src');
+ $('scene').alt=alt[picture];
+ $('story').textContent=end?'Рыжий свернулся на коленях у Рейчел. В альбоме теперь будет ещё одна фотография.':tasks[i][1];
  $('exercise').hidden=end;$('finish').hidden=!end;$('again').hidden=!end;
  $('back').textContent=i?'← Назад':'← Альбом';
  $('next').textContent=end?'К урокам →':i===5?'К финалу →':'Далее →';
