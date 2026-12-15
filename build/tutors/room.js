@@ -13,7 +13,8 @@ const topics=[
  ['Рейчел и кот','Rachel sees the cat.','Почему в sees есть окончание -s?'],
  ['У кастрюли','Does he like meat?','Когда начинать вопрос с does?'],
  ['Кот и мышонок','He doesn’t see me.','В чём разница между don’t и doesn’t?'],
- ['Фотоальбом Рейчел','Who is in this photo?','Как описать фотографию по-английски?']
+ ['Фотоальбом Рейчел','Who is in this photo?','Как описать фотографию по-английски?'],
+ ['Кот на яблоне','Can you help me?','Как попросить о помощи с помощью can?']
 ];
 const $=id=>document.getElementById(id);
 const show=(id,on=true)=>$(id).hidden=!on;

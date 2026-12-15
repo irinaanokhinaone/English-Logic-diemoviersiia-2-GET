@@ -41,8 +41,8 @@ function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{offlin
 read();
 const theme=()=>doc.dataset.elTheme=state.dark?'night':'day';
 theme();
-const topics=['На рыбалке','На кухне','После ужина','На пикнике','У озера','На развилке','Рейчел и кот','У кастрюли','Кот и мышонок','Фотоальбом Рейчел'];
-const rules=['С I ставим am, с you — are.','С he, she и it ставим is.','С we и they ставим are.','Для отрицания поставь not после am, is или are.','В вопросе с to be перенеси am, is или are в начало.','Where — где, who — кто, why — почему, what — что.','Для действия нужен смысловой глагол. С he, she и it добавь -s или -es.','В вопросе о действии ставь does с he, she, it. С остальными используй do. После них глагол без -s.','После don’t и doesn’t глагол идёт без -s. С he, she и it выбирай doesn’t.','Повтори формы to be и вопросы о действиях.'];
+const topics=['На рыбалке','На кухне','После ужина','На пикнике','У озера','На развилке','Рейчел и кот','У кастрюли','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне'];
+const rules=['С I ставим am, с you — are.','С he, she и it ставим is.','С we и they ставим are.','Для отрицания поставь not после am, is или are.','В вопросе с to be перенеси am, is или are в начало.','Where — где, who — кто, why — почему, what — что.','Для действия нужен смысловой глагол. С he, she и it добавь -s или -es.','В вопросе о действии ставь does с he, she, it. С остальными используй do. После них глагол без -s.','После don’t и doesn’t глагол идёт без -s. С he, she и it выбирай doesn’t.','Повтори формы to be и вопросы о действиях.','После can и can’t ставь глагол без to и без -s. В вопросе перенеси can в начало.'];
 // Each row contains a translation, a sentence, the missing word and distractors.
 const deck=[
 ['Я Лео.','I _ Leo.','am','are','is'],
@@ -74,9 +74,12 @@ const deck=[
 ['Кот не ест мясо.','The cat doesn’t _ meat.','eat','eats','eating'],
 ['Они сыты?','_ they full?','Are','Is','Do'],
 ['Он хочет помочь мышонку?','_ he want to help the mouse?','Does','Is','Do'],
-['Она не дома.','She _ not at home.','is','are','does']
+['Она не дома.','She _ not at home.','is','are','does'],
+['Кот умеет лазать по деревьям.','The cat _ climb trees.','can','is','does'],
+['Я не могу до него дотянуться.','I _ reach him.','can’t','am not','doesn’t'],
+['Ты можешь мне помочь?','_ you help me?','Can','Does','Are']
 ];
-const photo=n=>new URL('lesson-10/'+(n===10?'rachel-album-cover':'photo-'+n)+'.webp',root).href;
+const photo=n=>new URL(n===11?'lesson-11/scene-0.webp':'lesson-10/'+(n===10?'rachel-album-cover':'photo-'+n)+'.webp',root).href;
 const sentence=i=>deck[i][1].replace('_',deck[i][2]);
 const shuffle=list=>{for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list};
 function total(){return Object.values(state.scores).reduce(([a,b],[x,y])=>[a+x,b+y],[0,0])}
@@ -286,10 +289,10 @@ function init(){
  btn(role==='words'?'words':'practice',role==='words'?'Мой словарь':'Практика','elMain')+
  '<button id="elMeter" data-act="progress">Мой прогресс</button><button id="elTheme" data-act="theme">'+(state.dark?'Светлая':'Тёмная')+'</button>';
  if(role==='home'){
-  try{current=Math.min(10,Math.max(1,Number(localStorage.getItem('english-logic.home.v1.last'))||1))}catch{}
+  try{current=Math.min(topics.length,Math.max(1,Number(localStorage.getItem('english-logic.home.v1.last'))||1))}catch{}
   mountWorkshop();
   document.querySelectorAll('.wheel article').forEach((el,i)=>{
-   if(i>=10)return;
+   if(i>=topics.length)return;
    const pic=new Image();pic.loading='lazy';pic.src=photo(i+1);pic.alt='';pic.className='elMini';
    $('.number',el).replaceWith(pic);
    $('small',el).textContent='Урок '+(i+1)+' · '+topics[i];

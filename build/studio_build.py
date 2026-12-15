@@ -15,6 +15,11 @@ def install(root):
     with zipfile.ZipFile(Path(__file__).with_name("practice-voice.zip")) as clips:
         names = [name for name in clips.namelist() if Path(name).suffix == ".mp3"]
         clips.extractall(studio / "voice", names)
+    with zipfile.ZipFile(Path(__file__).with_name("voice-11.zip")) as clips:
+        extra = [name for name in clips.namelist() if name.endswith('.mp3')]
+        assert not set(names).intersection(extra)
+        clips.extractall(studio / "voice", extra)
+        names.extend(extra)
     app.write_text(app.read_text()
                    .replace("// Insert workshop", workshop.read_text())
                    .replace("/* voice manifest */", json.dumps(names)))
@@ -62,7 +67,7 @@ def install(root):
         lesson = match[1] if match else '0'
         role = 'home' if len(rel.parts)==1 else ('lesson' if match else rel.parts[0])
         tags = (f'<link rel="stylesheet" href="{base}studio/theme.css?v=phone2">'
-                f'<script src="{base}studio/app.js?v=practice3" data-role="{role}" data-lesson="{lesson}"></script>')
+                f'<script src="{base}studio/app.js?v=lesson11" data-role="{role}" data-lesson="{lesson}"></script>')
         s, count = re.subn(r'<meta charset="utf-8"\s*/?>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         if not count:
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)

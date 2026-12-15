@@ -85,7 +85,10 @@
    status.textContent=earned.has(i)?'Готово':'К повторению';
    li.append(jump,status);items.append(li);
   });
-  result.append(items);
+  const nextLesson=document.createElement('a');
+  nextLesson.href='../lesson-11/';nextLesson.textContent='Урок 11 · Кот на яблоне →';
+  nextLesson.style.cssText='display:block;color:#264936;font-weight:700;padding:10px 0';
+  result.append(nextLesson,items);
  }
  function showAnswer(correct){
   feedback.dataset.ok=String(correct);
