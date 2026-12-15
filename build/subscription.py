@@ -1,12 +1,19 @@
-import pathlib, re
+import pathlib, re, shutil
 root = pathlib.Path('site')
 for page in root.rglob('*.html'):
     s = page.read_text(encoding='utf-8')
     if 'data-el-global-header="1"' not in s: continue
     href = '../' * len(page.relative_to(root).parts[:-1]) + 'subscription/'
     link = '<a data-el-subscription href="'+href+'" style="position:static;display:inline-block;width:auto;height:auto;border:0;border-radius:22px;padding:9px 10px;color:inherit;text-decoration:none;font:inherit">Подписка</a>'
+    base = href.removesuffix('subscription/')
+    lesson = re.fullmatch(r'lesson-(\d+)', page.parent.name)
+    room = base + 'tutors/' + ('?lesson=' + lesson[1] if lesson else '')
+    link = '<a href="' + room + '">Репетиторы</a>' + link
+    if page == root/'index.html':
+        s = s.replace('<section class="catalog"', '<a href="tutors/" style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;margin:18px 0;border-radius:20px;color:#fffbeb;background:#153e34;text-decoration:none"><span><strong style="font:600 23px Georgia">Репетиторы</strong><br><span style="font:14px system-ui;color:#dbeada">Видеоурок и чат один на один</span></span><span style="font-size:26px;color:#ffdb8e">→</span></a><section class="catalog"', 1)
     s, count = re.subn(r'(<header data-el-global-header="1"[^>]*>.*?)(</nav>)',lambda m:m.group(1)+link+m.group(2),s,count=1,flags=re.S)
     assert count == 1, page
+    s = s.replace('studio/design.css?v=practice3', 'studio/design.css?v=tutors1')
     page.write_text(s,encoding='utf-8')
 dest = root/'subscription'
 dest.mkdir(exist_ok=True)
@@ -21,3 +28,5 @@ subscription.write_text(subscription.read_text().replace('</head>', '''
 
 from standalone import install_app
 install_app(root)
+
+shutil.copytree(pathlib.Path(__file__).parent/'tutors',root/'tutors',dirs_exist_ok=True)

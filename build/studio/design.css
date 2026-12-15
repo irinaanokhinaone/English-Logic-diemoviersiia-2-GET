@@ -277,3 +277,13 @@ html.polished #elBox .week i{transform-origin:bottom}
 
 /* The generic lesson header divider must not separate artwork from its title. */
 .lesson-close > .close-header{border-bottom:0}
+/* Four links above the four primary tabs. Keep the two rows separate. */
+@media(max-width:700px),(pointer:coarse) and (max-width:1100px){
+ html.polished[data-el-page] body [data-el-global-header].moreOpen nav{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))
+ }
+ html.polished[data-el-page] body [data-el-global-header].moreOpen nav>a{
+  min-width:0!important;padding:3px 0!important;font-size:clamp(10px,3vw,13px)!important;
+  white-space:normal;overflow-wrap:anywhere;text-align:center
+ }
+}

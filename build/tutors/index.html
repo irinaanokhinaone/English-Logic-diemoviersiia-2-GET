@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Репетиторы · English Logic</title><link rel="stylesheet" href="room.css">
+<script defer src="peerjs.min.js"></script><script defer src="room.js"></script></head>
+<body><header><a href="../">‹ &nbsp; English Logic</a><span>Репетиторы</span></header>
+<main>
+<section id="lobby">
+<div class="hero"><small>АНГЛИЙСКИЙ ОДИН НА ОДИН</small><h1>Занятие<br>с репетитором</h1><p>Разберите сложный момент из урока и потренируйтесь говорить по-английски.</p></div>
+<div class="columns"><article>
+<h2>Преподаватели</h2><div id="list"></div>
+<details><summary>Как попасть в каталог?</summary>
+<p>Владелица English Logic лично проверяет диплом о профильном образовании. После её одобрения передайте ей открытый код устройства вместе с данными для анкеты. Документы сюда загружать не нужно.</p>
+<p>Создайте код в том браузере, из которого будете вести занятия. Если очистить данные сайта, понадобится новый код.</p>
+<button id="register" class="soft">Получить код устройства</button><textarea hidden readonly id="key" aria-label="Открытый код"></textarea>
+</details></article>
+<article id="setup"><h2 id="setupTitle">Проверить связь</h2>
+<p id="info">Попробуйте видеосвязь и чат со знакомым. В тестовой комнате оба участника без статуса преподавателя.</p>
+<label for="topic">Тема занятия</label><select id="topic"></select>
+<div class="example"><strong id="phrase" lang="en"></strong><p id="question"></p></div>
+<button id="start">Создать тестовую комнату</button>
+<p class="fine">Для соединения используется PeerJS Cloud. Вход по личной ссылке. Камера и микрофон включаются отдельно по кнопке. Чат не сохраняется на сайте.</p>
+</article></div></section>
+<section hidden id="room">
+<div class="row"><h2 id="roomName">Занятие</h2><button class="leave" id="exit">Выйти</button></div>
+<p id="status" role="status"></p>
+<div id="invite" hidden><label for="link">Личная ссылка для второго участника</label><div class="row"><input readonly id="link"><button id="copy">Скопировать</button></div><p class="fine">Оставьте страницу открытой. Отправьте ссылку лично и впускайте только того, кого ждёте.</p></div>
+<div id="admit" hidden><p>Кто-то открыл приглашение. Сверьте код с собеседником по вашему каналу связи.</p><strong class="code" id="code"></strong><div class="row"><button id="allow">Впустить</button><button class="soft" id="deny">Отклонить</button></div></div>
+<div class="columns">
+<article class="stage"><div class="screen"><div id="waiting">Здесь появится собеседник</div><video hidden autoplay playsinline id="remote"></video><video hidden autoplay playsinline muted id="self"></video></div>
+<button id="video" disabled>Включить камеру и микрофон</button><button hidden id="sound">Воспроизвести со звуком</button>
+<div class="row"><button hidden class="soft" id="mic">Выключить микрофон</button><button hidden class="soft" id="cam">Выключить камеру</button></div>
+<p class="fine" id="mediaNote" role="status"></p></article>
+<article class="chat"><small id="lesson"></small><h2 id="prompt" lang="en"></h2>
+<button class="soft" id="ask" disabled></button>
+<div id="messages" role="log" aria-label="Чат занятия"></div>
+<form class="row" id="compose"><input disabled id="message" maxlength="800" placeholder="Напиши сообщение" aria-label="Сообщение" autocomplete="off"><button disabled id="send" aria-label="Отправить">↑</button></form></article>
+</div></section><p role="alert" id="notice"></p>
+</main></body></html>
