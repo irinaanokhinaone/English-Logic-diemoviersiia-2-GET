@@ -49,7 +49,7 @@ let done=0,pos=-1,ambient=true,slide=-1;
 try{const n=Number(localStorage.getItem(key));if(Number.isInteger(n)&&n>=0&&n<=25)done=n}catch{}
 function save(){try{localStorage.setItem(key,done)}catch{}}
 const voice=new Audio(),effect=new Audio();
-const track='stands.mp3';
+const track='stands.mp3?v=soft1';
 let ctx,bed,accent,buffer,source,loading,fallback,stopped=false;
 function mixer(){
  if(fallback)return;
@@ -81,8 +81,10 @@ function sound(event=false){
  if(stopped||!ambient||slide<2||slide>8||document.hidden){silence();return}
  const level=voice.paused ? .26:.035;
  if(bed)bed.gain.setTargetAtTime(level,ctx.currentTime,.055);
- if(accent)accent.gain.setTargetAtTime(voice.paused ? .5:.08,ctx.currentTime,.045);
- else effect.volume=voice.paused ? .5:.08;
+ const strength=(slide===3||slide===8) ? .31 : .5;
+ const volume=voice.paused ? strength : strength*.16;
+ if(accent)accent.gain.setTargetAtTime(volume,ctx.currentTime,.035);
+ else effect.volume=volume;
  if(buffer&&!source){
   source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;
   source.connect(bed);source.start()
@@ -95,7 +97,7 @@ function sound(event=false){
  if(event){
   effect.pause();
   const file=({2:'whistle',3:'clap',4:'whistle',7:'chant',8:'clap'})[slide];
-  if(file){effect.src='audio/'+file+'.mp3';effect.play().catch(()=>{})}
+  if(file){effect.src=file==='clap'?'applause.mp3':'audio/'+file+'.mp3';effect.play().catch(()=>{})}
  }
 }
 $('match').addEventListener('click',()=>{stopped=false;mixer();sound()},true);
