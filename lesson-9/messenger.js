@@ -16,31 +16,48 @@
   if(window.speechSynthesis?.speaking)window.speechSynthesis.cancel();
  }
  function scrollLog(){thread.scrollTop=thread.scrollHeight;}
- // iOS can resize and pan the visual viewport without resizing the page.
- // While typing with the keyboard up, give the chat its own visible frame.
- const viewport=window.visualViewport;
+ // Anchor to the visible viewport in stage coordinates. iOS pans the
+ // document and the visual viewport independently while opening the keyboard.
+ const viewport=window.visualViewport,stage=device.parentElement;
+ const lesson=stage.closest('.lesson-stage');
  let restHeight=viewport?.height??window.innerHeight,frame=0;
  function syncComposer(){
   frame=0;
   if(!viewport)return;
   const typing=document.activeElement===answer&&!by('slide-four').hidden&&!composer.hidden;
-  if(!typing&&!device.classList.contains('chat-keyboard'))restHeight=viewport.height;
-  const keyboard=typing&&viewport.scale<1.05&&Math.max(restHeight,window.innerHeight)-viewport.height>100;
-  const changed=device.classList.contains('chat-keyboard')!==keyboard;
+  const active=device.classList.contains('chat-keyboard');
+  if(!typing&&!active)restHeight=viewport.height;
+  const rect=stage.getBoundingClientRect();
+  const scale=rect.width/stage.offsetWidth||1;
+  const keyboard=typing&&rect.width>0&&viewport.scale<=1.05&&
+   (Math.max(restHeight,window.innerHeight)-viewport.height)/scale>100;
+  if(!keyboard&&!active)return;
   if(keyboard){
-   device.style.setProperty('--chat-keyboard-top',viewport.offsetTop+'px');
-   device.style.setProperty('--chat-keyboard-height',viewport.height+'px');
-   if(changed)device.parentElement.style.minHeight=device.offsetHeight+'px';
+   if(!active)stage.style.height=stage.offsetHeight+'px';
+   device.style.setProperty('--chat-keyboard-top',(viewport.offsetTop-rect.top)/scale+'px');
+   device.style.setProperty('--chat-keyboard-height',viewport.height/scale+'px');
+  }else{
+   stage.style.removeProperty('height');
+   device.style.removeProperty('--chat-keyboard-top');
+   device.style.removeProperty('--chat-keyboard-height');
   }
+  lesson?.classList.toggle('chat-open',keyboard);
+  stage.classList.toggle('chat-active',keyboard);
   device.classList.toggle('chat-keyboard',keyboard);
-  if(!keyboard)device.parentElement.style.removeProperty('min-height');
-  if(keyboard||changed)scrollLog();
+  device.classList.toggle('chat-compact',keyboard&&viewport.height/scale<320);
+  if(active!==keyboard)scrollLog();
  }
  function trackComposer(){if(!frame)frame=requestAnimationFrame(syncComposer);}
- viewport?.addEventListener('resize',trackComposer);
- viewport?.addEventListener('scroll',trackComposer);
+ for(const target of [viewport,window]){
+  target?.addEventListener('resize',trackComposer);
+  target?.addEventListener('scroll',trackComposer,{passive:true});
+ }
  answer.addEventListener('focus',trackComposer);
  answer.addEventListener('blur',trackComposer);
+ answer.addEventListener('input',trackComposer);
+ composer.querySelector('.chat-send').addEventListener('mousedown',e=>{
+  if(document.activeElement===answer)e.preventDefault();
+ });
  document.addEventListener('el9:scene',e=>{
   if(e.detail.old==='slide-four'){answer.blur();stop();trackComposer();}
  });
