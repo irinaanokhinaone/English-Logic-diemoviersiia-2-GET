@@ -26,7 +26,18 @@ subscription.write_text(subscription.read_text().replace('</head>', '''
 <script src="../studio/app.js?v=phone2" data-role="subscription" data-lesson="0"></script>
 <script defer src="../studio/design.js"></script></head>'''))
 
-from standalone import install_app
-install_app(root)
 
 shutil.copytree(pathlib.Path(__file__).parent/'tutors',root/'tutors',dirs_exist_ok=True)
+
+# All public screens share the same header, including the standalone home page.
+for page in root.rglob('*.html'):
+    source = page.read_text(encoding="utf-8")
+    if 'http-equiv="refresh"' in source or ('studio/design.js' not in source and page != root/'tutors/index.html'):
+        continue
+    base = '../' * len(page.relative_to(root).parts[:-1])
+    tags = (f'<link rel="stylesheet" href="{base}studio/drawer.css?v=1">'
+            f'<script defer src="{base}studio/drawer.js?v=1"></script>')
+    page.write_text(source.replace('</head>', tags + '</head>', 1), encoding="utf-8")
+
+from standalone import install_app
+install_app(root)

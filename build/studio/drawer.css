@@ -1,0 +1,22 @@
+html.courseReady body header.courseLegacy:is([data-el-global-header],#courseLegacy),html.courseReady body>header.courseLegacy,html.courseReady.focusMode #courseTop{display:none!important}
+html.courseReady.polished[data-el-page=home] body{padding-bottom:env(safe-area-inset-bottom,0px)}
+html.courseReady.polished[data-el-page]{scroll-padding-top:calc(68px + env(safe-area-inset-top));scroll-padding-bottom:16px}
+html.courseLocked,html.courseLocked body{overflow:hidden!important;overscroll-behavior:none}
+#courseTop,#courseDrawer{--ink:var(--el-ink,#183d32);--glass:rgba(255,255,255,.77);--edge:#17392c1a;--mist:rgba(250,251,246,.83);color:var(--ink);font:500 16px/1.35 system-ui,sans-serif;letter-spacing:normal;text-align:left;text-transform:none;box-sizing:border-box}
+[data-el-theme=night] :is(#courseTop,#courseDrawer){--glass:#ffffff12;--edge:#ffffff26;--mist:#102720e6}
+#courseTop{position:sticky;top:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right),(100% - 1120px)/2) 8px max(12px,env(safe-area-inset-left),(100% - 1120px)/2);background:var(--mist);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);border-bottom:1px solid var(--edge)}
+#courseTop .courseBrand,#courseDrawer .courseHead{display:flex;align-items:center;gap:10px;font:650 clamp(16px,4.7vw,21px)/1.2 system-ui,sans-serif;letter-spacing:-.55px;color:inherit;text-decoration:none;white-space:nowrap;margin:0;padding:0;width:auto;background:none;border:0}
+#courseTop .courseBrand img{display:block;width:38px;height:38px;border-radius:12px;margin:0;box-shadow:0 1px 5px #163a2220}
+#courseTop .courseTools,#courseDrawer .courseHead button{display:flex;align-items:center;border:1px solid var(--edge);background:var(--glass);border-radius:26px;box-shadow:inset 0 1px 0 #ffffff35,0 2px 8px #18352b0b}
+#courseTop .courseTools button,#courseDrawer button,#courseDrawer a{box-sizing:border-box;position:static;appearance:none;display:flex;align-items:center;justify-content:center;cursor:pointer;width:44px;height:44px;min-width:0;min-height:44px;padding:0!important;margin:0;border:0;box-shadow:none;background:transparent;color:inherit!important;font:inherit;letter-spacing:normal;text-decoration:none;text-transform:none;touch-action:manipulation;border-radius:24px}
+#courseTop svg,#courseDrawer svg{width:21px!important;height:21px!important;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#courseDrawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(355px,89%);height:100%;height:calc(100dvh / var(--el-scale,1));max-width:100%;max-height:100%;overflow:auto;overscroll-behavior:contain;border:0;border-radius:26px 0 0 26px;background:var(--el-paper,#fffef9);padding:calc(14px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) 14px;box-shadow:-12px 0 60px #082a2026}
+#courseDrawer:not([open]){display:none!important}
+#courseDrawer::backdrop{background:#071d194f;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#courseDrawer .courseHead{justify-content:space-between;padding:0 2px 15px 12px;font-size:20px}
+#courseDrawer .courseLinks>*{display:flex;justify-content:flex-start;gap:15px;width:100%;height:50px;border-radius:15px;padding:0 16px!important;margin:3px 0}
+#courseDrawer .courseLinks>:nth-child(5){margin-top:17px}
+#courseDrawer .courseLinks>[aria-current],#courseDrawer .courseLinks>:hover,#courseTop .courseTools button:active{background:var(--el-soft,#e2edde)}
+#courseDrawer .courseStats{margin:18px 12px 0;padding-top:16px;border-top:1px solid var(--edge);font-size:14px}
+@media(max-width:355px){#courseTop .courseBrand{gap:5px;font-size:15px}#courseTop .courseBrand img{width:31px;height:31px}}
+@media(prefers-reduced-motion:no-preference){#courseDrawer[open]{animation:courseSlide .25s cubic-bezier(.2,.8,.2,1)}@keyframes courseSlide{from{transform:translateX(100%)}to{transform:translateX(0)}}}
