@@ -1,6 +1,6 @@
 (() => {
  const by=id=>document.getElementById(id);
- const device=by('chat-device'),thread=by('chat-thread');
+ const thread=by('chat-thread');
  const composer=by('chat-compose'),answer=by('chat-answer'),feedback=by('chat-feedback');
  const prompts=[
   {en:'Is he lost?',translation:'Он потерялся?',prompt:'Я не знаю.',accept:["i don't know","i do not know"],hint:'Начни с I don’t.',q:'s4-q1',a:'s3-brad-know',model:'I don’t know.'},
@@ -16,50 +16,13 @@
   if(window.speechSynthesis?.speaking)window.speechSynthesis.cancel();
  }
  function scrollLog(){thread.scrollTop=thread.scrollHeight;}
- // Anchor to the visible viewport in stage coordinates. iOS pans the
- // document and the visual viewport independently while opening the keyboard.
- const viewport=window.visualViewport,stage=device.parentElement;
- const lesson=stage.closest('.lesson-stage');
- let restHeight=viewport?.height??window.innerHeight,frame=0;
- function syncComposer(){
-  frame=0;
-  if(!viewport)return;
-  const typing=document.activeElement===answer&&!by('slide-four').hidden&&!composer.hidden;
-  const active=device.classList.contains('chat-keyboard');
-  if(!typing&&!active)restHeight=viewport.height;
-  const rect=stage.getBoundingClientRect();
-  const scale=rect.width/stage.offsetWidth||1;
-  const keyboard=typing&&rect.width>0&&viewport.scale<=1.05&&
-   (Math.max(restHeight,window.innerHeight)-viewport.height)/scale>100;
-  if(!keyboard&&!active)return;
-  if(keyboard){
-   if(!active)stage.style.height=stage.offsetHeight+'px';
-   device.style.setProperty('--chat-keyboard-top',(viewport.offsetTop-rect.top)/scale+'px');
-   device.style.setProperty('--chat-keyboard-height',viewport.height/scale+'px');
-  }else{
-   stage.style.removeProperty('height');
-   device.style.removeProperty('--chat-keyboard-top');
-   device.style.removeProperty('--chat-keyboard-height');
-  }
-  lesson?.classList.toggle('chat-open',keyboard);
-  stage.classList.toggle('chat-active',keyboard);
-  device.classList.toggle('chat-keyboard',keyboard);
-  device.classList.toggle('chat-compact',keyboard&&viewport.height/scale<320);
-  if(active!==keyboard)scrollLog();
- }
- function trackComposer(){if(!frame)frame=requestAnimationFrame(syncComposer);}
- for(const target of [viewport,window]){
-  target?.addEventListener('resize',trackComposer);
-  target?.addEventListener('scroll',trackComposer,{passive:true});
- }
- answer.addEventListener('focus',trackComposer);
- answer.addEventListener('blur',trackComposer);
- answer.addEventListener('input',trackComposer);
+ // Keep the focused input in normal flow. Safari reveals it when the
+ // keyboard opens. Only the message history should scroll on new replies.
  composer.querySelector('.chat-send').addEventListener('mousedown',e=>{
   if(document.activeElement===answer)e.preventDefault();
  });
  document.addEventListener('el9:scene',e=>{
-  if(e.detail.old==='slide-four'){answer.blur();stop();trackComposer();}
+  if(e.detail.old==='slide-four'){answer.blur();stop();}
  });
  window.addEventListener('pagehide',stop);
  function voice(button,text,id){
@@ -108,15 +71,15 @@
   stop();step=0;thread.replaceChildren();const date=document.createElement('span');date.className='chat-date';date.textContent='Сегодня';thread.append(date);
   composer.hidden=false;by('chat-finish').hidden=true;answer.value='';feedback.textContent='';next();
  }
- by('chat-retry').addEventListener('click',()=>{resetChat();answer.focus({preventScroll:true});});
+ by('chat-retry').addEventListener('click',()=>{resetChat();answer.focus();});
  answer.addEventListener('input',()=>{feedback.textContent='';});
  composer.addEventListener('submit',e=>{
   e.preventDefault();const p=prompts[step];if(!p)return;
   const raw=answer.value.trim(),v=normalize(raw);
-  if(!p.accept.includes(v)){feedback.textContent=raw?p.hint:'Напиши ответ по-английски.';answer.focus({preventScroll:true});trackComposer();return;}
+  if(!p.accept.includes(v)){feedback.textContent=raw?p.hint:'Напиши ответ по-английски.';answer.focus({preventScroll:true});return;}
   stop();feedback.textContent='';
   document.dispatchEvent(new CustomEvent('el9:correct',{detail:'chat-'+(step+1)}));
-  bubble(raw,false,v===normalize(p.model)?p.a:null);step++;answer.value='';next();trackComposer();
+  bubble(raw,false,v===normalize(p.model)?p.a:null);step++;answer.value='';next();
  });
  resetChat();
 })();

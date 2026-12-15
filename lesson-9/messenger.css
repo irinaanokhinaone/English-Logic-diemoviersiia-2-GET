@@ -33,22 +33,16 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 @keyframes chat-pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.chat-bubble{animation:none}}
 
-/* Keep the input and send button inside the visible area above mobile keyboards. */
-.chat-write input{font-size:16px}
-.lesson-stage.chat-open{overflow:visible!important}
-.chat-stage.chat-active{z-index:10000;overflow-anchor:none}
-.chat-device.chat-keyboard{
- position:absolute;z-index:20;top:calc(var(--chat-keyboard-top) + 4px);
- left:0;right:0;height:calc(var(--chat-keyboard-height) - 12px);
- display:grid;grid-template-rows:auto minmax(0,1fr) auto;
- grid-area:auto;border-radius:17px;
+/* A stable composer position lets iOS handle keyboard scrolling natively. */
+.chat-write input{font-size:16px;scroll-margin-block:110px 24px}
+@media (pointer:coarse), (max-width:600px){
+ .chat-device{
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  height:465px;height:max(465px,28rem);overflow:clip;
+ }
+ .chat-thread{min-height:0;max-height:none;align-content:safe end}
+ .chat-compose{display:flex;flex-direction:column}
+ .chat-compose[hidden]{display:none}
+ .chat-compose .feedback{margin:0 0 7px;font-size:.86rem}
+ .chat-write{order:1}
 }
-.chat-keyboard .chat-contact{padding-block:5px}
-.chat-keyboard .chat-thread{min-height:0;max-height:none;overflow-y:auto}
-.chat-keyboard .chat-compose{padding:6px 8px}
-.chat-keyboard .chat-prompt{margin-bottom:4px;padding-block:4px}
-.chat-keyboard .chat-compose .feedback:empty{display:none}
-.chat-keyboard .chat-compose{display:flex;flex-direction:column}
-.chat-keyboard .chat-write{order:1}
-.chat-keyboard.chat-compact .chat-contact,.chat-keyboard.chat-compact .chat-prompt strong{display:none}
-.chat-keyboard.chat-compact{grid-template-rows:minmax(0,1fr) auto}
