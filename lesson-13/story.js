@@ -86,18 +86,12 @@ const questions=[
  ]
 ];
 const scenes=[
- ['new0','Утро у Рэйчел начинается с объятий.'],
- [4,'После матча друзья заезжают за серой кошкой.'],
- [7,'Коты прощаются.'],
- ['new1','Рыжий вспоминает их любимую игру.'],
- ['new2','В будни у Брэда один и тот же маршрут.'],
- [3,'Сегодня у него особенная пассажирка.'],
- ['new3','Машина скрывается за поворотом.'],
- [2,'Рэйчел остаётся рядом с рыжим.'],
- ['new4','У серой кошки есть любимое место.'],
- [6,'В новом доме она выбирает подоконник.'],
- ['new5','Раньше они сидели рядышком.'],
- [5,'Теперь между ними целая долина.']
+ [4,'Брэд и Анджелина забирают серую кошку домой.'],
+ [7,'Перед отъездом коты тянутся лапками друг к другу.'],
+ [3,'Машина трогается. Серая кошка оглядывается.'],
+ [2,'Рэйчел остаётся с рыжим котом у ворот.'],
+ [6,'В новом доме кошку ждёт мягкая корзинка. Но она выбрала подоконник.'],
+ [5,'Два дома, два окна и одна луна.']
 ];
 const el=id=>document.getElementById(id);
 const audio=questions.map((_,n)=>new Audio('q'+n+'.mp3'));
@@ -155,6 +149,7 @@ function choose(button,value){
  speak();
 }
 function show(n){
+ const changedScene=Math.floor(index/2)!==Math.floor(n/2);
  stop();index=n;solved=answers.has(n);missed=false;
  const end=n===questions.length, intro=n<0;
  el('moon').classList.toggle('answering',!intro&&!end);
@@ -168,19 +163,23 @@ function show(n){
  el('back').textContent=intro?'← Урок 12':end?'Сначала':'← Назад';
  el('listen').hidden=intro||end||!solved;
  el('next').disabled=!intro&&!solved;
- el('next').textContent=intro?(answers.size?'Начать заново':'Начать урок →'):n===11?'Завершить':'Далее →';
+ el('next').textContent=intro?(answers.size?'Начать заново':'Начать урок →'):n===11?'Завершить':n%2?'Далее →':'Задание 2 →';
  score(answers.size);
- window.scrollTo(0,0);
+ if(changedScene)window.scrollTo(0,0);
  if(intro)return;
  if(end){
   el('result').textContent='Ты молодец! С первой попытки — '+[...answers.values()].filter(Boolean).length+' из 12.';
   return;
  }
  const q=questions[n];
- el('picture').src=frames[n].src;
- el('caption').textContent=el('picture').alt=scenes[n][1];
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-  el('picture').animate?.([{opacity:.4},{opacity:1}],350);
+ const scene=Math.floor(n/2);
+ if(changedScene){
+  el('picture').src=frames[scene].src;
+  el('caption').textContent=el('picture').alt=scenes[scene][1];
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   el('picture').animate?.([{opacity:.4},{opacity:1}],350);
+ }
+ el('pair').textContent='Сцена '+(scene+1)+' из 6 · Задание '+(n%2+1)+' из 2';
  el('status').className='';
  el('status').textContent=solved?(q[2].endsWith('ing')?'Сейчас · Present Continuous':'Регулярно · Present Simple'):'';
  el('ru').textContent=q[0];el('line').textContent=q[1].replace('_',solved?q[2]:'___');
