@@ -229,9 +229,9 @@ function render(img){
  $('status').textContent='';t.replaceChildren();
  $('back').textContent=pos===-1?'← Урок 11':'← Назад';
  $('next').disabled=pos>=done&&pos!==25;
- $('next').textContent=pos===25?'К урокам →':pos===-1?'Начать матч →':pos===24?'К финалу →':'Далее →';
+ $('next').textContent=pos===25?'Урок 13 →':pos===-1?'Начать матч →':pos===24?'К финалу →':'Далее →';
  if(pos===25){
-  t.append(button('▷ They are sleeping.',()=>speak(28)),el('p','Они спят.'),button('Пройти ещё раз',()=>{done=0;save();move(-1)}))
+  t.append(button('▷ They are sleeping.',()=>speak(28)),el('p','Они спят.'),button('К урокам',()=>location.assign('../')),button('Пройти ещё раз',()=>{done=0;save();move(-1)}))
  }else if(pos===-1){if(done)t.append(button(done===25?'К финалу':'Продолжить · '+(done+1),()=>move(done)))}
  else exercise(t)
  warm();
@@ -260,7 +260,7 @@ async function move(n){
  sound()
 }
 $('back').onclick=()=>pos<0?location.assign('../lesson-11/'):move(pos-1);
-$('next').onclick=()=>pos===25?location.assign('../'):move(pos+1);
+$('next').onclick=()=>pos===25?location.assign('../lesson-13/'):move(pos+1);
 ['Он играет.','Он не играет.','Он играет?'].forEach((ru,i)=>$('samples').append(button('▷ '+examples[i]+' — '+ru,()=>speak(25+i))));
 document.querySelectorAll('#terms [data-word]').forEach((b,i)=>{b.onclick=()=>speak(words.indexOf(b.dataset.word))});
 render()

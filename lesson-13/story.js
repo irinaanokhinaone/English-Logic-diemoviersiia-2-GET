@@ -1,3 +1,4 @@
+(()=>{
 const questions=[
  [
   "Рэйчел обычно берёт кота на руки по утрам.",
@@ -85,17 +86,33 @@ const questions=[
  ]
 ];
 const scenes=[
- [4,'Брэд и Анджелина забирают серую кошку домой.'],
- [7,'Перед отъездом коты тянутся лапками друг к другу.'],
- [3,'Машина трогается. Серая кошка оглядывается.'],
- [2,'Рэйчел остаётся с рыжим котом у ворот.'],
- [6,'В новом доме кошку ждёт мягкая корзинка. Но она выбрала подоконник.'],
- [5,'Два дома, два окна и одна луна.']
+ ['new0','Утро у Рэйчел начинается с объятий.'],
+ [4,'После матча друзья заезжают за серой кошкой.'],
+ [7,'Коты прощаются.'],
+ ['new1','Рыжий вспоминает их любимую игру.'],
+ ['new2','В будни у Брэда один и тот же маршрут.'],
+ [3,'Сегодня у него особенная пассажирка.'],
+ ['new3','Машина скрывается за поворотом.'],
+ [2,'Рэйчел остаётся рядом с рыжим.'],
+ ['new4','У серой кошки есть любимое место.'],
+ [6,'В новом доме она выбирает подоконник.'],
+ ['new5','Раньше они сидели рядышком.'],
+ [5,'Теперь между ними целая долина.']
 ];
 const el=id=>document.getElementById(id);
 const audio=questions.map((_,n)=>new Audio('q'+n+'.mp3'));
-const frames=scenes.map(([id])=>{const img=new Image();img.src=id+'.webp';return img});
-let index=-1, solved=false, first=0, missed=false, previous=-1;
+const frames=scenes.map(([id])=>{const img=new Image();img.src=id+'.webp';img.decode?.().catch(()=>{});return img});
+const answers=new Map();
+const savedKey='el.moon.progress.v1';
+try{
+ const progress=JSON.parse(localStorage.getItem(savedKey));
+ if(Array.isArray(progress)&&progress.length<=12&&progress.every(x=>typeof x==='boolean'))
+  progress.forEach((v,i)=>answers.set(i,v));
+}catch{}
+function save(){
+ try{localStorage.setItem(savedKey,JSON.stringify([...answers.values()]))}catch{}
+}
+let index=-1, solved=false, missed=false, previous=-1;
 function stop(){
  const player=audio[index];
  if(player){player.pause();player.currentTime=0}
@@ -117,55 +134,83 @@ function score(n){
 function choose(button,value){
  if(solved)return;
  const q=questions[index],ok=value===q[2];
- window.elTrack?.(ok);
+ try{window.elTrack?.(ok)}catch{}
  el('status').className=ok?'':'error';
  if(!ok){
   missed=true;button.className='wrong';button.disabled=true;
   el('status').textContent='Неверно.';return;
  }
- solved=true;if(!missed)first++;
+ solved=true;answers.set(index,!missed);save();
  button.className='correct';
  for(const item of el('choices').children)item.disabled=true;
  el('line').textContent=q[1].replace('_',value);
  el('status').textContent=value.endsWith('ing')?'Сейчас · Present Continuous':'Регулярно · Present Simple';
- score(index+1);
- el('listen').hidden=el('next').hidden=false;
+ score(answers.size);
+ el('listen').hidden=false;
+ el('next').disabled=false;
+ requestAnimationFrame(()=>{
+  if(solved && el('controls').getBoundingClientRect().bottom>innerHeight)
+   el('controls').scrollIntoView({block:'nearest'});
+ });
  speak();
 }
-function advance(){
- if(index>=0 && !solved)return;
- stop();index++;solved=missed=false;
- el('moon').classList.toggle('answering',index<questions.length);
- el('rule').open=el('words').open=false;
- if(index===questions.length){
-  el('quiz').hidden=el('next').hidden=el('rule').hidden=true;
-  document.querySelector('#moon h1').textContent='Ты молодец! С первой попытки — '+first+' из 12.';
-  el('home').hidden=false;
-  window.scrollTo(0,0);return;
+function show(n){
+ stop();index=n;solved=answers.has(n);missed=false;
+ const end=n===questions.length, intro=n<0;
+ el('moon').classList.toggle('answering',!intro&&!end);
+ el('rule').open=intro;el('rule').hidden=end;
+ el('words').open=false;el('words').hidden=intro||end;
+ el('intro').hidden=!intro;el('resume').hidden=!answers.size;
+ el('resume').textContent=answers.size===12?'К последнему заданию':'Продолжить · '+(answers.size+1);el('art').hidden=intro;
+ el('result').hidden=el('home').hidden=!end;
+ el('quiz').hidden=intro||end;
+ el('next').hidden=end;
+ el('back').textContent=intro?'← Урок 12':end?'Сначала':'← Назад';
+ el('listen').hidden=intro||end||!solved;
+ el('next').disabled=!intro&&!solved;
+ el('next').textContent=intro?(answers.size?'Начать заново':'Начать урок →'):n===11?'Завершить':'Далее →';
+ score(answers.size);
+ window.scrollTo(0,0);
+ if(intro)return;
+ if(end){
+  el('result').textContent='Ты молодец! С первой попытки — '+[...answers.values()].filter(Boolean).length+' из 12.';
+  return;
  }
- const scene=Math.floor(index/2),q=questions[index];
- el('quiz').hidden=false;
- el('next').hidden=el('listen').hidden=true;
- el('next').textContent=index===11?'Завершить урок':'Далее →';
- el('status').textContent='';
- el('ru').textContent=q[0];el('line').textContent=q[1].replace('_','___');
- const choices=el('choices');choices.replaceChildren();
+ const q=questions[n];
+ el('picture').src=frames[n].src;
+ el('caption').textContent=el('picture').alt=scenes[n][1];
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  el('picture').animate?.([{opacity:.4},{opacity:1}],350);
+ el('status').className='';
+ el('status').textContent=solved?(q[2].endsWith('ing')?'Сейчас · Present Continuous':'Регулярно · Present Simple'):'';
+ el('ru').textContent=q[0];el('line').textContent=q[1].replace('_',solved?q[2]:'___');
+ const choices=el('choices');choices.textContent='';
  const options=q.slice(3);
  if(Math.random()<.5)options.reverse();
  previous=previous<0?Math.floor(Math.random()*3):(previous+1+Math.floor(Math.random()*2))%3;
  options.splice(previous,0,q[2]);
  for(const value of options){
   const button=document.createElement('button');button.textContent=value;
-  button.onclick=()=>choose(button,value);choices.append(button);
+  button.disabled=solved;if(solved&&value===q[2])button.className="correct";button.onclick=()=>choose(button,value);choices.append(button);
  }
- if(index%2===0){
-  el('picture').src=frames[scene].src;
-  el('caption').textContent=el('picture').alt=scenes[scene][1];
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-   el('picture').animate([{opacity:.4},{opacity:1}],350);
- }
- window.scrollTo(0,0);
+
 }
 el('listen').onclick=speak;
-el('next').onclick=advance;
+el('next').onclick=()=>{
+ if(index<0){answers.clear();save();show(0)}
+ else if(solved)show(index+1);
+};
+el('back').onclick=()=>{
+ if(index<0)return location.assign('../lesson-12/');
+ if(index===12){answers.clear();save();show(-1);return}
+ show(index-1);
+};
+{
+ const resume=document.createElement('button');
+ resume.id='resume';
+ resume.onclick=()=>show(Math.min(answers.size,11));
+ el('intro').append(resume);
+}
+show(-1);
 window.addEventListener('pagehide',stop);
+})();

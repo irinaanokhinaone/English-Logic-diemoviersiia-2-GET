@@ -1,17 +1,19 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Present Simple или Present Continuous? · English Logic</title>
-<link rel="stylesheet" href="story.css"><script defer src="story.js"></script></head>
+<link rel="stylesheet" href="story.css?v=frames13"><script defer src="story.js?v=frames13"></script></head>
 <body><header>English Logic</header>
 <main id="moon">
-<section><div class="top"><b>УРОК 13</b><span id="count">0 / 12</span></div>
+<section id="scene">
+<div class="board"><b>Present Simple / Present Continuous</b><output id="count">0 / 12</output></div>
 <progress max="12" value="0"></progress>
-<img id="picture" src="4.webp" alt="Рэйчел и Анджелина держат котов на руках" width="1280" height="853">
-<p id="caption">Брэд и Анджелина забирают серую кошку домой.</p></section>
-<section>
-<h1>Present Simple или Present Continuous?</h1>
-<details open id="rule"><summary>Обычно или прямо сейчас?</summary>
-<p><b>Present Simple</b> — так бывает регулярно. С he, she, it добавь к глаголу <b>-s</b> или <b>-es</b>.</p>
+<div id="intro"><h1>Обычно или прямо сейчас?</h1>
+<p>После матча Брэд и Анджелина забирают серую кошку. Посмотри, как меняется привычный день двух котов.</p></div>
+<figure hidden id="art"><img id="picture" alt="" width="627" height="418"><figcaption id="caption"></figcaption></figure>
+</section>
+<section id="work">
+<details open id="rule"><summary>Как выбрать время?</summary>
+<p><b>Present Simple</b> — привычка. С he, she, it добавь к глаголу <b>-s</b> или <b>-es</b>.</p>
 <p lang="en">She <b>plays</b> every day.</p>Она играет каждый день.
 <p><b>Present Continuous</b> — действие идёт сейчас. Выбери <b>I am</b>, <b>he / she / it is</b> или <b>you / we / they are</b> и добавь к глаголу <b>-ing</b>.</p>
 <p lang="en">She <b>is playing</b> now.</p>Она сейчас играет.
@@ -19,8 +21,13 @@
 <div hidden id="quiz">
 <p id="ru"></p><h2 lang="en" id="line"></h2>
 <div id="choices"></div>
-<p role="status" id="status"></p>
-<button hidden id="listen">▷ Прослушать ещё раз</button>
+<p role="status" id="status"></p></div>
+<h2 id="result" hidden></h2>
+<div id="controls">
+<button id="back">← Урок 12</button>
+<button hidden id="listen" aria-label="Повторить озвучку">▷ Звук</button>
+<button id="next">Начать урок →</button>
+<a hidden id="home" href="../">К урокам</a></div>
 <details id="words"><summary>Слова к уроку</summary>
 <div data-word="hold" data-ru="держать">hold — держать</div>
 <div data-word="touch" data-ru="касаться">touch — касаться</div>
@@ -34,7 +41,5 @@
 <div data-word="window" data-ru="окно">window — окно</div>
 <div data-word="the same" data-ru="один и тот же">the same — один и тот же</div>
 <div data-word="moon" data-ru="луна">moon — луна</div>
-</details></div>
-<button id="next">Начать урок →</button>
-<a hidden id="home" href="../">К урокам</a>
+</details>
 </section></main></body></html>
