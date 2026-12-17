@@ -108,6 +108,7 @@ function save(){
 }
 let index=-1, solved=false, missed=false, previous=-1;
 function stop(){
+ if(playing){playing.pause();playing=null}
  const player=audio[index];
  if(player){player.pause();player.currentTime=0}
  window.speechSynthesis?.cancel();
@@ -116,7 +117,7 @@ function speak(){
  stop();
  const n=index,q=questions[n];
  audio[n].play().catch(()=>{
-  if(index!==n || !window.speechSynthesis || document.hidden)return;
+  if(playing || !panel.hidden || index!==n || !window.speechSynthesis || document.hidden)return;
   const u=new SpeechSynthesisUtterance(q[1].replace('_',q[2]));
   u.lang='en-US';speechSynthesis.speak(u);
  });
@@ -137,7 +138,7 @@ function choose(button,value){
  solved=true;answers.set(index,!missed);save();
  button.className='correct';
  for(const item of el('choices').children)item.disabled=true;
- el('line').textContent=q[1].replace('_',value);
+ renderLine(q[1].replace('_',value));
  el('status').textContent=value.endsWith('ing')?'Сейчас · Present Continuous':'Регулярно · Present Simple';
  score(answers.size);
  el('listen').hidden=false;
@@ -148,29 +149,182 @@ function choose(button,value){
  });
  speak();
 }
+const items=Array.from(document.querySelectorAll('#words [data-word]'),b=>[b.dataset.word,b.dataset.ru]);
+const clips=items.map((_,i)=>new Audio('vocab/'+i+'.mp3'));
+const panel=el('vstage');
+const progressKey='el.moon.spelling.v1';
+let checks=[],errors=[],queue=[],cursor=0,reviewing=false,playing=null;
+try{
+ const data=JSON.parse(localStorage.getItem(progressKey));
+ if(data && Array.isArray(data.checks)&&data.checks.length<=items.length&&data.checks.every(v=>typeof v==='boolean')&&Array.isArray(data.errors)){
+  checks=data.checks;errors=data.errors.filter(i=>Number.isInteger(i)&&items[i]);
+ }
+}catch{}
+function persist(){try{localStorage.setItem(progressKey,JSON.stringify({checks,errors}))}catch{}}
+function playWord(i){
+ stop();
+ playing=clips[i];
+ playing.currentTime=0;
+ playing.play().catch(()=>{
+  if(playing!==clips[i]||!window.speechSynthesis||document.hidden)return;
+  const u=new SpeechSynthesisUtterance(items[i][0]);u.lang='en-US';speechSynthesis.speak(u);
+ });
+}
+function make(tag,text,cls){
+ const node=document.createElement(tag);node.textContent=text;
+ if(cls)node.className=cls;
+ return node;
+}
+function action(text,fn,cls){
+ const button=make('button',text,cls);button.type='button';button.onclick=fn;return button;
+}
+function stage(title,count){
+ stop();window.scrollTo(0,0);
+ el('scene').hidden=el('work').hidden=true;
+ el('moon').classList.remove('answering');
+ panel.hidden=false;panel.textContent='';
+ const bar=make('div','','board');
+ bar.append(make('b',title),make('output',count));panel.append(bar);
+}
+function wordRow(i){
+ const [word,ru]=items[i],b=action('',()=>{
+  playWord(i);
+  for(const row of document.querySelectorAll('#moon .vrow'))row.classList.remove('current');
+  b.classList.add('current');
+ },'vrow');
+ b.append(make('span','▷  '+word),make('span',ru));
+ return b;
+}
+function learn(page){
+ stage('Новые слова',(page+1)+' / 3');
+ const box=make('div','','vbox');
+ box.append(make('h2','Послушай и повтори'),make('p','Нажми на слово, чтобы услышать его.'));
+ for(let i=page*4;i<page*4+4;i++)box.append(wordRow(i));
+ const nav=make('div','','vnav');
+ nav.append(action(page?'← Назад':'← Правило',()=>page?learn(page-1):show(-1)),action(page===2?'К заданиям →':'Далее →',()=>page===2?show(0):learn(page+1),'correct'));
+ box.append(nav);panel.append(box);
+}
+function renderLine(text){
+ const line=el('line');line.textContent='';el('hint').textContent='';
+ const lookup={hold:0,holds:0,holding:0,touch:1,touching:1,paws:2,usually:3,often:4,drive:5,drives:5,driving:5,taking:6,home:6,watch:7,watching:7,basket:8,window:9,'the same':10,moon:11};
+ for(const part of text.split(/(the same|[a-z]+)/ig)){
+  const id=lookup[part.toLowerCase()];
+  if(typeof id!=='number'){line.append(part);continue}
+  const link=action(part,()=>{
+   el('hint').textContent=items[id].join(' — ');playWord(id);
+  },'vlink');
+  link.title=items[id].join(' — ');line.append(link);
+ }
+}
+function beginSpell(retry=false){
+ reviewing=retry;
+ queue=retry?errors.slice():items.map((_,i)=>i);
+ if(!queue.length||(!retry&&checks.length===items.length))return results();
+ cursor=retry?0:checks.length;spell();
+}
+function spell(){
+ const id=queue[cursor], [word,ru]=items[id];
+ const target=word.toUpperCase().replace(/ /g,'');
+ stage(reviewing?'Повторение':'Собери слово',(cursor+1)+' / '+queue.length);
+ const picture=make('img','');picture.src='vocab/'+id+'.webp';picture.alt=ru;
+ picture.width=764;picture.height=508;
+ const box=make('div','','vbox spelling');
+ const slots=make('div','','slots'),keys=make('div','','keys'),message=make('div','','vnote');
+ message.setAttribute('role','status');
+ const used=[],cells=[],buttons=[];
+ let done=false,miss=errors.includes(id);
+ for(const ch of word){
+  const cell=make('span','',ch===' '?'space':'slot');slots.append(cell);
+  if(ch!==' ')cells.push(cell);
+ }
+ const letters=[...target];
+ while(letters.length<Math.max(7,target.length+2)){
+  const extra='ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.floor(Math.random()*26)];
+  if(!letters.includes(extra))letters.push(extra);
+ }
+ for(let i=letters.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));[letters[i],letters[j]]=[letters[j],letters[i]];
+ }
+ if(letters.join('').startsWith(target))letters.reverse();
+ keys.dataset.size=letters.length;
+ const nav=make('div','','vnav');
+ const undo=action('Стереть букву',()=>{
+  if(done||!used.length)return;
+  used.pop().disabled=false;cells[used.length].textContent='';message.textContent='';
+  undo.disabled=!used.length;
+ });
+ undo.disabled=true;
+ const advance=action(cursor===queue.length-1?'К итогам':'Далее →',()=>{
+  if(!done)return;
+  if(++cursor===queue.length)results();else spell();
+ },'correct');
+ advance.disabled=true;
+ function pick(b,ch){
+  if(done||b.disabled)return;
+  if(ch!==target[used.length]){
+   message.className='vnote error';message.textContent='Неверно.';
+   if(!miss){
+    miss=true;errors.push(id);persist();window.elReviewWord?.(word,ru);
+   }
+   return;
+  }
+  message.textContent='';cells[used.length].textContent=ch;used.push(b);b.disabled=true;undo.disabled=false;
+  if(used.length!==target.length)return;
+  done=true;
+  if(!reviewing)checks.push(!miss);
+  else errors=errors.filter(i=>i!==id);
+  persist();playWord(id);
+  buttons.forEach(k=>k.disabled=true);advance.disabled=false;
+  message.className='vnote';message.textContent='Верно!';
+  undo.disabled=false;undo.textContent='▷ Ещё раз';undo.onclick=()=>playWord(id);
+ }
+ letters.forEach(ch=>{const b=action(ch,()=>pick(b,ch));buttons.push(b);keys.append(b)});
+ nav.append(undo,advance);
+ box.append(make('h2','Как по-английски «'+ru+'»?'),slots,keys,message,nav);
+ panel.append(picture,box);
+ if(cursor+1<queue.length){const img=new Image();img.src='vocab/'+queue[cursor+1]+'.webp'}
+}
+function results(){
+ stage('Результаты','Урок 13');
+ const box=make('div','','vbox');
+ box.append(make('h1','Ты молодец!'),make('p','С первой попытки'));
+ for(const [name,list] of [['Грамматика',[...answers.values()]],['Новые слова',checks]]){
+  const right=list.filter(Boolean).length;
+  const meter=make('progress','');meter.max=12;meter.value=right;
+  box.append(make('h2',name+' · '+Math.round(right*100/12)+'%'),meter,make('p',right+' из 12'));
+ }
+ if(errors.length){
+  box.append(make('h2','Повторение'));
+  errors.forEach(i=>box.append(wordRow(i)));
+  box.append(action('Повторить ошибки · '+errors.length,()=>beginSpell(true),'correct again'));
+ }
+ const nav=make('div','','vnav');
+ nav.append(action('К началу',()=>show(-1)),action('К урокам',()=>location.assign('../'),'correct'));box.append(nav);panel.append(box);
+}
+document.querySelectorAll('#words [data-word]').forEach((row,i)=>row.replaceWith(wordRow(i)));
+
 function show(n){
+ if(n===questions.length){beginSpell();return}
+ panel.hidden=true;panel.textContent='';el('scene').hidden=el('work').hidden=false;
+
  const changedScene=Math.floor(index/2)!==Math.floor(n/2);
  stop();index=n;solved=answers.has(n);missed=false;
- const end=n===questions.length, intro=n<0;
- el('moon').classList.toggle('answering',!intro&&!end);
- el('rule').open=intro;el('rule').hidden=end;
- el('words').open=false;el('words').hidden=intro||end;
+ const intro=n<0;
+ el('moon').classList.toggle('answering',!intro);
+ el('rule').open=intro;el('rule').hidden=false;
+ el('words').open=false;el('words').hidden=intro;
  el('intro').hidden=!intro;el('resume').hidden=!answers.size;
- el('resume').textContent=answers.size===12?'К последнему заданию':'Продолжить · '+(answers.size+1);el('art').hidden=intro;
- el('result').hidden=el('home').hidden=!end;
- el('quiz').hidden=intro||end;
- el('next').hidden=end;
- el('back').textContent=intro?'← Урок 12':end?'Сначала':'← Назад';
- el('listen').hidden=intro||end||!solved;
+ el('resume').textContent=answers.size===12?(checks.length===12?'Посмотреть итоги':'Собери слово · '+(checks.length+1)):'Продолжить · '+(answers.size+1);el('art').hidden=intro;
+
+ el('quiz').hidden=intro;
+
+ el('back').textContent=intro?'← Урок 12':'← Назад';
+ el('listen').hidden=intro||!solved;
  el('next').disabled=!intro&&!solved;
- el('next').textContent=intro?(answers.size?'Начать заново':'Начать урок →'):n===11?'Завершить':n%2?'Далее →':'Задание 2 →';
+ el('next').textContent=intro?(answers.size?'Начать заново':'Новые слова →'):n===11?'К словам →':n%2?'Далее →':'Задание 2 →';
  score(answers.size);
  if(changedScene)window.scrollTo(0,0);
  if(intro)return;
- if(end){
-  el('result').textContent='Ты молодец! С первой попытки — '+[...answers.values()].filter(Boolean).length+' из 12.';
-  return;
- }
  const q=questions[n];
  const scene=Math.floor(n/2);
  if(changedScene){
@@ -182,7 +336,7 @@ function show(n){
  el('pair').textContent='Сцена '+(scene+1)+' из 6 · Задание '+(n%2+1)+' из 2';
  el('status').className='';
  el('status').textContent=solved?(q[2].endsWith('ing')?'Сейчас · Present Continuous':'Регулярно · Present Simple'):'';
- el('ru').textContent=q[0];el('line').textContent=q[1].replace('_',solved?q[2]:'___');
+ el('ru').textContent=q[0];renderLine(q[1].replace('_',solved?q[2]:'___'));
  const choices=el('choices');choices.textContent='';
  const options=q.slice(3);
  if(Math.random()<.5)options.reverse();
@@ -196,18 +350,17 @@ function show(n){
 }
 el('listen').onclick=speak;
 el('next').onclick=()=>{
- if(index<0){answers.clear();save();show(0)}
+ if(index<0){answers.clear();checks=[];errors=[];save();persist();learn(0)}
  else if(solved)show(index+1);
 };
 el('back').onclick=()=>{
  if(index<0)return location.assign('../lesson-12/');
- if(index===12){answers.clear();save();show(-1);return}
- show(index-1);
+ if(index===0)learn(2);else show(index-1);
 };
 {
  const resume=document.createElement('button');
  resume.id='resume';
- resume.onclick=()=>show(Math.min(answers.size,11));
+ resume.onclick=()=>show(answers.size);
  el('intro').append(resume);
 }
 show(-1);

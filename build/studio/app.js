@@ -154,6 +154,11 @@ function saveWord(word,ru){
  if(existing>=0)return false;
  state.words.push({word,ru,due:localDay(),stage:0});save();return true;
 }
+if(lesson===13)window.elReviewWord=(word,ru)=>{
+ const card=state.words.find(w=>w.word===word&&w.ru===ru);
+ if(!card)return saveWord(word,ru);
+ card.due=localDay();card.stage=0;save();
+};
 window.elSaveButton=(li,word,ru)=>{
  const b=document.createElement('button');b.className='elSave';b.type='button';
  b.ariaLabel='Сохранить в словарь: '+word;
