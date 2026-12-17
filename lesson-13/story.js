@@ -135,6 +135,7 @@ function choose(button,value){
 function advance(){
  if(index>=0 && !solved)return;
  stop();index++;solved=missed=false;
+ el('moon').classList.toggle('answering',index<questions.length);
  el('rule').open=el('words').open=false;
  if(index===questions.length){
   el('quiz').hidden=el('next').hidden=el('rule').hidden=true;
