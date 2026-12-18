@@ -1,0 +1,63 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>English Logic · Джинджер</title>
+<link rel="preload" as="image" href="sofa.webp"><style>
+*{box-sizing:border-box}body{margin:0;background:#e6e9df;color:#193e35;font:16px system-ui;display:grid;place-items:center;min-height:100dvh}main{width:min(100%,480px);background:#fffbf1;min-height:min(100dvh,850px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 70px #26351d25}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:16px 21px;position:absolute;inset:0 0 auto;z-index:2}b,h1{font-family:Georgia,serif}b{font-size:21px}small{font-size:12px;font-weight:600;letter-spacing:.4px}figure{position:relative;margin:0;background:radial-gradient(circle at 22% 30%,#fff8cd,transparent 50%),linear-gradient(140deg,#f9ebbb,#ebbd80 57%,#929962);overflow:hidden;display:grid;justify-items:center;padding-top:32px;border-bottom:8px solid #bd753c}
+figure:before{content:"";position:absolute;left:-18%;top:19%;width:48%;height:90%;background:linear-gradient(90deg,transparent 63%,#eac58b 63% 68%,transparent 68%),linear-gradient(transparent 35%,#eac58b 35% 38%,transparent 38%),linear-gradient(#fffbe3,#ffdf81);border:10px solid #d59c62;border-radius:120px 120px 0 0;filter:blur(3px)}
+figure:after{content:"";position:absolute;right:-46px;bottom:-6%;width:155px;height:72%;background:radial-gradient(ellipse 20% 27% at 73% 33%,#627e47 95%,transparent),radial-gradient(ellipse 23% 19% at 37% 52%,#829141 93%,transparent),radial-gradient(ellipse 40% 40% at 77% 81%,#455d36 95%,transparent);filter:blur(4px)}
+canvas{width:min(100%,48dvh,435px);position:relative;z-index:1;cursor:pointer;display:block}
+canvas{width:min(100%,44dvh,410px);cursor:default}
+section{padding:clamp(12px,3dvh,25px) 20px max(16px,env(safe-area-inset-bottom));text-align:center;flex:1;display:flex;flex-direction:column;align-items:center}
+h1{font-size:clamp(24px,3.8dvh,32px);line-height:1.13;margin:0 0 7px;text-wrap:balance}
+p{margin:0;color:#58685d;line-height:1.35}#heard{font-size:18px;color:#8f4b24;margin:12px 0;min-height:1.35em}
+button{color:white;background:#205640;width:clamp(72px,11dvh,96px);aspect-ratio:1;border:none;border-radius:50%;box-shadow:0 0 0 8px #27654812;display:grid;place-items:center;cursor:pointer;margin:auto 0 14px;touch-action:manipulation}
+button svg{width:53%;height:auto}button:active{transform:scale(.96)}
+.live button{background:#b84922;animation:pulse 1.2s ease-out infinite}
+@keyframes pulse{from{box-shadow:0 0 0 5px #b8492230}to{box-shadow:0 0 0 21px transparent}}
+.talk button{background:#779184}
+#hint{font-weight:600;font-size:15px;max-width:360px}#privacy{font-size:12px;max-width:330px;margin-top:8px;color:#617168}
+@media(min-width:520px){main{border-radius:34px;margin:12px}}
+@media(max-height:690px){canvas{width:34dvh}#heard{margin:6px 0}section{padding:12px 14px}}
+#reply{position:relative;width:min(100%,370px);margin:18px 0 22px}
+#words{box-sizing:border-box;width:100%;height:50px;border-radius:28px;border:1px solid #d5dccb;background:#fffef9;color:#193e35;font:17px system-ui;padding:0 56px 0 18px;outline:none}
+#words:focus{border-color:#46765c;box-shadow:0 0 0 3px #27654812}
+#words::placeholder{color:#707a72}
+#send{position:absolute;right:5px;top:5px;width:40px;margin:0;box-shadow:none;padding:0}
+[hidden],.talk #reply,.live #reply,#heard:empty{display:none!important}
+#heard{overflow-wrap:anywhere;max-width:100%}section{min-width:0}
+canvas{width:min(100%,41dvh,405px)}
+#mic{width:clamp(64px,9.5dvh,84px)}
+@media(max-height:710px){canvas{width:32dvh}#reply{margin:12px 0 16px}#privacy{font-size:11px}}
+figure:before,figure:after{display:none}
+figure{background:#fffbf1;padding:0;border:0;display:block}
+header{width:100%;position:static;padding:11px 20px}
+canvas{width:100%;height:auto;aspect-ratio:1;display:block;background:url(sofa.webp) left top/100% 100% no-repeat}
+main{width:min(100%,480px,max(360px,51dvh))}
+section{padding:16px 18px max(14px,env(safe-area-inset-bottom))}
+#reply{margin:12px 0 17px}
+#mic{width:clamp(60px,8.5dvh,78px)}
+#privacy{margin-top:5px}
+@media(max-height:760px){header{padding:7px 16px}section{padding:10px 16px}#reply{margin:10px 0 15px}#words{height:46px}#send{top:3px}#hint{font-size:14px}}
+@media(max-height:680px){canvas{width:min(100%,46dvh);margin:auto}figure{background:#fffbf1}}
+@media(orientation:landscape) and (max-height:560px){main{width:min(100%,960px);display:grid;grid-template-columns:44% 56%;align-items:center;margin:auto}canvas{width:min(100%,85dvh)}}
+.portrait{position:relative;width:100%;margin:auto}.portrait canvas{width:100%;margin:0}
+@media(max-height:680px){.portrait{width:min(100%,46dvh)}}
+@media(orientation:landscape) and (max-height:560px){.portrait{width:min(100%,85dvh)}}
+#repeat{display:inline;width:auto;aspect-ratio:auto;font:inherit;color:inherit;box-shadow:none;background:none;animation:none;border-radius:4px;padding:0;margin:0;text-wrap:balance}
+#repeat svg{width:.68em;vertical-align:middle;opacity:.72}
+#repeat:disabled{opacity:1;cursor:default}
+#back{font:600 16px system-ui;color:inherit;text-decoration:none;padding:10px 0}
+#example{color:#804225;margin:8px 0;font-weight:600}
+header{padding:9px 18px}
+h1{font-size:clamp(21px,3.2dvh,28px)}
+.portrait{width:min(100%,40dvh)}
+#note{font-size:16px}
+#reply{margin:10px 0 15px}
+.end #reply,.end #privacy{display:none}
+.end #mic{width:auto;aspect-ratio:auto;border-radius:26px;padding:14px 22px;font:600 16px system-ui;margin-top:12px}
+#heard{font-size:16px;margin:6px 0}
+@media(orientation:landscape) and (max-height:560px){.portrait{width:min(100%,80dvh)}}
+</style>
+<main><figure><header><b><a id="back" href="../">‹ Урок</a></b><small id="step"></small></header><div class="portrait"><canvas width="880" height="880" aria-label="Джинджер"></canvas></div></figure>
+<section><h1 lang="en"><button type="button" id="repeat" aria-label="Прослушать фразу Джинджера"><span id="say"></span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg></button></h1><p id="note"></p><p id="example" hidden></p><form id="reply" autocomplete="off"><input id="words" lang="en" aria-label="Ответ на английском" placeholder="Ответ на английском" enterkeyhint="send" maxlength="160" autocorrect="off" spellcheck="false"><button id="send" type="submit" aria-label="Отправить ответ" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form><p id="heard" aria-live="polite"></p>
+<button id="mic" aria-label="Ответить голосом" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><rect x="17" y="4" width="14" height="26" rx="7" fill="currentColor" stroke="none"/><path d="M11 22a13 13 0 0 0 26 0M24 35v8M17 43h14"/></svg></button>
+<p id="hint" role="status">Скажи или напиши ответ</p><p id="privacy">Браузер может передавать звук своей службе распознавания.</p></section></main>
+<script src="course.js"></script><script src="talk.js"></script><script src="cat.js"></script></html>

@@ -128,3 +128,6 @@ if garden.exists():
         return 'src="data:image/webp;base64,' + base64.b64encode(data).decode('ascii') + '"'
     page = re.sub(r'src="(scene-\d+\.webp)"', inline_frame, garden.read_text(encoding="utf-8"))
     garden.write_text(page, encoding="utf-8")
+
+from ginger_build import install as install_ginger
+install_ginger(pathlib.Path("site"))
