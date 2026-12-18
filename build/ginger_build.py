@@ -41,7 +41,7 @@ def install(root):
         assert marker in data, (page,marker)
         page.write_text(data.replace(marker,value,1),encoding='utf8')
     for num in course:
-        tag = f'<script src="../ginger/launch.js" data-lesson="{num}"></script>'
+        tag = f'<script src="../ginger/launch.js?v=mobile2" data-lesson="{num}"></script>'
         replace(num,'index.html','</head>',tag+'</head>')
     for number, selector in [(8,'dinner-result'), (9,'el9-reward'), (11,'finish')]:
         code = f'<script>document.getElementById("{selector}").append(window.elGingerLink())</script>'
