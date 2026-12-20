@@ -27,11 +27,27 @@ p{margin:0;color:#58685d;line-height:1.35;max-width:100%}
 #words::placeholder{color:#707a72}
 #send{position:absolute;right:4px;top:4px;width:40px;height:40px;border-radius:50%}
 [hidden],.talk #reply,.live #reply,.end #reply,.end #privacy,#heard:empty{display:none!important}
-#mic{width:clamp(56px,8.5dvh,78px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 7px #27654812;margin:auto 0 14px;flex:none}
-.live #mic{background:#b84922;animation:pulse 1.2s ease-out infinite}
-@keyframes pulse{from{box-shadow:0 0 0 5px #b8492230}to{box-shadow:0 0 0 21px transparent}}
-.talk #mic{background:#779184}
-.end #mic{width:auto;aspect-ratio:auto;border-radius:26px;padding:14px 22px;font:600 16px system-ui;margin-top:12px}
+.voice-control{--size:66px;display:flex;align-items:center;justify-content:center;gap:14px;flex:none;margin:auto 0 14px;max-width:100%}
+#mic{width:var(--size);height:var(--size);flex:none;border:1.6px solid #205640;border-radius:24%;background:#fff;color:#205640;transition:background .18s,color .18s}
+#mic svg{width:57%;height:57%}
+#mic:focus-visible{outline:3px solid #8eaf81;outline-offset:4px}
+.sidewave{display:flex;align-items:center;gap:5px;height:40px}
+.sidewave:last-child{flex-direction:row-reverse}
+.sidewave i{display:block;width:6px;border-radius:6px;height:24px;background:#306b46}
+.sidewave i:first-child{height:8px;background:#cfdfbf;animation-delay:-.28s}
+.sidewave i:nth-child(2){height:15px;background:#9fc08d;animation-delay:-.43s}
+.sidewave i:nth-child(3){background:#75a569;animation-delay:-.19s}
+.sidewave i:nth-child(4){height:35px;background:#508853;animation-delay:-.36s}
+.live #mic{background:#205640;color:white}
+.live .sidewave i{animation-name:listenWave;animation-duration:1.35s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.live[data-speech] .sidewave i{animation-name:speakWave;animation-duration:.61s}
+@keyframes listenWave{50%{transform:scaleY(.62)}}
+@keyframes speakWave{0%,100%{transform:scaleY(.4)}48%{transform:scaleY(1.14)}}
+@media(prefers-reduced-motion:reduce){.live .sidewave i{animation:none}}
+@media(max-height:700px){.voice-control{--size:58px}}
+.talk .voice-control{opacity:.52}
+.end .sidewave{display:none}
+.end #mic{width:auto;height:48px;border-radius:26px;padding:0 22px;font:600 16px system-ui}
 #hint{font-weight:600;font-size:14px;max-width:360px}
 #privacy{font-size:12px;max-width:330px;margin-top:5px;color:#617168}
 @media(min-width:540px) and (min-height:561px){.screen{display:flex;padding:12px}main{border-radius:26px;min-height:min(100%,810px);box-shadow:0 12px 70px #26351d25}}
@@ -40,11 +56,34 @@ p{margin:0;color:#58685d;line-height:1.35;max-width:100%}
 @media(max-height:510px) and (max-width:539px){.portrait{width:19dvh}#privacy{margin-bottom:8px}}
 @media(orientation:landscape) and (min-width:540px) and (max-height:560px){
  main{max-width:960px;display:grid;grid-template-columns:42% 58%;align-items:center}
- .portrait{width:min(100%,calc(100dvh - 48px))}section{gap:4px}#mic{margin:8px 0 6px}
+ .portrait{width:min(100%,calc(100dvh - 48px))}section{gap:4px}.voice-control{margin:8px 0 6px}
 }
+#back{display:block;color:inherit;text-decoration:none;padding:10px 0;font:600 16px system-ui}
+header b{font:700 19px Georgia,serif}
+#demo{display:block;color:#18523f;background:#e6efdf;padding:9px 12px;border-radius:20px;font:600 13px system-ui}
+#demo:disabled{opacity:.55}
+.strip{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px}
+.strip small{font-size:13px;letter-spacing:0}
+#wave{display:flex;align-items:center;gap:3px;height:24px;color:#29775e}
+#wave i{background:currentColor;border-radius:3px;width:3px;height:3px}
+#accent{position:absolute;top:15%;left:10%;font:bold 48px Georgia;color:white;text-shadow:0 2px 6px #54280f88;transform:rotate(-18deg);pointer-events:none}
+#accent.pop{animation:pop 1.8s both}
+@keyframes pop{0%,100%{opacity:0;transform:rotate(-22deg) scale(.5)}17%,68%{opacity:1;transform:rotate(-12deg) scale(1.05)}}
+[data-feeling=stern] #reaction,[data-feeling=stern] #wave{color:#ac4024}
+[data-feeling=joy] #reaction{color:#217154}
+[data-feeling=joy] #accent{color:#ffdc67}
+#example{background:#f9ecd4;padding:8px 12px;border-radius:14px;font-size:15px}
+#heard{order:-1;font-weight:600}
+body[data-demo] .voice-control,body[data-demo] #privacy{display:none}
+body[data-demo] #hint{margin-top:14px}
+@media(max-height:700px){.portrait{width:min(100%,32dvh)}#demo{font-size:12px;padding:8px}header b{font-size:17px}section{padding:7px 12px}}
+@media(prefers-reduced-motion:reduce){#accent.pop{animation:none}}
+.end #demo{visibility:hidden}
+#example{font-size:14px;line-height:1.28;margin:5px 0}
+@media(max-height:740px) and (orientation:portrait){section:has(#example:not([hidden])){padding-top:3px}main:has(#example:not([hidden])) .portrait{width:26dvh}}
 </style>
-<div class="screen"><main><figure><header><b><a id="back" href="../">‹ Урок</a></b><small id="step"></small></header><div class="portrait"><canvas width="880" height="880" aria-label="Джинджер"></canvas></div></figure>
-<section><h1 lang="en"><button type="button" id="repeat" aria-label="Прослушать фразу Джинджера"><span id="say"></span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg></button></h1><p id="note"></p><p id="example" hidden></p><form id="reply" autocomplete="off"><input id="words" lang="en" aria-label="Ответ на английском" placeholder="Ответ на английском" enterkeyhint="send" maxlength="160" autocorrect="off" spellcheck="false"><button id="send" type="submit" aria-label="Отправить ответ" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form><p id="heard" aria-live="polite"></p>
-<button id="mic" aria-label="Ответить голосом" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><rect x="17" y="4" width="14" height="26" rx="7" fill="currentColor" stroke="none"/><path d="M11 22a13 13 0 0 0 26 0M24 35v8M17 43h14"/></svg></button>
+<div class="screen"><main><figure><header><b><a id="back" href="../">‹ Урок</a></b><button id="demo">▶ Посмотреть пример</button></header><div class="portrait"><canvas width="880" height="880" aria-label="Джинджер"></canvas><div id="accent" aria-hidden="true"></div></div></figure>
+<section><div class="strip"><small id="step"></small><span id="wave" aria-hidden="true"></span><small id="reaction"></small></div><h1 lang="en"><button type="button" id="repeat" aria-label="Прослушать фразу Джинджера"><span id="say"></span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg></button></h1><p id="note"></p><p id="example" hidden></p><form id="reply" autocomplete="off"><input id="words" lang="en" aria-label="Ответ на английском" placeholder="Ответ на английском" enterkeyhint="send" maxlength="160" autocorrect="off" spellcheck="false"><button id="send" type="submit" aria-label="Отправить ответ" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form><p id="heard" aria-live="polite"></p>
+<div class="voice-control"><span class="sidewave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button id="mic" aria-label="Ответить голосом" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><rect x="17" y="4" width="14" height="26" rx="7" fill="currentColor" stroke="none"/><path d="M11 22a13 13 0 0 0 26 0M24 35v8M17 43h14"/></svg></button><span class="sidewave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
 <p id="hint" role="status">Скажи или напиши ответ</p><p id="privacy">Браузер может передавать звук своей службе распознавания.</p></section></main></div>
-<script src="course.js"></script><script src="talk.js"></script><script src="cat.js"></script></html>
+<script src="course.js?v=emotion1"></script><script src="talk.js?v=emotion1"></script><script src="cat.js?v=emotion1"></script></html>

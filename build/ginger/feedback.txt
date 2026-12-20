@@ -1,0 +1,50 @@
+#8
+agree|Wait a second! I do. He does.|С I говорим do, с he — does.
+likes|Hey! Who put that S there? I like chicken!|С I говорим like. Окончание -s нужно с he, she или it.
+negative|Oops! I don't. He doesn't.|Для отрицания с I ставим don’t.
+1|Oh, my whiskers! Do you? Yes, I do. Or no, I don't.|В коротком ответе на Do you… повтори do или don’t.
+he|Hold on! With he, use does.|В коротком ответе с he используй does.
+beef|He likes beef. Hear that S?|В утверждении с he добавь -s к like.
+2|Remember dinner? The cat likes beef. Yes, he does!|На вопрос с Does ответь за кота. Он любит говядину.
+extra|Do you like meat? No extra S!|После do глаголу like окончание -s не нужно.
+3|Ask me about meat. Start with do, then you.|В вопросе ставь Do перед you. Затем добавь like meat.
+win|You got it! High five!|Получилось! Дай лапу!
+#9
+you|Wait! You don't. He doesn't.|С you ставь don’t. С he было бы doesn’t.
+1|Catch my friend? No way! Say, no, you don't.|Я спрашиваю о себе. Отвечай мне на «ты» и используй don’t.
+base|Hey! After doesn't, use the short form of the verb. No extra S!|После doesn’t глагол идёт без окончания -s.
+2|One little mouse! She doesn't need help.|Мышка одна. С she или it в отрицании ставь doesn’t.
+3|Tell Rachel about me. He doesn't want to go home.|Расскажи обо мне в третьем лице. После he поставь doesn’t want.
+win|That's right! You saved the mouse!|Верно! Ты спасла мышку!
+#10
+1|Who went fishing with Leo? Think of Brad!|На рыбалке с Лео был Брэд. Достаточно назвать его имя.
+plural|Oops! More than one person. They are!|Друзей несколько. С they ставим are.
+2|Their plates are empty. Yes, they are full!|После ужина друзья сыты. Начни с Yes, they…
+3|Orange! Give me a whole sentence. The cat is orange.|Между the cat и цветом поставь is.
+4|Where are we? Put are before we.|Сначала Where, затем are и только потом we.
+win|Picture perfect! That's my favorite album.|Точно! Это мой любимый альбом.
+#11
+can|Hang on! I asked, can you? Answer with can.|В коротком ответе повтори can, а не do.
+bare|My paws! After can, just use the verb. No extra words or endings.|После can глагол идёт без to и без окончания -s.
+1|Can you help me? Yes, I can. Or no, I can't.|При ответе на Can you… говори о себе. Выбери I can или I can’t.
+2|This tree is too high! Tell me, no, you can't.|Скажи мне, что я не могу спуститься сам. После you поставь can’t.
+3|Leo has a ladder. He can reach me. Tell me, Leo can reach you.|Скажи мне про Лео. Он может дотянуться до меня, поэтому в конце нужно you.
+4|Let's ask Leo. Can you help me? Put can first.|В просьбе поставь Can перед you, затем добавь help me.
+win|Nice work! I'm back on my paws!|Получилось! Я снова на лапах!
+#12
+drive|Where's my little helper? He is driving. Don't forget is!|Между he и driving нужно is.
+1|Brad is driving right now. Use is and driving.|Брэд за рулём сейчас. После Brad или he ставь is driving.
+2|Rachel is holding the cat. Use she is holding.|Рэйчел держит кота сейчас. К she добавь is и форму holding.
+3|Sleeping at a match? No! They are not sleeping.|Отрицаем действие сейчас. Поставь not после are и добавь sleeping.
+4|Are they clapping? Move are to the front.|В вопросе are идёт перед they. Глагол clapping сохраняет -ing.
+5|I'm hiding my eyes. Say, you are covering your eyes.|Ты обращаешься ко мне. Начни с You are и скажи your eyes.
+win|Goal! You got it right!|Гол! Точно в цель!
+#13
+habit|Usually? That's a habit! She sleeps. Listen for the S.|Речь о привычке. С she у глагола sleep появляется -s.
+1|She usually sleeps. Put usually before sleeps.|Поставь usually между she и sleeps. Это привычное действие.
+2|Look! Right now she's looking out of the window.|Сейчас кошка смотрит в окно. Для действия в этот момент используй is looking.
+drives|Wait! Does already has the S. Say, does Brad drive?|В вопросе с does используй drive без -s.
+3|It's a routine. Does Brad usually drive to work?|Спроси о привычке. Начни с Does Brad, затем обычно — usually — и drive.
+4|Right now, two people are taking the cat home.|Брэд и Анджелина действуют вместе прямо сейчас. Используй they are taking.
+5|They often play together. But now they're looking at the same moon.|Сравни привычку и действие сейчас. В первой части нужно often play, во второй — are looking.
+win|You spotted the difference! Beautifully done!|Ты уловила разницу между привычкой и действием сейчас!

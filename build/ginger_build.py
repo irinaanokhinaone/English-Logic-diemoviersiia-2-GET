@@ -10,6 +10,14 @@ def install(root):
     shutil.copytree(build / 'ginger', dest)
     with zipfile.ZipFile(build / 'ginger-media.zip') as audio:
         audio.extractall(dest)
+    with zipfile.ZipFile(build / 'ginger-cues.zip') as audio:
+        audio.extractall(dest)
+    cue_file = dest / 'feedback.txt'
+    feedback = {}
+    for block in cue_file.read_text(encoding='utf8').strip().split('#')[1:]:
+        number, *phrases = block.splitlines()
+        feedback[number] = [row.split('|') for row in phrases]
+    cue_file.unlink()
     course = {}
     source = dest / 'dialogues.txt'
     for block in source.read_text(encoding='utf8').strip().split('#')[1:]:
@@ -31,7 +39,20 @@ def install(root):
         sync.unlink()
         assert len(lines) == len(speech) and all(speech)
         assert all((dest / key / f'{i}.mp3').is_file() for i in range(len(lines)))
-        course[key] = dict(id=int(key), topic=topic, turns=turns, lines=lines, speech=speech)
+        cue_sync = dest / key / 'cues.json'
+        frames = json.loads(cue_sync.read_text())
+        cue_sync.unlink()
+        assert len(frames) == len(feedback[key]) and all(frames)
+        cues = {}
+        for name, phrase, ru in feedback[key]:
+            assert name not in cues
+            cues[name] = len(lines)
+            clip = dest / key / f'cue-{name}.mp3'
+            clip.rename(dest / key / f'{len(lines)}.mp3')
+            lines.append([phrase,ru])
+        speech.extend(frames)
+        assert all(str(i+1) in cues for i in range(len(turns))) and 'win' in cues
+        course[key] = dict(cues=cues,id=int(key), topic=topic, turns=turns, lines=lines, speech=speech)
     source.unlink()
     assert sorted(map(int,course)) == list(range(8,14))
     (dest / 'course.js').write_text('const course='+json.dumps(course, ensure_ascii=False, separators=(',',':')),encoding='utf8')
@@ -41,7 +62,7 @@ def install(root):
         assert marker in data, (page,marker)
         page.write_text(data.replace(marker,value,1),encoding='utf8')
     for num in course:
-        tag = f'<script src="../ginger/launch.js?v=mobile2" data-lesson="{num}"></script>'
+        tag = f'<script src="../ginger/launch.js?v=emotion1" data-lesson="{num}"></script>'
         replace(num,'index.html','</head>',tag+'</head>')
     for number, selector in [(8,'dinner-result'), (9,'el9-reward'), (11,'finish')]:
         code = f'<script>document.getElementById("{selector}").append(window.elGingerLink())</script>'

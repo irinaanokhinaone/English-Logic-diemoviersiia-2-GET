@@ -3,7 +3,7 @@
  const url=new URL('./',script.src)
  const id=script.dataset.lesson
  url.searchParams.set('lesson',id)
- url.searchParams.set('view','mobile2')
+ url.searchParams.set('view','emotion1')
  let dialog
  function open(e){
   if(e.ctrlKey||e.metaKey||e.shiftKey||!window.HTMLDialogElement)return

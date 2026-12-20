@@ -62,6 +62,8 @@ void main(){
  delta+=vec2(-1.*q.x*pose.w*pose.w,-q.y*body.x*body.x)*weight*.5;
  delta+=left*vec2(-9.*body.w-3.*pose.x,4.*abs(body.w));
  delta+=ear*vec2(4.*extra.x,-10.*extra.x-4.*pose.x);
+ float flatten=clamp(min(extra.x,body.w),0.,1.);
+ delta+=flatten*(left*vec2(-10.,14.)+ear*vec2(13.,19.));
  float bib=hill((p-vec2(285.,379.))/vec2(170.,119.));
  float ripple=sin(.125*p.x+.049*p.y+fur.x*3.1);
  delta+=bib*vec2((p.x-285.)*.023*body.y+fur.w*3.,-4.*body.y+fur.y*2.+fur.z*ripple);
@@ -202,7 +204,7 @@ canvas.addEventListener('pointerdown',event=>{
 })
 function move(a,t,dt){
  if(reduced)return
- const key=mode+line
+ const key=mode+line+feeling
  if(prior!==key){phase=t;prior=key}
  const age=(t-phase)*.001,sec=(t-start)*.001
  const bell=(u,c,r)=>Math.exp(-(((u-c)/r)**2))
@@ -225,6 +227,20 @@ function move(a,t,dt){
   .24*greet+.24*ear+stress*(side>0?1.13:.46)+.57*Math.max(0,-glance)+tap*.62,
   .12*swing+.6*glance+.46*stress*side+.53*tap*touchSide
  ]
+ // A quick double take, a head shake, then a soft nod and paw lift.
+ const alert=feeling==='wonder'?1:0,stern=feeling==='stern'?1:0,joy=feeling==='joy'?1:0
+ const jolt=bell(age,.26,.23),sway=sin(12*age)*bell(age,.66,.55)
+ goals[0]+=alert*(.15*jolt-.18*bell(age,1,.6))+stern*.18*sway+joy*.08*bell(age,.38,.26)
+ goals[1]+=stern*.21*sway
+ goals[2]-=alert*.12*jolt+joy*.09*bell(age,.29,.2)
+ goals[2]+=joy*.10*bell(age,.6,.18)+stern*.08*jolt
+ goals[3]+=joy*1.15*bell(age,.7,.33)+stern*.65*jolt
+ goals[4]+=alert*.8*jolt+joy*.88*bell(age,1.3,.28)
+ const fold=stern*bell(age,.85,.77)
+ a[3]=Math.max(a[3],.29*fold,.23*joy*bell(age,.56,.27))
+ a[11]+=.98*fold-.56*alert*jolt
+ a[12]+=.98*fold-.56*alert*jolt
+ a.attention[1]+=.14*alert*jolt
  const count=Math.ceil(dt/.009)||1
  for(let j=0;j<count;j++)for(let i=0;i<6;i++){
   const k=[9,8,17,11,8,6][i],step=dt/count
@@ -242,7 +258,7 @@ function loop(t){
  if(!document.hidden&&t-last>=((playing||(t-start)*.001<blinkStart+duration+.05)?15:31)){
   const dt=Math.min(.09,(t-last)*.001),a=expression(t)
   move(a,t,dt)
-  paint(a)
+  meter(t);paint(a)
  }
  requestAnimationFrame(loop)
 }
