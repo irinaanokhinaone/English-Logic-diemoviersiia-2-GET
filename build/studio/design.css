@@ -289,7 +289,11 @@ html.polished #elBox .week i{transform-origin:bottom}
 }
 
 /* Keep the phone viewport behind the header and bottom tabs opaque. */
-html:is([data-el-page=home],[data-el-page=lesson]){
+html[data-el-page=home]{
+ background:var(--el-bg,#f5f4eb)!important;
+ overscroll-behavior-y:none
+}
+html[data-el-page=lesson]{
  background:var(--forest,#133c33)!important;
  overscroll-behavior-y:none
 }

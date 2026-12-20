@@ -152,7 +152,8 @@
    const observer=new IntersectionObserver(entries=>{
     entries.forEach((e,i)=>{if(e.isIntersecting){observer.unobserve(e.target);arrive(e.target,Math.min(i*45,150))}});
    },{threshold:.05});
-   all('.wheel article,.book-card,.step-card,.rule-examples>div,.memo,.exercise-card').forEach(el=>observer.observe(el));
+   // Lesson tiles must stay visible during fast scrolling.
+   all('.book-card,.step-card,.rule-examples>div,.memo,.exercise-card').forEach(el=>observer.observe(el));
   }
   let previous='';
   watch(box,()=>{
