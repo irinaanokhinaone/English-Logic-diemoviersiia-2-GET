@@ -5,7 +5,7 @@ numbers = [1,2,3] + [int(p.name.split('-')[1]) for p in sources]
 assert 4 in numbers, 'Lesson 4 missing'
 for p in sources:
     assert (p/'index.html').is_file(), p
-labels = {1:'I AM / YOU ARE',2:'HE IS / SHE IS / IT IS',3:'WE ARE / THEY ARE',4:'TO BE + NOT',5:'ВОПРОСЫ С TO BE',6:'WHERE / WHAT / WHO / WHY',7:'КОГДА НЕ НУЖНЫ AM / IS / ARE',8:'ВОПРОСЫ С DO / DOES',9:'DON’T / DOESN’T',10:'ФОТОАЛЬБОМ · ПОВТОРЕНИЕ',11:'CAN / CAN’T',12:'PRESENT CONTINUOUS',13:'PRESENT SIMPLE ИЛИ PRESENT CONTINUOUS?'}
+labels = {1:'I AM / YOU ARE',2:'HE IS / SHE IS / IT IS',3:'WE ARE / THEY ARE',4:'TO BE + NOT',5:'ВОПРОСЫ С TO BE',6:'WHERE / WHAT / WHO / WHY',7:'КОГДА НЕ НУЖНЫ AM / IS / ARE',8:'ВОПРОСЫ С DO / DOES',9:'DON’T / DOESN’T',10:'ФОТОАЛЬБОМ · ПОВТОРЕНИЕ',11:'CAN / CAN’T',12:'PRESENT CONTINUOUS',13:'PRESENT SIMPLE ИЛИ PRESENT CONTINUOUS?',14:'PAST SIMPLE'}
 catalog = [(n,labels.get(n,'')) for n in numbers]
 shared_script = pathlib.Path('lesson-audio.js').read_text(encoding='utf-8')
 old = "['I AM / YOU ARE','HE IS / SHE IS / IT IS','WE ARE / THEY ARE'].forEach((label,i)=>"
