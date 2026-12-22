@@ -41,8 +41,8 @@ function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{offlin
 read();
 const theme=()=>doc.dataset.elTheme=state.dark?'night':'day';
 theme();
-const topics=['На рыбалке','На кухне','После ужина','На пикнике','У озера','На развилке','Рейчел и кот','У кастрюли','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне','Тайное свидание','Одна луна на двоих','Незваный пассажир'];
-const rules=['С I ставим am, с you — are.','С he, she и it ставим is.','С we и they ставим are.','Для отрицания поставь not после am, is или are.','В вопросе с to be перенеси am, is или are в начало.','Where — где, who — кто, why — почему, what — что.','Для действия нужен смысловой глагол. С he, she и it добавь -s или -es.','В вопросе о действии ставь does с he, she, it. С остальными используй do. После них глагол без -s.','После don’t и doesn’t глагол идёт без -s. С he, she и it выбирай doesn’t.','Повтори формы to be и вопросы о действиях.','Can — могу, can’t — не могу. I can jump. Я умею прыгать. Чтобы спросить, начни с can. Can I jump?','Сейчас — am, is или are + действие с -ing. Добавь not после помощника или перенеси помощника вперёд для вопроса.','Обычно — Present Simple. Сейчас — am, is или are + глагол с -ing.','В прошлом к правильному глаголу добавь -ed. После Did оставь глагол без -ed.'];
+const topics=['На рыбалке','На кухне','После ужина','На пикнике','У озера','На развилке','Рейчел и кот','У кастрюли','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне','Тайное свидание','Одна луна на двоих','Незваный пассажир','Необитаемый остров'];
+const rules=['С I ставим am, с you — are.','С he, she и it ставим is.','С we и they ставим are.','Для отрицания поставь not после am, is или are.','В вопросе с to be перенеси am, is или are в начало.','Where — где, who — кто, why — почему, what — что.','Для действия нужен смысловой глагол. С he, she и it добавь -s или -es.','В вопросе о действии ставь does с he, she, it. С остальными используй do. После них глагол без -s.','После don’t и doesn’t глагол идёт без -s. С he, she и it выбирай doesn’t.','Повтори формы to be и вопросы о действиях.','Can — могу, can’t — не могу. I can jump. Я умею прыгать. Чтобы спросить, начни с can. Can I jump?','Сейчас — am, is или are + действие с -ing. Добавь not после помощника или перенеси помощника вперёд для вопроса.','Обычно — Present Simple. Сейчас — am, is или are + глагол с -ing.','В прошлом к правильному глаголу добавь -ed. После Did оставь глагол без -ed.','После didn’t ставим глагол без окончания -ed.'];
 // Each row contains a translation, a sentence, the missing word and distractors.
 const deck=[
 ['Я Лео.','I _ Leo.','am','are','is'],
@@ -86,9 +86,12 @@ const deck=[
 ["Сейчас они смотрят на одну и ту же луну.","They _ at the same moon now.","are looking","look","is looking"],
 ['Брэд открыл чемодан.','Brad _ the suitcase.','opened','open','opening'],
 ['Кошка прыгнула в чемодан.','The cat _ into the suitcase.','jumped','jump','jumps'],
-['Брэд открыл чемодан?','Did Brad _ the suitcase?','open','opens','opened']
+['Брэд открыл чемодан?','Did Brad _ the suitcase?','open','opens','opened'],
+['Брэд не развёл костёр.',"Brad didn't _ a fire.",'make','made','makes'],
+['Анджелина не позвонила.',"Angelina didn't _.",'call','called','calls'],
+['Они не ели.',"They didn't _.",'eat','eats','eating']
 ];
-const photo=n=>new URL(n===14?'lesson-14/8.webp':n===13?'lesson-13/4.webp':n===12?'lesson-12/0.webp':n===11?'lesson-11/scene-0.webp':'lesson-10/'+(n===10?'rachel-album-cover':'photo-'+n)+'.webp',root).href;
+const photo=n=>new URL(n===15?'lesson-15/photos/5.webp':n===14?'lesson-14/8.webp':n===13?'lesson-13/4.webp':n===12?'lesson-12/0.webp':n===11?'lesson-11/scene-0.webp':'lesson-10/'+(n===10?'rachel-album-cover':'photo-'+n)+'.webp',root).href;
 const sentence=i=>deck[i][1].replace('_',deck[i][2]);
 const shuffle=list=>{for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list};
 function total(){return Object.values(state.scores).reduce(([a,b],[x,y])=>[a+x,b+y],[0,0])}

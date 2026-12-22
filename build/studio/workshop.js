@@ -13,7 +13,8 @@ const scenes=[
  [['Where is the cat?','He is in the tree.','Он на дереве.'],['Can you reach him?','No, I can’t.','Нет, не могу.'],['Can Leo help?','Yes, he can.','Да, может.']],
  [['Is Brad driving?','Yes, he is.','Да, он ведёт машину.'],['Are the cats sleeping?','No, they are not.','Нет, они не спят.'],['What are they doing?','They are eating.','Они едят.']],
  [['What is Angelina holding?','She is holding the gray cat.','Она держит серую кошку.'],['Where does the cat usually sleep?','She sleeps in a basket.','Она спит в корзинке.'],['What are the cats looking at now?','They are looking at the moon.','Они смотрят на луну.']],
- [['Did Brad open the suitcase?','Yes, he did.','Да, открыл.'],['What was inside?','A cat.','Кошка.'],['Did she stay home?','No, she didn’t.','Нет, не осталась.']]
+ [['Did Brad open the suitcase?','Yes, he did.','Да, открыл.'],['What was inside?','A cat.','Кошка.'],['Did she stay home?','No, she didn’t.','Нет, не осталась.']],
+ [['Did Brad make a fire?', "No, he didn't.",'Нет, не развёл.'],['Did Angelina call?', "No, she didn't.",'Нет, не позвонила.'],['Did the cat catch a fish?', 'Yes, she did.','Да, поймала.']]
 ];
 const lexicon=[
  'lake озеро|fish рыба|friend друг|boat лодка|ready готов',
@@ -29,7 +30,8 @@ const lexicon=[
  'jump прыгать|tree дерево|reach дотянуться|ladder лестница|garden сад',
  'football футбол|watch смотреть|drive вести машину|sleep спать|smile улыбаться',
  'moon луна|basket корзинка|hold держать|window окно|often часто',
- 'suitcase чемодан|open открывать|jump прыгать|plane самолёт|seat кресло'
+ 'suitcase чемодан|open открывать|jump прыгать|plane самолёт|seat кресло',
+ 'island остров|boat лодка|sea море|fire огонь|fish рыба'
 ].map(set=>set.split('|').map(pair=>pair.split(' ')));
 let mode='talk', round=0, right=0, order=[], picked=[], left=null, pairs=[], misses=new Set();
 const workshopNames={talk:'Диалог',build:'Собери фразу',ear:'На слух',match:'Пары'};

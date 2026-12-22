@@ -219,7 +219,7 @@ function talk(reply=''){
  stop();mode='ask';attempt=0
  if(i===qs.length){
  let end="Well done, Ira! See you soon!"
- $('chat').innerHTML='<h2>Ты молодец!</h2>'+listen(reply+' '+end)+'<button class=go onclick="go(0)">К началу урока</button>';say(reply+' '+end);return}
+ $('chat').innerHTML='<h2>Ты молодец!</h2>'+listen(reply+' '+end)+'<a class=go style="display:block;text-align:center;text-decoration:none" href="../lesson-15/">Урок 15 →</a><button class=go onclick="go(0)">К началу урока</button>';say(reply+' '+end);return}
  let t=qs[i][0];$('chat').innerHTML='<p class=center>'+(reply||'')+'</p><small>Вопрос '+(i+1)+' из 7 · Можно одним словом</small>'+listen(t,'<b class=big>'+t+'</b>')+`<form class=row onsubmit="respond(input.value);return false"><button type=button class=mic id=mic aria-label="Ответить голосом" onclick="hear()"><svg width=32 height=32 stroke=currentColor stroke-width=3 stroke-linecap=round viewBox="0 0 32 32"><path d="M4 13v6M10 8v16M16 3v26M22 8v16M28 13v6"/></svg></button><input id=typed lang=en-US autocorrect=off spellcheck=false aria-label="Ответ на английском" placeholder="Твой ответ" autocomplete=off><button aria-label="Отправить">→</button></form><div id=msg role=status></div><details><summary>Подсказка</summary><p>${qs[i][4]}</p>${listen(qs[i][1])}</details><small>При голосовом ответе браузер может передавать звук своей службе распознавания.</small>`
  input=$('typed');say((reply?reply+' ':'')+t);if(!reply)$('chat').scrollIntoView({block:'nearest'})
 }
