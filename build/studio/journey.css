@@ -160,3 +160,58 @@ html.polished[data-journey] body #work .jlRight button[data-say]:hover{backgroun
  html.polished[data-journey][data-el-page] body header[data-el-global-header]:not(.moreOpen) nav{display:none!important}
  html.polished[data-journey][data-el-page] body header[data-el-global-header].moreOpen nav{position:static!important;background:var(--el-paper)!important}
 }
+
+/* Lesson 15 reading column, including the archived exercise screens. */
+html.polished[data-journey][data-el-page=lesson] body{
+ box-sizing:border-box!important;width:100%!important;max-width:620px!important;margin:0 auto!important;
+ padding-inline:clamp(13px,4vw,25px)!important;overflow-anchor:none
+}
+html.polished[data-journey][data-el-page=lesson] body :is(.jlHead,.elBar,main,main#garden,main#moon,main#match,main#lesson,main#app){
+ box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0 auto!important;padding-inline:0!important
+}
+html.polished[data-journey][data-el-page=lesson] body main{padding-top:0!important}
+html.polished[data-journey] .jlHead .jlTop{text-align:left;letter-spacing:normal;color:var(--pine)}
+.jlRow{display:flex;align-items:center;justify-content:space-between;padding:14px 0 9px;gap:8px}
+.jlRow strong{font:bold clamp(20px,6vw,27px) Georgia,serif;letter-spacing:-.7px}
+html.polished[data-journey] body #jlJump{
+ pointer-events:auto!important;font:600 16px system-ui!important;color:var(--pine)!important;
+ min-height:44px;width:auto!important;min-width:88px;padding:7px 10px;background:var(--el-paper);border:1px solid var(--el-line);border-radius:14px
+}
+.jlTrack{height:5px;border-radius:8px;overflow:hidden;background:#dee6da}
+.jlTrack div{height:100%;background:#247960;transition:width .3s ease}
+.jlEy{margin:18px 0 8px;font:800 12px/1.45 system-ui;color:#9c4b26;text-transform:uppercase;letter-spacing:1.75px}
+[data-el-theme=night] .jlEy{color:#ffcb98}
+html.polished[data-journey][data-el-page=lesson] body :is(.lesson-count,.level,.work-progress,.work-head,#dots,.progress:has(#counter),.bar:has(#bar),#slide>.bar,#slide>small:first-child,#app>small:first-child,#app>progress,#progress,main>p.small,.rule-step,.scene-step,main>section>.step,header.scene-brand,header.album-header,#garden .kicker,#garden #marks,#moon .board,#moon #scene>progress,#match .line,.hero .intro>.eyebrow){
+ display:none!important
+}
+html.polished[data-journey][data-el-page=lesson] body :is(.lesson-head,.hero:has(.intro),.intro:has(.eyebrow),.slide-surface,#card,#root,#slide,.word-heading,#app>.card:first-of-type,main>.panel,.lesson-work .step.active){
+ padding:0!important;margin:0!important;border:none!important;box-shadow:none!important;background:transparent!important
+}
+html.polished[data-journey] body main .lesson-head{display:block!important}
+html.polished[data-journey][data-el-page=lesson] body :is(main,#root,#app,#slide,#card) :is(h1:not(.album-title),#slide>h2:first-of-type,.lesson-title h1){
+ font:700 clamp(26px,7vw,34px)/1.14 var(--font)!important;letter-spacing:-.45px!important;margin:6px 0 14px!important
+}
+html.polished[data-journey="6"] body #card>.small:first-child{margin:4px 0 6px;font:500 14px/1.4 system-ui}
+html.polished[data-journey="6"] body main #card .word-heading h1{font-size:clamp(21px,6.6vw,30px)!important;margin:0!important}
+html.polished[data-journey="6"] body main #card .word-heading button.listen{flex:0 0 44px;min-height:44px;padding:0!important;font-size:0!important;border:0;background:transparent!important;color:var(--pine)!important}
+html.polished[data-journey="6"] .word-heading .listen:before{content:'♫';font:22px Georgia}
+html.polished[data-journey][data-el-page=lesson] main details:not([hidden])>summary{
+ border-radius:14px;padding:13px!important;background:var(--el-soft)!important;color:var(--pine)!important;
+ font:650 15px/1.45 system-ui!important;text-align:left;cursor:pointer
+}
+html.polished[data-journey][data-el-page=lesson] main details:not([hidden]){margin:6px 0}
+html.polished[data-journey] .jlHead .jlArt{margin-bottom:10px;border-radius:14px}
+
+html.polished[data-journey][data-el-page=lesson] body main :is(.slide-surface,.hero:has(.intro),#card,#app>.card:first-of-type,article.panel){
+ border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important
+}
+html.polished[data-journey][data-el-page=lesson] body .elBar #elPulse[data-good]{display:inline!important;font:600 12px/1.15 system-ui}
+html.polished[data-journey] body #match .board>div:first-child{display:none!important}
+html.polished[data-journey] body #match .board{justify-content:flex-end}
+html.polished[data-journey] body #match #number{display:none}
+html.polished[data-journey] body main :is(.rule-page,.rules,.lesson-title){padding-inline:0!important}
+html.polished[data-journey] body main .lesson-title p{font:16px/1.45 system-ui}
+html.polished[data-journey] body main .lesson-title{margin-bottom:14px}
+html.polished[data-journey] body main #card .word-heading{margin-bottom:12px!important}
+
+html.polished[data-journey="6"][data-el-page=lesson] body main article.slide-surface:has(>#card){border:none!important;box-shadow:none!important;background:transparent!important}

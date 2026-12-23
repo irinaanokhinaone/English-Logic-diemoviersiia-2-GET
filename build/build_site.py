@@ -96,6 +96,12 @@ for page in pathlib.Path('site').rglob('*.html'):
     source=page.read_text(encoding='utf-8')
     if '<script' in source and '<meta http-equiv="refresh"' not in source:
         root_link='../' * len(page.relative_to(pathlib.Path('site')).parts[:-1])
+        # Explicit head boundary for the shared menu and deferred UI scripts.
+        if page.parent.name in ('lesson-4','lesson-6') and '</head>' not in source:
+            source=source.replace('<html lang="ru">','<html lang="ru"><head>',1)
+            source=re.sub(r'</style>(?=<(?:main|header)>)','</style></head><body>',source,count=1)
+            if '</body>' not in source:
+                source=source.replace('</html>','</body></html>',1)
         updated=shared_header(source,root_link)
         first=page.relative_to(pathlib.Path('site')).parts[0]
         lesson_match=re.fullmatch(r'lesson-(\d+)(?:-v\d+)?',first)

@@ -69,6 +69,55 @@ def install(root):
         match = re.match(r'lesson-(\d+)',rel.parts[0])
         lesson = match[1] if match else '0'
         role = 'home' if len(rel.parts)==1 else ('lesson' if match else rel.parts[0])
+        # Bridge the private lesson controllers to the shared slide selector.
+        if role == 'lesson' and page.name == 'index.html' and 7 <= int(lesson) <= 13:
+            file, anchor, bridge = {
+                '7': ('scene.js','function nextPanel(', """
+                    const jlIds=['rule-one','rule-two','game','practice','ride','kitchen'];
+                    window.elSlides=()=>[jlIds.indexOf(currentPanel.id),6,k=>{
+                        if(transitioning)return;
+                        stopSpeech();
+                        if(k<2)by('rules').hidden=false;
+                        if(k<3)nextPanel(jlIds[k],['rule-title-one','rule-title-two','scene-title'][k]);
+                        else nextPanel(jlIds[k],jlIds[k]+'-title');
+                    }];
+                """),
+                '8': ('scene.js','function show(next,old,focus)', """
+                    window.elSlides=()=>{
+                        const pages=['scene','question','interview','reading','petshop','negatives','dinner'].map(by);
+                        const at=pages.findIndex(x=>!x.hidden);
+                        return [at,pages.length,k=>{if(!busy&&k!==at){stopSpeech();show(pages[k],pages[at])}}];
+                    };
+                """),
+                '9': ('scene.js','async function visit(id)', 'window.elSlides=()=>[slides.indexOf(active),slides.length,k=>visit(slides[k].id)];'),
+                '10': ('album.js','async function go(to,','window.elSlides=()=>[index+1,number+2,k=>go(k-1),number+1];'),
+                '11': ('garden.js','function move(j)', 'window.elSlides=()=>[i,tasks.length+1,k=>move(k),done];'),
+                '12': ('match.js','async function move(n)', """
+                    window.elSlides=()=>[sceneAt(pos),scenes.length,k=>move(k===9?25:tasks.findIndex(t=>t[0]===k)),sceneAt(done)];
+                """),
+                '13': ('story.js','function show(n)', """
+                    let jlPage=0;
+                    window.elSlides=()=>[jlPage,17,k=>k===0?show(-1):k<4?learn(k-1):show(k-4),4+answers.size];
+                """)
+            }[lesson]
+            script=page.with_name(file)
+            code=script.read_text(encoding='utf8')
+            assert anchor in code, script
+            code=code.replace(anchor,bridge+'\n'+anchor,1)
+            if lesson=='13':
+                for fn, position in [('show(n)','n<0?0:n+4'),('learn(page)','page+1'),('spell()','16'),('results()','16')]:
+                    code=code.replace('function '+fn+'{','function '+fn+'{jlPage='+position+';',1)
+            script.write_text(code,encoding='utf8')
+            s=s.replace(file+'?v=',file+'?v=slides6-')
+        if lesson=='6':
+            s=s.replace('Слайд 1 из 6 · ', '').replace('Слайд 6 из 6 · ', '')
+            s=s.replace('add("p","Слайд "+(idx+2)+" из 6","small");','')
+            # Revisiting a screen must not increment the lesson total twice.
+            s=s.replace('let idx=-1,done=0', 'const credited=new Set();let idx=-1,done=0')
+            s=s.replace('idx=-1;done=0;', 'idx=-1;done=0;credited.clear();')
+            for tail, token in [('group.hidden=true','cursor'), ('next.disabled=solved.size','key')]:
+                s=s.replace('done++;progress.value=done;'+tail,
+                            'credited.add(idx+":"+ '+token+');done=credited.size;progress.value=done;'+tail)
         tags = (f'<link rel="stylesheet" href="{base}studio/theme.css?v=phone2">'
                 f'<script src="{base}studio/app.js?v=frames3" data-role="{role}" data-lesson="{lesson}"></script>')
         s, count = re.subn(r'<meta charset="utf-8"\s*/?>',lambda m:m[0]+tags,s,count=1,flags=re.I)
@@ -76,8 +125,8 @@ def install(root):
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=menu4"><script defer src="{base}studio/design.js?v=menu4"></script>'
         if role in ('home','lesson') and int(lesson) <= 15:
-            finish += (f'<link rel="stylesheet" href="{base}studio/journey.css?v=1">'
-                       f'<script defer src="{base}studio/journey.js?v=5"></script>')
+            finish += (f'<link rel="stylesheet" href="{base}studio/journey.css?v=2">'
+                       f'<script defer src="{base}studio/journey.js?v=6"></script>')
         if lesson == '1':
             # Also protect the cover when returning to the introduction from browser history.
             finish += '<style>body:has(#overview:not(.hidden):not([hidden])) .jlHead .jlArt{display:none!important}</style>'

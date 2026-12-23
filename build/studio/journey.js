@@ -80,27 +80,57 @@ function init(){
   });
   if(illustrated){fallback?.remove();return}
   if(!fallback)fallback=picture(n);
-  if(!fallback.parentNode)head.append(fallback);
+  if(!fallback.parentNode)steps.after(fallback);
  }
  const steps=head.querySelector('.jlSteps'),num=head.querySelector('.jlNum');
  const paw=n<8?'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="4" cy="10" rx="2.4" ry="3.5" transform="rotate(-24 4 10)"/><ellipse cx="9" cy="6" rx="2.4" ry="3.6"/><ellipse cx="15" cy="6" rx="2.4" ry="3.6"/><ellipse cx="20" cy="10" rx="2.4" ry="3.5" transform="rotate(24 20 10)"/><path d="M5 18Q5 16 9 12Q12 9 15 12Q19 16 19 18Q19 22 15 21Q12 20 9 21Q5 22 5 18"/></svg>';
- const counter=['','#stepCounter','#stepLabel','.nav span','#root small','#app small','progress','.rule-step,.scene-step,.ride-label','.step','.scene-brand span,#lesson-stage .eyebrow','#album-position,#album-folio','#counter','#number','#count,#moon output','#work small,#bar','#work .chip,#bar'][n];
+ // A slide is a screen, independent of the number of answers on it.
+ const topics=['','I am / You are','He is / She is / It is','We are / They are','To be + not','Вопросы с to be','Where / What / Who / Why','Когда не нужны am / is / are','Вопросы с do / does','Don’t / Doesn’t','Фотоальбом · Повторение','Can / Can’t','Present continuous','Present simple или present continuous?'];
+ let furthest=0;
+ function pageState(){
+  switch(n){
+   case 1:return [$('#overview').classList.contains('hidden')?current+1:0,8,k=>{
+    if(!k){$('#overview').classList.remove('hidden');$('#lessonWork').classList.remove('show');return}
+    if(!$('#overview').classList.contains('hidden'))$('#start').click();
+    current=k-1;render();
+   },7];
+   case 2:return [current,7,k=>show(k,true),6];
+   case 3:return [[...document.querySelectorAll('article.panel')].findIndex(x=>!x.hidden),6,k=>location.hash='slide-'+(k+1),5];
+   case 4:return [s,7,k=>go(k-s)];
+   case 5:return [Math.min(s,6),7,k=>{stopQuestionVoice();s=k;render()}];
+   case 6:if(!wordsReady)furthest=0;return [Math.max(0,idx+1),6,k=>moveSlide(()=>{idx=k-1})];
+   case 14:case 15:return [$('#jump').selectedIndex,$('#jump').options.length];
+   default:return window.elSlides?.();
+  }
+ }
+ let select,fill;
+ if(n<14){
+  const block=document.createElement('div');block.className='jlTop';
+  block.innerHTML='<div class="jlRow"><strong>Урок '+n+'</strong><select id="jlJump" aria-label="Выбрать слайд"></select></div><div class="jlTrack"><div></div></div><div class="jlEy">Урок '+n+' · '+topics[n]+'</div>';
+  head.append(block);
+  select=block.querySelector('select');fill=block.querySelector('.jlTrack div');
+  select.onchange=()=>{
+   const [at,,jump]=pageState(),k=select.selectedIndex;
+   if(k===at||k<0||select.options[k].disabled)return;
+   jump(k);window.scrollTo(0,0);schedule();
+  };
+ }
  let previous='',queued=false;
  function sync(){
   queued=false;
   syncCover();
-  let a=1,b=0;
-  for(const el of document.querySelectorAll(counter)){
-   if(n!==1&&!el.getClientRects().length&&el.tagName!=='PROGRESS')continue;
-   if(el.tagName==='PROGRESS'){a=el.value;b=el.max;break}
-   const m=el.textContent.match(/(\d+)\s*(?:из|\/)\s*(\d+)/);
-   if(m){a=+m[1];b=+m[2];break}
+  const state=pageState();
+  if(!state||state[0]<0)return;
+  const [at,b,,available]=state,a=at+1;
+  furthest=Math.max(furthest,at);
+  const limit=available??furthest;
+  if(select){
+   if(select.options.length!==b){
+    select.replaceChildren(...Array.from({length:b},(_,i)=>new Option((i+1)+' / '+b,i)));
+   }
+   for(const option of select.options)option.disabled=option.index>limit;
+   select.selectedIndex=at;
   }
-  if(n===3){a=1+[...document.querySelectorAll('article.panel')].findIndex(x=>!x.hidden);b=6}
-  if(n===10&&!b){a=$('#album-position')?.textContent.includes('Итог')?9:0;b=9}
-  if(n===11&&!b){a=b=6}
-  if(n===9&&!b){const scenes=[...document.querySelectorAll('main article.story')];a=1+scenes.findIndex(x=>x.getClientRects().length);b=scenes.length}
-  if(n===7&&!b){a=$('#rules')?.getClientRects().length?1:3;b=6}
   const task=$('#work .chip')||$('#work small');
   const match=task?.textContent.match(/(\d+)\s*(?:из|\/)\s*(\d+)/);
   if(match&&n>=14&&!$('#work .jlSteps')){
@@ -110,6 +140,7 @@ function init(){
   }
   const key=a+'/'+b;
   if(previous===key)return;previous=key;
+  if(fill)fill.style.width=(100*a/b)+'%';
   num.textContent=b?a+' из '+b:'';
   const count=Math.min(10,b),filled=b?Math.ceil(a*count/b):0;
   steps.innerHTML=Array.from({length:count},(_,i)=>'<span class="'+(i<filled?'jlOn':'')+'">'+paw+'</span>').join('');
