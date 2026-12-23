@@ -81,105 +81,26 @@
     "The mouse snuggles between the two cats on the grass."
    ]}
   ]
- }};
- const toy=[
- [
-  "В витрине",
-  "Look at the little toy shop.|Посмотри на маленький магазин игрушек.",
-  "A bear is at the window.|У окна сидит мишка.",
-  "It is cold out there.|На улице холодно."
- ],
- [
-  "Первая встреча",
-  "A little girl comes in.|Входит маленькая девочка.",
-  "“Hello, Bear!”|«Привет, Мишка!»",
-  "“Can I take you home?”|«Можно я заберу тебя домой?»"
- ],
- [
-  "Две монетки",
-  "Three coins for the bear.|За мишку нужно отдать три монетки.",
-  "“One, two…”|«Одна, две…»",
-  "“Oh, no! I have only two.”|«Ой! У меня только две».",
-  "“I can’t buy you.”|«Я не могу тебя купить»."
- ],
- [
-  "За стеклом",
-  "The girl walks home.|Девочка идёт домой.",
-  "A tear on her cheek.|На её щеке слезинка.",
-  "The bear is sad, too.|Мишке тоже грустно.",
-  "He sees her go into the house with the red door.|Он видит, как она заходит в дом с красной дверью."
- ],
- [
-  "В полночь",
-  "It is night.|Сейчас ночь.",
-  "The toys wake up.|Игрушки просыпаются.",
-  "“Why are you sad?” asks the cat.|«Почему ты грустишь?» — спрашивает котёнок."
- ],
- [
-  "Решение мишки",
-  "“She can’t buy me,” says the bear.|«Она не может меня купить», — говорит мишка.",
-  "“But I can go to her!”|«Но я сам могу пойти к ней!»",
-  "“We can help!” say the cat and the soldier.|«Мы можем помочь!» — говорят котёнок и солдатик."
- ],
- [
-  "Побег",
-  "The soldier opens the window.|Солдатик открывает окно.",
-  "The cat jumps out.|Котёнок выпрыгивает на улицу.",
-  "“Jump, Bear! I can help!”|«Прыгай, Мишка! Я помогу!»"
- ],
- [
-  "По следам",
-  "The three friends walk across the bridge.|Трое друзей переходят мост.",
-  "“Look! Little footprints!”|«Смотрите! Маленькие следы!»",
-  "“Are they the girl’s footprints?”|«Это следы девочки?»"
- ],
- [
-  "Кто там?",
-  "“What is that?”|«Что это?»",
-  "“A big dog!”|«Большая собака!»",
-  "“Run! Under the bench!”|«Бегите! Под скамейку!»"
- ],
- [
-  "Нос к носу",
-  "The dog looks under the bench.|Пёс заглядывает под скамейку.",
-  "“Can I play, too?”|«Можно мне тоже поиграть?»",
-  "“Oh! You want to play!”|«А! Ты хочешь поиграть!»",
-  "“Yes! Can you run?”|«Да! Вы умеете бегать?»"
- ],
- [
-  "Красная дверь",
-  "“There it is!”|«Вот он!»",
-  "“The house with the red door!”|«Дом с красной дверью!»",
-  "“Look! A light in the window!”|«Смотрите! В окне свет!»"
- ],
- [
-  "Стук в окно",
-  "Tap, tap, tap!|Тук-тук-тук!",
-  "The girl looks out.|Девочка выглядывает на улицу.",
-  "“Bear? Is that you?”|«Мишка? Это ты?»"
- ],
- [
-  "На пороге",
-  "The girl opens the door.|Девочка открывает дверь.",
-  "“You are here!”|«Ты здесь!»",
-  "“Yes! I can see your red door from the shop!”|«Да! Из магазина видно твою красную дверь!»"
- ],
- [
-  "Самый важный вопрос",
-  "“But I have only two coins.”|«Но у меня только две монетки».",
-  "“Can you give me a hug?”|«А ты можешь меня обнять?»",
-  "“I can give you two!”|«Я могу обнять тебя два раза!»"
- ],
- [
-  "Дома",
-  "One hug. Two hugs.|Одно объятие. Два объятия.",
-  "“And my friends?”|«А мои друзья?»",
-  "“A hug for you and a hug for you!”|«Обнимаю тебя и тебя!»",
-  "Now they all have a home.|Теперь у них у всех есть дом."
- ]
-];
+ },
+ toy:{title:"The Toy Shop",min:1,parts:[
+  {art:"toy-1.webp",alt:"В витрине",text:["Look at the little toy shop.\nA bear is at the window.\nIt is cold out there."]},
+  {art:"toy-2.webp",alt:"Первая встреча",text:["A little girl comes in.\n“Hello, Bear!”\n“Can I take you home?”"]},
+  {art:"toy-3.webp",alt:"Две монетки",text:["Three coins for the bear.\n“One, two…”\n“Oh, no! I have only two.”\n“I can’t buy you.”"]},
+  {art:"toy-4.webp",alt:"За стеклом",text:["The girl walks home.\nA tear on her cheek.\nThe bear is sad, too.\nHe sees her go into the house with the red door."]},
+  {art:"toy-5.webp",alt:"В полночь",text:["It is night.\nThe toys wake up.\n“Why are you sad?” asks the cat."]},
+  {art:"toy-6.webp",alt:"Решение мишки",text:["“She can’t buy me,” says the bear.\n“But I can go to her!”\n“We can help!” say the cat and the soldier."]},
+  {art:"toy-7.webp",alt:"Побег",text:["The soldier opens the window.\nThe cat jumps out.\n“Jump, Bear! I can help!”"]},
+  {art:"toy-8.webp",alt:"По следам",text:["The three friends walk across the bridge.\n“Look! Little footprints!”\n“Are they the girl’s footprints?”"]},
+  {art:"toy-9.webp",alt:"Кто там?",text:["“What is that?”\n“A big dog!”\n“Run! Under the bench!”"]},
+  {art:"toy-10.webp",alt:"Нос к носу",text:["The dog looks under the bench.\n“Can I play, too?”\n“Oh! You want to play!”\n“Yes! Can you run?”"]},
+  {art:"toy-11.webp",alt:"Красная дверь",text:["“There it is!”\n“The house with the red door!”\n“Look! A light in the window!”"]},
+  {art:"toy-12.webp",alt:"Стук в окно",text:["Tap, tap, tap!\nThe girl looks out.\n“Bear? Is that you?”"]},
+  {art:"toy-13.webp",alt:"На пороге",text:["The girl opens the door.\n“You are here!”\n“Yes! I can see your red door from the shop!”"]},
+  {art:"toy-14.webp",alt:"Самый важный вопрос",text:["“But I have only two coins.”\n“Can you give me a hug?”\n“I can give you two!”"]},
+  {art:"toy-15.webp",alt:"Дома",text:["One hug. Two hugs.\n“And my friends?”\n“A hug for you and a hug for you!”\nNow they all have a home."]}
+ ]}};
+ const translationRows=[["Посмотри на маленький магазин игрушек.","У окна сидит мишка.","На улице холодно."],["Входит маленькая девочка.","«Привет, Мишка!»","«Можно я заберу тебя домой?»"],["За мишку нужно отдать три монетки.","«Одна, две…»","«Ой! У меня только две».","«Я не могу тебя купить»."],["Девочка идёт домой.","На её щеке слезинка.","Мишке тоже грустно.","Он видит, как она заходит в дом с красной дверью."],["Сейчас ночь.","Игрушки просыпаются.","«Почему ты грустишь?» — спрашивает котёнок."],["«Она не может меня купить», — говорит мишка.","«Но я сам могу пойти к ней!»","«Мы можем помочь!» — говорят котёнок и солдатик."],["Солдатик открывает окно.","Котёнок выпрыгивает на улицу.","«Прыгай, Мишка! Я помогу!»"],["Трое друзей переходят мост.","«Смотрите! Маленькие следы!»","«Это следы девочки?»"],["«Что это?»","«Большая собака!»","«Бегите! Под скамейку!»"],["Пёс заглядывает под скамейку.","«Можно мне тоже поиграть?»","«А! Ты хочешь поиграть!»","«Да! Вы умеете бегать?»"],["«Вот он!»","«Дом с красной дверью!»","«Смотрите! В окне свет!»"],["Тук-тук-тук!","Девочка выглядывает на улицу.","«Мишка? Это ты?»"],["Девочка открывает дверь.","«Ты здесь!»","«Да! Из магазина видно твою красную дверь!»"],["«Но у меня только две монетки».","«А ты можешь меня обнять?»","«Я могу обнять тебя два раза!»"],["Одно объятие. Два объятия.","«А мои друзья?»","«Обнимаю тебя и тебя!»","Теперь у них у всех есть дом."]];
  const hints=["toy shop — магазин игрушек · bear — мишка · window — окно","girl — девочка · comes in — входит · take you home — забрать тебя домой","coins — монетки · only — только · buy — купить","walks home — идёт домой · a tear on her cheek — слезинка на её щеке · sad — грустный · go into — войти в","toys — игрушки · wake up — просыпаться","soldier — солдатик · go to her — пойти к ней","jumps out — выпрыгивает","footprints — следы · the girl’s footprints — следы девочки","dog — собака · under the bench — под скамейкой","play — играть · run — бегать","there it is — вот он · light — свет","tap — тук · looks out — выглядывает","opens — открывает · from the shop — из магазина","give me a hug — обнять меня · two — два","a hug — объятие · two hugs — два объятия · home — дом"];
- books.toy={title:"The Toy Shop",min:1,parts:toy.map(([alt,...rows],i)=>({art:"toy-"+(i+1)+".webp",alt,text:[rows.map(r=>r.split("|")[0]).join(" ")]}))};
  const level=window.englishLogicBooks?.level()??1;
  const reader=document.querySelector("#reader");if(!reader)return;
  const id=new URLSearchParams(location.search).get("book");
@@ -220,7 +141,7 @@
  const end=link("К списку книг","./");end.classList.add("leaf-end");
  const words=link("Слова этой сказки","../words/?from=books&book="+encodeURIComponent(id));
  words.classList.add("leaf-end");
- if(id==="toy")words.remove();
+ 
  const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
  let turn;
  function render(dir=0){
@@ -229,8 +150,8 @@
    terms.replaceChildren();
    hints[current].split(" · ").forEach(t=>node("div",t,"",terms));
    text.replaceChildren();
-   for(const row of toy[current].slice(1)){
-    const [en,ru]=row.split("|");
+   for(const [k,en] of page.line.split("\n").entries()){
+    const ru=translationRows[current][k];
     const btn=node("button",en,"toy-line",text);
     btn.type="button";btn.setAttribute("aria-expanded","false");
     const translation=node("span",ru,"toy-ru",btn);translation.lang="ru";translation.hidden=true;
