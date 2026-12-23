@@ -118,15 +118,15 @@ def install(root):
             for tail, token in [('group.hidden=true','cursor'), ('next.disabled=solved.size','key')]:
                 s=s.replace('done++;progress.value=done;'+tail,
                             'credited.add(idx+":"+ '+token+');done=credited.size;progress.value=done;'+tail)
-        tags = (f'<link rel="stylesheet" href="{base}studio/theme.css?v=phone2">'
+        tags = (f'<link rel="stylesheet" href="{base}studio/theme.css?v=motion1">'
                 f'<script src="{base}studio/app.js?v=terms1" data-role="{role}" data-lesson="{lesson}"></script>')
         s, count = re.subn(r'<meta charset="utf-8"\s*/?>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         if not count:
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
-        finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=menu4"><script defer src="{base}studio/design.js?v=menu4"></script>'
+        finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=menu4"><script defer src="{base}studio/design.js?v=motion1"></script>'
         if role in ('home','lesson') and int(lesson) <= 15:
             finish += (f'<link rel="stylesheet" href="{base}studio/journey.css?v=6">'
-                       f'<script defer src="{base}studio/journey.js?v=11"></script>')
+                       f'<script defer src="{base}studio/journey.js?v=12"></script>')
         if role == 'lesson' and 1 <= int(lesson) <= 15:
             finish = f'<link rel="stylesheet" href="{base}studio/wheel.css?v=1">' + finish
             if int(lesson) <= 10:
@@ -145,6 +145,8 @@ def install(root):
         s = s.replace(tags, viewport + tags, 1).replace('href="home.css"', 'href="home.css?v=phone2"')
         # Legacy lessons ship their own phone breakpoints inside the archived HTML.
         if lesson in ('1', '2', '3'):
+            # Retire the older button-label based fade; journey tracks actual slides.
+            s = s.replace("target.animate([{opacity:.25},{opacity:1}],{duration:350,easing:'ease-in-out'});", "")
             narrow = (', (pointer:coarse) and (orientation:portrait) and (max-width:1100px) and (max-aspect-ratio:2/3)'
                       ', (pointer:coarse) and (orientation:portrait) and (max-device-width:540px)')
             s = re.sub(r'@media\(max-width:(?:520|740|850)px\)', lambda m: m[0] + narrow, s)

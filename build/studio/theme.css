@@ -111,7 +111,7 @@ body:has(#elPanel[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
  .elBar button,#elBox button,html[data-el-page=lesson] button{transition:transform .18s ease,background-color .2s ease}
  .elBar button:active,#elBox button:active,html[data-el-page=lesson] button:active{transform:scale(.97)}
- #elPanel[open],#elBox .win,html[data-el-page=lesson] :is(.card,.step-card,.exercise-card,.slide.active){animation:elArrive .35s ease-out}
+ #elPanel[open],#elBox .win{animation:elArrive .35s ease-out}
  #elBox:has(.win) .elReaction img{animation:elCheer .5s ease}
  @keyframes elArrive{from{opacity:0;transform:translateY(7px)}}
  @keyframes elCheer{50%{transform:scale(1.025)}}
@@ -165,3 +165,7 @@ html[data-el-page=home] .feature h2{color:#fffdf6!important}
 #elBox .week i{display:block;margin:6px 0;border-radius:8px;width:23px;background:#86ab75}
 #elBox .soundwave{align-items:center;background:var(--el-soft);padding:24px;border-radius:18px}
 #elBox .soundwave i{background:var(--el-ink);border-radius:8px;width:4px}
+
+/* Use the shared page fade instead of nested entrance animations. */
+html[data-journey="4"] #slide.slide-enter,
+html[data-journey="11"] :is(#scene,#bank>div){animation:none!important}

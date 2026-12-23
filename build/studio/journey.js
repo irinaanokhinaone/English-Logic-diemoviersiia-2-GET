@@ -124,6 +124,20 @@ function init(){
   steps.after(track);
   head.classList.add('jlCompact');
  }
+ // Lessons 6–10 already crossfade their own outgoing and incoming panels.
+ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ let fades=[];
+ function revealSlide(){
+  for(const fade of fades)fade.cancel();
+  fades=[];
+  if(reducedMotion.matches||(n>=6&&n<=10))return;
+  for(const el of [ $('main'), $('.jlHead .jlArt'), $('#cat:not([hidden])') ]){
+   if(!el?.animate||el.parentElement.closest('main'))continue;
+   fades.push(el.animate([{opacity:.28},{opacity:1}],{
+    id:'lesson-slide',duration:350,easing:'cubic-bezier(.22,.6,.35,1)'
+   }));
+  }
+ }
  let previous='',queued=false;
  function sync(){
   queued=false;
@@ -148,7 +162,9 @@ function init(){
    (task.closest('.top')||task).after(strip);
   }
   const key=a+'/'+b;
-  if(previous===key)return;previous=key;
+  if(previous===key)return;
+  if(previous)revealSlide();
+  previous=key;
   if(fill)fill.style.width=(100*a/b)+'%';
   num.textContent=b?a+' из '+b:'';
   const count=Math.min(10,b),filled=b?Math.ceil(a*count/b):0;
