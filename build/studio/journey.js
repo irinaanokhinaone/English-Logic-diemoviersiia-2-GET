@@ -14,7 +14,21 @@ function picture(i){
  art.style.aspectRatio=i===7?'1.65':i===10?'1.4':i<8?'1.8':'1.5';
  return art;
 }
+// A new home URL alone does not refresh cached lesson HTML.
+const revision=new URL(document.currentScript.src).searchParams.get('v');
+function refreshLinks(){
+ if(!revision)return;
+ for(const link of document.querySelectorAll('a[href*="lesson-"]')){
+  const url=new URL(link.href);
+  if(url.origin!==location.origin||!(/\/lesson-\d+(?:-v\d+)?\/(?:index\.html)?$/).test(url.pathname))continue;
+  if(url.searchParams.get('layout')===revision)continue;
+  url.searchParams.set('layout',revision);link.href=url.href;
+ }
+}
 function init(){
+ refreshLinks();
+ addEventListener('pageshow',refreshLinks);
+ addEventListener('storage',refreshLinks);
  if(doc.dataset.elPage==='home'){
   const hero=$('.feature'),where=$('#where'),title=$('.resume h2'),more=document.createElement('a');
   more.href='#heading';more.className='jlBrowse';more.textContent='Все уроки ↓';
@@ -46,19 +60,27 @@ function init(){
  bar.after(head);
  // The cover is a fallback. Only count artwork on the active slide,
  // including revealed SVG illustrations and the speaking cat.
- const fallback=picture(n);
+ let fallback;
  const media=[
   'main img[src]:not(.avatar)', '#app img[src]', 'main svg image[href]',
   'main .shop-visual','main .chat-cover','#cat canvas'
  ].join(',');
  function syncCover(){
-  const illustrated=Array.from(document.querySelectorAll(media)).some(el=>{
-   if(el.closest('[hidden],.chat-portrait,.album-button-swap,.el9-outgoing,.jlHead,header,.elReaction'))return false;
+  // Never infer an empty introduction from an image awaiting layout.
+  const overview=n===1&&$('#overview:not(.hidden):not([hidden])');
+  const illustrated=overview||Array.from(document.querySelectorAll(media)).some(el=>{
+   if(el.closest('[hidden],.hidden,.chat-portrait,.album-button-swap,.el9-outgoing,.jlHead,.elReaction'))return false;
    if(el.tagName==='IMG'&&!el.getAttribute('src'))return false;
-   return el.getClientRects().length>0 && getComputedStyle(el).visibility==='visible';
+   if(el.getClientRects().length)return getComputedStyle(el).visibility!=='hidden';
+   // An unloaded scene may have no box yet. Exclude inactive panels.
+   for(let p=el;p&&p!==document.body;p=p.parentElement){
+    if(getComputedStyle(p).display==='none'||(p.tagName==='DETAILS'&&!p.open))return false;
+   }
+   return getComputedStyle(el).visibility!=='hidden';
   });
-  if(illustrated){if(fallback.parentNode)fallback.remove()}
-  else if(!fallback.parentNode)head.append(fallback);
+  if(illustrated){fallback?.remove();return}
+  if(!fallback)fallback=picture(n);
+  if(!fallback.parentNode)head.append(fallback);
  }
  const steps=head.querySelector('.jlSteps'),num=head.querySelector('.jlNum');
  const paw=n<8?'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="4" cy="10" rx="2.4" ry="3.5" transform="rotate(-24 4 10)"/><ellipse cx="9" cy="6" rx="2.4" ry="3.6"/><ellipse cx="15" cy="6" rx="2.4" ry="3.6"/><ellipse cx="20" cy="10" rx="2.4" ry="3.5" transform="rotate(24 20 10)"/><path d="M5 18Q5 16 9 12Q12 9 15 12Q19 16 19 18Q19 22 15 21Q12 20 9 21Q5 22 5 18"/></svg>';
@@ -96,6 +118,8 @@ function init(){
  function schedule(){if(!queued){queued=true;requestAnimationFrame(sync)}}
  const changes=new MutationObserver(schedule);
  document.addEventListener('toggle',schedule,true);
+ document.addEventListener('load',e=>{if(e.target.tagName==='IMG')schedule()},true);
+ window.addEventListener('hashchange',schedule);
  window.addEventListener('pageshow',schedule);
  window.addEventListener('resize',schedule);
  changes.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','value','aria-current','class','src','style','open']});
