@@ -1,6 +1,6 @@
 (()=>{
 const doc=document.documentElement, n=Number(doc.dataset.lesson||doc.dataset.elLesson||document.querySelector('script[data-lesson]')?.dataset.lesson);
-const $=s=>document.querySelector(s), names=['На рыбалке','На кухне','После ужина','На пикнике','У озера','На развилке','В парке','В зоомагазине','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне','На стадионе','Одна луна на двоих','Незваный пассажир','Необитаемый остров'];
+const $=s=>document.querySelector(s), names=['На рыбалке','На кухне','После ужина','На пикнике','У озера','На развилке','В парке','У кастрюли','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне','На стадионе','Одна луна на двоих','Незваный пассажир','Необитаемый остров'];
 const paints=['185961','804529','775124','405937','315e55','495935','874424','745120','345631','734427','426034','225642','414773','26506b','075954'];
 const root=new URL('.',document.currentScript.src);
 function tint(i){
@@ -9,16 +9,9 @@ function tint(i){
 }
 function picture(i){
  const art=document.createElement('div');art.className='jlArt';art.setAttribute('aria-hidden','true');
- if(i<8){
-  // Use the original album frames and the opening scene of lesson 7.
-  const source=i===7?'lesson-7/art/park.webp':'lesson-10/photo-'+i+'.webp';
-  art.style.backgroundImage='url("'+new URL('../'+source,root).href+'")';
-  art.style.backgroundPosition='center '+[0,25,24,27,17,20,20,15][i]+'%';
-  art.style.aspectRatio=i===7?'1.65':'1.8';
-  return art;
- }
- art.style.backgroundImage='url("'+new URL('story'+Math.floor((i-1)/3)+'.webp',root).href+'")';
- art.style.backgroundPosition='center '+[2,50,98][(i-1)%3]+'%';
+ art.style.backgroundImage='url("'+window.elLessonPhoto(i)+'")';
+ art.style.backgroundPosition='center '+[0,25,24,27,17,20,20,15,40,36,22,18,30,40,25,27][i]+'%';
+ art.style.aspectRatio=i===7?'1.65':i===10?'1.4':i<8?'1.8':'1.5';
  return art;
 }
 function init(){

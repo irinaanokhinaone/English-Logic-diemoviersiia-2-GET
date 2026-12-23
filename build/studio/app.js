@@ -91,7 +91,21 @@ const deck=[
 ['Анджелина не позвонила.',"Angelina didn't _.",'call','called','calls'],
 ['Они не ели.',"They didn't _.",'eat','eats','eating']
 ];
-const photo=n=>new URL(n===7?'lesson-7/art/park.webp':n===15?'lesson-15/photos/5.webp':n===14?'lesson-14/8.webp':n===13?'lesson-13/4.webp':n===12?'lesson-12/0.webp':n===11?'lesson-11/scene-0.webp':'lesson-10/'+(n===10?'rachel-album-cover':'photo-'+n)+'.webp',root).href;
+// The same frame is used by the lesson, home, catalog and practice.
+const lessonPhotos=[
+  null, ...Array.from({length:6},(_,i)=>'lesson-10/photo-'+(i+1)+'.webp'),
+  'lesson-7/art/park.webp',
+  'lesson-10/photo-8.webp',
+  'lesson-10/photo-9.webp',
+  'lesson-10/rachel-album-cover.webp',
+  'lesson-11/scene-0.webp',
+  'lesson-12/2.webp',
+  'lesson-13/7.webp',
+  'lesson-14/8.webp',
+  'lesson-15/photos/5.webp'
+];
+const photo=n=>new URL(lessonPhotos[n]||'menu-cover.png',root).href;
+window.elLessonPhoto=photo;
 const sentence=i=>deck[i][1].replace('_',deck[i][2]);
 const shuffle=list=>{for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list};
 function total(){return Object.values(state.scores).reduce(([a,b],[x,y])=>[a+x,b+y],[0,0])}
