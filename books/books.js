@@ -82,6 +82,104 @@
    ]}
   ]
  }};
+ const toy=[
+ [
+  "В витрине",
+  "Look at the little toy shop.|Посмотри на маленький магазин игрушек.",
+  "A bear is at the window.|У окна сидит мишка.",
+  "It is cold out there.|На улице холодно."
+ ],
+ [
+  "Первая встреча",
+  "A little girl comes in.|Входит маленькая девочка.",
+  "“Hello, Bear!”|«Привет, Мишка!»",
+  "“Can I take you home?”|«Можно я заберу тебя домой?»"
+ ],
+ [
+  "Две монетки",
+  "Three coins for the bear.|За мишку нужно отдать три монетки.",
+  "“One, two…”|«Одна, две…»",
+  "“Oh, no! I have only two.”|«Ой! У меня только две».",
+  "“I can’t buy you.”|«Я не могу тебя купить»."
+ ],
+ [
+  "За стеклом",
+  "The girl walks home.|Девочка идёт домой.",
+  "A tear on her cheek.|На её щеке слезинка.",
+  "The bear is sad, too.|Мишке тоже грустно.",
+  "He sees her go into the house with the red door.|Он видит, как она заходит в дом с красной дверью."
+ ],
+ [
+  "В полночь",
+  "It is night.|Сейчас ночь.",
+  "The toys wake up.|Игрушки просыпаются.",
+  "“Why are you sad?” asks the cat.|«Почему ты грустишь?» — спрашивает котёнок."
+ ],
+ [
+  "Решение мишки",
+  "“She can’t buy me,” says the bear.|«Она не может меня купить», — говорит мишка.",
+  "“But I can go to her!”|«Но я сам могу пойти к ней!»",
+  "“We can help!” say the cat and the soldier.|«Мы можем помочь!» — говорят котёнок и солдатик."
+ ],
+ [
+  "Побег",
+  "The soldier opens the window.|Солдатик открывает окно.",
+  "The cat jumps out.|Котёнок выпрыгивает на улицу.",
+  "“Jump, Bear! I can help!”|«Прыгай, Мишка! Я помогу!»"
+ ],
+ [
+  "По следам",
+  "The three friends walk across the bridge.|Трое друзей переходят мост.",
+  "“Look! Little footprints!”|«Смотрите! Маленькие следы!»",
+  "“Are they the girl’s footprints?”|«Это следы девочки?»"
+ ],
+ [
+  "Кто там?",
+  "“What is that?”|«Что это?»",
+  "“A big dog!”|«Большая собака!»",
+  "“Run! Under the bench!”|«Бегите! Под скамейку!»"
+ ],
+ [
+  "Нос к носу",
+  "The dog looks under the bench.|Пёс заглядывает под скамейку.",
+  "“Can I play, too?”|«Можно мне тоже поиграть?»",
+  "“Oh! You want to play!”|«А! Ты хочешь поиграть!»",
+  "“Yes! Can you run?”|«Да! Вы умеете бегать?»"
+ ],
+ [
+  "Красная дверь",
+  "“There it is!”|«Вот он!»",
+  "“The house with the red door!”|«Дом с красной дверью!»",
+  "“Look! A light in the window!”|«Смотрите! В окне свет!»"
+ ],
+ [
+  "Стук в окно",
+  "Tap, tap, tap!|Тук-тук-тук!",
+  "The girl looks out.|Девочка выглядывает на улицу.",
+  "“Bear? Is that you?”|«Мишка? Это ты?»"
+ ],
+ [
+  "На пороге",
+  "The girl opens the door.|Девочка открывает дверь.",
+  "“You are here!”|«Ты здесь!»",
+  "“Yes! I can see your red door from the shop!”|«Да! Из магазина видно твою красную дверь!»"
+ ],
+ [
+  "Самый важный вопрос",
+  "“But I have only two coins.”|«Но у меня только две монетки».",
+  "“Can you give me a hug?”|«А ты можешь меня обнять?»",
+  "“I can give you two!”|«Я могу обнять тебя два раза!»"
+ ],
+ [
+  "Дома",
+  "One hug. Two hugs.|Одно объятие. Два объятия.",
+  "“And my friends?”|«А мои друзья?»",
+  "“A hug for you and a hug for you!”|«Обнимаю тебя и тебя!»",
+  "Now they all have a home.|Теперь у них у всех есть дом."
+ ]
+];
+ const hints=["toy shop — магазин игрушек · bear — мишка · window — окно","girl — девочка · comes in — входит · take you home — забрать тебя домой","coins — монетки · only — только · buy — купить","walks home — идёт домой · a tear on her cheek — слезинка на её щеке · sad — грустный · go into — войти в","toys — игрушки · wake up — просыпаться","soldier — солдатик · go to her — пойти к ней","jumps out — выпрыгивает","footprints — следы · the girl’s footprints — следы девочки","dog — собака · under the bench — под скамейкой","play — играть · run — бегать","there it is — вот он · light — свет","tap — тук · looks out — выглядывает","opens — открывает · from the shop — из магазина","give me a hug — обнять меня · two — два","a hug — объятие · two hugs — два объятия · home — дом"];
+ books.toy={title:"The Toy Shop",min:1,parts:toy.map(([alt,...rows],i)=>({art:"toy-"+(i+1)+".webp",alt,text:[rows.map(r=>r.split("|")[0]).join(" ")]}))};
  const level=window.englishLogicBooks?.level()??1;
  const reader=document.querySelector("#reader");if(!reader)return;
  const id=new URLSearchParams(location.search).get("book");
@@ -102,6 +200,14 @@
  }catch(_){}
  const title=node("h1",book.title);title.lang="en";title.className="book-title";
  const hint=node("p","Листай свайпом или стрелками","leaf-hint");
+ let glossary,terms;
+ if(id==="toy"){
+  reader.classList.add("toy-reader");
+  hint.textContent="Листай свайпом. Нажми на фразу для перевода.";
+  glossary=node("details","","toy-glossary");
+  node("summary","Слова на странице","",glossary);
+  terms=node("div","","",glossary);
+ }
  const sheet=node("div","","leaf-frame");
  const leaf=node("figure","","book-leaf",sheet);leaf.lang="en";
  const pic=node("img","","leaf-art",leaf);pic.width=480;pic.height=480;pic.draggable=false;
@@ -114,10 +220,23 @@
  const end=link("К списку книг","./");end.classList.add("leaf-end");
  const words=link("Слова этой сказки","../words/?from=books&book="+encodeURIComponent(id));
  words.classList.add("leaf-end");
+ if(id==="toy")words.remove();
  const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
  let turn;
  function render(dir=0){
   const page=pages[current];pic.src="art/"+page.image;pic.alt=page.alt;text.textContent=page.line;
+  if(id==="toy"){
+   terms.replaceChildren();
+   hints[current].split(" · ").forEach(t=>node("div",t,"",terms));
+   text.replaceChildren();
+   for(const row of toy[current].slice(1)){
+    const [en,ru]=row.split("|");
+    const btn=node("button",en,"toy-line",text);
+    btn.type="button";btn.setAttribute("aria-expanded","false");
+    const translation=node("span",ru,"toy-ru",btn);translation.lang="ru";translation.hidden=true;
+    btn.onclick=()=>{translation.hidden=!translation.hidden;btn.setAttribute("aria-expanded",String(!translation.hidden))};
+   }
+  }
   status.textContent="Страница "+(current+1)+" из "+pages.length;
   prev.disabled=current===0;next.disabled=current===pages.length-1;end.hidden=!next.disabled;
   if(turn)turn.cancel();

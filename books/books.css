@@ -30,3 +30,13 @@ h1,h2,h3{line-height:1.16}h1{font:700 clamp(2rem,7vw,3rem)/1.08 Georgia,serif;ma
 .leaf-number{text-align:center;margin:0;color:#465542;font-size:.89rem;font-variant-numeric:tabular-nums}
 .leaf-end{display:flex;width:max-content;margin:11px auto 0}
 @media(max-width:440px){main.reading{padding:10px}.reader{padding:11px}.back{margin-bottom:6px}}
+
+.toy-reader .leaf-text{display:block;min-height:8.4rem}
+.toy-reader .toy-line{font:inherit;line-height:1.32;width:100%;display:block;min-height:36px;padding:6px 3px;background:none;border:0;color:inherit;text-align:center;cursor:pointer;touch-action:manipulation}
+.toy-reader .toy-line[aria-expanded=true]{background:#e2edde;color:#214533;border-radius:10px}
+.toy-reader .toy-ru{display:block;font:normal 1rem/1.35 system-ui;color:#425443;padding:3px}
+.toy-reader .toy-ru[hidden]{display:none}
+.toy-reader .toy-glossary{text-align:center;margin:0 auto 10px;font-size:.95rem}
+.toy-reader summary{cursor:pointer;padding:6px;font-weight:600}
+.toy-reader .leaf-art{max-height:min(43svh,445px)}
+.toy-reader .leaf-button{min-height:44px}
