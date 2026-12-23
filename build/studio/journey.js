@@ -43,13 +43,30 @@ function init(){
  const bar=$('.elBar')||$('[data-el-global-header]');if(!bar)return;
  const head=document.createElement('div');head.className='jlHead';
  head.innerHTML='<div class="jlMeta"><span>Урок '+n+' · '+names[n-1]+'</span><span class="jlNum"></span></div><div class="jlSteps" aria-hidden="true"></div>';
- head.append(picture(n));bar.after(head);
+ bar.after(head);
+ // The cover is a fallback. Only count artwork on the active slide,
+ // including revealed SVG illustrations and the speaking cat.
+ const fallback=picture(n);
+ const media=[
+  'main img[src]:not(.avatar)', '#app img[src]', 'main svg image[href]',
+  'main .shop-visual','main .chat-cover','#cat canvas'
+ ].join(',');
+ function syncCover(){
+  const illustrated=Array.from(document.querySelectorAll(media)).some(el=>{
+   if(el.closest('[hidden],.chat-portrait,.album-button-swap,.el9-outgoing,.jlHead,header,.elReaction'))return false;
+   if(el.tagName==='IMG'&&!el.getAttribute('src'))return false;
+   return el.getClientRects().length>0 && getComputedStyle(el).visibility==='visible';
+  });
+  if(illustrated){if(fallback.parentNode)fallback.remove()}
+  else if(!fallback.parentNode)head.append(fallback);
+ }
  const steps=head.querySelector('.jlSteps'),num=head.querySelector('.jlNum');
  const paw=n<8?'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="4" cy="10" rx="2.4" ry="3.5" transform="rotate(-24 4 10)"/><ellipse cx="9" cy="6" rx="2.4" ry="3.6"/><ellipse cx="15" cy="6" rx="2.4" ry="3.6"/><ellipse cx="20" cy="10" rx="2.4" ry="3.5" transform="rotate(24 20 10)"/><path d="M5 18Q5 16 9 12Q12 9 15 12Q19 16 19 18Q19 22 15 21Q12 20 9 21Q5 22 5 18"/></svg>';
  const counter=['','#stepCounter','#stepLabel','.nav span','#root small','#app small','progress','.rule-step,.scene-step,.ride-label','.step','.scene-brand span,#lesson-stage .eyebrow','#album-position,#album-folio','#counter','#number','#count,#moon output','#work small,#bar','#work .chip,#bar'][n];
  let previous='',queued=false;
  function sync(){
   queued=false;
+  syncCover();
   let a=1,b=0;
   for(const el of document.querySelectorAll(counter)){
    if(n!==1&&!el.getClientRects().length&&el.tagName!=='PROGRESS')continue;
@@ -76,8 +93,12 @@ function init(){
   steps.innerHTML=Array.from({length:count},(_,i)=>'<span class="'+(i<filled?'jlOn':'')+'">'+paw+'</span>').join('');
  }
  sync();
- const changes=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(sync)}});
- changes.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','value','aria-current','class']});
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(sync)}}
+ const changes=new MutationObserver(schedule);
+ document.addEventListener('toggle',schedule,true);
+ window.addEventListener('pageshow',schedule);
+ window.addEventListener('resize',schedule);
+ changes.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','value','aria-current','class','src','style','open']});
  if(n>=14){
   document.addEventListener('click',e=>{
    const button=e.target.closest('#work .pair button:first-child');
