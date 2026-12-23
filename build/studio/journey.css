@@ -321,3 +321,27 @@ html.polished[data-journey="6"][data-el-page=lesson] body main article.slide-sur
  html[data-el-page=lesson][data-journey] main :is(.word,.exercise,.task,.intro,.logic-card,.memo,.lesson-rules,.goal,.card){font-size:15px;line-height:1.45}
  html[data-el-page=lesson][data-journey] main :is(.study-panels,.rule-examples,.lesson-rules,.logic-pair,.lower-cards){gap:8px!important}
 }
+
+/* Leave a stable scroll runway under the last action. Safari's floating
+   toolbar can cover more than the home indicator inset. Do not recompute
+   during toolbar animation or replace the keyboard space in lessons 14/15. */
+@media (pointer:coarse) and (display-mode:browser), (max-width:600px) and (display-mode:browser){
+ html.polished[data-el-page=lesson][data-journey]{
+  --lesson-clearance:max(156px,calc(124px + env(safe-area-inset-bottom,0px)));
+  scroll-padding-bottom:var(--lesson-clearance)!important;
+ }
+ html.polished[data-el-page=lesson][data-journey] body::after{
+  content:"";display:block;height:var(--lesson-clearance);flex:none;
+  grid-column:1/-1;clear:both;pointer-events:none;
+ }
+ html.polished[data-el-page=lesson][data-journey] body :is(main,#cat) :is(input,textarea,button,select,a,summary){
+  scroll-margin-bottom:8px;
+ }
+ /* A fixed dock would ignore the space at the end of the document. */
+ html.polished[data-el-page=lesson][data-journey="10"] #album-dock{
+  position:static;box-sizing:border-box;padding:8px 0;
+ }
+ html.polished[data-el-page=lesson][data-journey="10"] body[data-album-view=page]{
+  padding-bottom:0;
+ }
+}

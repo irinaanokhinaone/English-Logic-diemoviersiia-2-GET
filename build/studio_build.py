@@ -125,8 +125,8 @@ def install(root):
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=menu4"><script defer src="{base}studio/design.js?v=menu4"></script>'
         if role in ('home','lesson') and int(lesson) <= 15:
-            finish += (f'<link rel="stylesheet" href="{base}studio/journey.css?v=5">'
-                       f'<script defer src="{base}studio/journey.js?v=9"></script>')
+            finish += (f'<link rel="stylesheet" href="{base}studio/journey.css?v=6">'
+                       f'<script defer src="{base}studio/journey.js?v=10"></script>')
         if lesson == '1':
             # Also protect the cover when returning to the introduction from browser history.
             finish += '<style>body:has(#overview:not(.hidden):not([hidden])) .jlHead .jlArt{display:none!important}</style>'
