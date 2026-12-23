@@ -221,7 +221,8 @@ html.polished[data-journey="6"][data-el-page=lesson] body main article.slide-sur
 @layer lessonPaper {
  html.polished[data-el-page=lesson][data-journey] {
   --story-title:clamp(21px,5.75vw,26px);
-  --story-photo:saturate(.69) contrast(.88) brightness(1.055) sepia(.06);
+  --story-photo:saturate(.98) brightness(1.13);
+  --story-edge:linear-gradient(black 80%,#000c 88%,transparent 100%);
  }
  html.polished[data-el-page=lesson][data-journey]:not([data-el-theme=night]){
   --el-bg:#fcf7ed!important;--el-paper:#fffcf6!important;--el-soft:#f5ecdc!important;
@@ -236,8 +237,15 @@ html.polished[data-journey="6"][data-el-page=lesson] body main article.slide-sur
  .jlCompact .jlSteps span{width:15px;height:15px}
  .jlCompact :is(.jlTrack,#bar){height:4px!important;margin:0 0 10px!important}
  .jlCompact .jlEy,html[data-journey] main .ey{font:700 11px/1.4 system-ui!important;letter-spacing:1.35px!important;margin:10px 0 5px!important}
- html[data-el-page=lesson][data-journey] :is(main img:not(.avatar,.icon,[width="24"]),.jlHead .jlArt,main .shop-visual,main .chat-cover){
+ html[data-el-page=lesson][data-journey] :is(main img:not(.avatar,.icon,[width="24"],.chat-portrait img),.jlHead .jlArt,main .shop-visual,main .chat-cover,main svg image, #cat canvas){
   filter:var(--story-photo);border:0!important;box-shadow:none!important
+ }
+ /* Keep lettering, controls and inset portraits legible down to the last row. */
+ html[data-el-page=lesson][data-journey] :is(main img:not(.avatar,.icon,[width="24"],.chat-portrait img,.interview-scene img,[alt="Questions with TO BE"]),.jlHead .jlArt,main .interview-scene,#cat canvas){
+  -webkit-mask-image:var(--story-edge)!important;mask-image:var(--story-edge)!important
+ }
+ html[data-el-page=lesson][data-journey]:not([data-el-theme=night]) :is(.scene-frame figure,.cover-print,.print){
+  background-color:#fffcf3!important
  }
  html[data-el-page=lesson][data-journey] main :is(.slide-surface,#card,.task,.exercise,.exercise-card,.step-card,.card,.memo,.goal,.logic-card,.rule-examples>div,.lesson-rules p,.analysis-block,.grammar-block,.box,.logic-intro,.panel,.intro,.hero,.speech,.rule,.workspace,.study-panels,.vbox,.story-reading,.question-cards,.reading-page,.scene-frame,figure,details){
   border:0!important;box-shadow:none!important;outline-offset:3px

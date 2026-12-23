@@ -54,6 +54,18 @@ function init(){
  }
  if(!names[n-1])return;
  tint(n);
+ // Shared sRGB transfer from the approved daylight preview. Keep the SVG
+ // available to WebKit even when a lesson replaces its own scene tree.
+ const tones=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ tones.setAttribute('aria-hidden','true');
+ tones.setAttribute('width','0');tones.setAttribute('height','0');
+ tones.style.cssText='position:absolute;pointer-events:none;overflow:hidden';
+ tones.innerHTML='<defs><filter id="jlDaylight" color-interpolation-filters="sRGB">'+
+  '<feComponentTransfer><feFuncR type="linear" slope=".93" intercept=".056"/>'+
+  '<feFuncG type="linear" slope=".95" intercept=".072"/>'+
+  '<feFuncB type="linear" slope=".97" intercept=".099"/></feComponentTransfer></filter></defs>';
+ document.body.append(tones);
+ doc.style.setProperty('--story-photo','url("#jlDaylight") saturate(.98) brightness(1.13)');
  const bar=$('.elBar')||$('[data-el-global-header]');if(!bar)return;
  const head=document.createElement('div');head.className='jlHead';
  head.innerHTML='<div class="jlMeta"><span>Урок '+n+' · '+names[n-1]+'</span><span class="jlNum"></span></div><div class="jlSteps" aria-hidden="true"></div>';
