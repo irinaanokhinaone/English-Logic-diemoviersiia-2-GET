@@ -1,0 +1,91 @@
+(()=>{
+const doc=document.documentElement, n=Number(doc.dataset.lesson||doc.dataset.elLesson||document.querySelector('script[data-lesson]')?.dataset.lesson);
+const $=s=>document.querySelector(s), names=['На рыбалке','На кухне','Ужин у озера','На пикнике','Велопрогулка','На развилке','Рейчел и кот','В зоомагазине','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне','На стадионе','Одна луна на двоих','Незваный пассажир','Необитаемый остров'];
+const paints=['185961','804529','775124','405937','315e55','495935','874424','745120','345631','734427','426034','225642','414773','26506b','075954'];
+const root=new URL('.',document.currentScript.src);
+function tint(i){
+ doc.style.setProperty('--pine','#'+paints[i-1]);
+ doc.dataset.journey=i;
+}
+function picture(i){
+ const art=document.createElement('div');art.className='jlArt';art.setAttribute('aria-hidden','true');
+ art.style.backgroundImage='url("'+new URL('story'+Math.floor((i-1)/3)+'.webp',root).href+'")';
+ art.style.backgroundPosition='center '+[2,50,98][(i-1)%3]+'%';
+ return art;
+}
+function init(){
+ if(doc.dataset.elPage==='home'){
+  const hero=$('.feature'),where=$('#where'),title=$('.resume h2'),more=document.createElement('a');
+  more.href='#heading';more.className='jlBrowse';more.textContent='Все уроки ↓';
+  $('.resume').append(more);
+  const label=document.createElement('p');label.className='jlTopic';title.after(label);
+  function refresh(){
+   const i=Number($('#open').pathname.match(/lesson-(\d+)/)?.[1])||1;
+   if(!names[i-1])return;
+   tint(i);
+   const item=$('article[data-number="'+i+'"]');
+   const art=hero.querySelector('.jlArt')||hero.querySelector('img');
+   if(art)art.replaceWith(picture(i));
+   where.textContent='Урок '+i;title.textContent=names[i-1];label.textContent=item.querySelector('strong').textContent;
+  }
+  refresh();addEventListener('pageshow',refresh);addEventListener('storage',refresh);
+  return;
+ }
+ if(!names[n-1])return;
+ tint(n);
+ const bar=$('.elBar')||$('[data-el-global-header]');if(!bar)return;
+ const head=document.createElement('div');head.className='jlHead';
+ head.innerHTML='<div class="jlMeta"><span>Урок '+n+' · '+names[n-1]+'</span><span class="jlNum"></span></div><div class="jlSteps" aria-hidden="true"></div>';
+ head.append(picture(n));bar.after(head);
+ const steps=head.querySelector('.jlSteps'),num=head.querySelector('.jlNum');
+ const paw='<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="4" cy="10" rx="2.4" ry="3.5" transform="rotate(-24 4 10)"/><ellipse cx="9" cy="6" rx="2.4" ry="3.6"/><ellipse cx="15" cy="6" rx="2.4" ry="3.6"/><ellipse cx="20" cy="10" rx="2.4" ry="3.5" transform="rotate(24 20 10)"/><path d="M5 18Q5 16 9 12Q12 9 15 12Q19 16 19 18Q19 22 15 21Q12 20 9 21Q5 22 5 18"/></svg>';
+ const counter=['','#stepCounter','#stepLabel','.nav span','#root small','#app small','progress','.rule-step,.scene-step,.ride-label','.step','.scene-brand span,#lesson-stage .eyebrow','#album-position,#album-folio','#counter','#number','#count,#moon output','#work small,#bar','#work .chip,#bar'][n];
+ let previous='',queued=false;
+ function sync(){
+  queued=false;
+  let a=1,b=0;
+  for(const el of document.querySelectorAll(counter)){
+   if(n!==1&&!el.getClientRects().length&&el.tagName!=='PROGRESS')continue;
+   if(el.tagName==='PROGRESS'){a=el.value;b=el.max;break}
+   const m=el.textContent.match(/(\d+)\s*(?:из|\/)\s*(\d+)/);
+   if(m){a=+m[1];b=+m[2];break}
+  }
+  if(n===3){a=1+[...document.querySelectorAll('article.panel')].findIndex(x=>!x.hidden);b=6}
+  if(n===10&&!b){a=$('#album-position')?.textContent.includes('Итог')?9:0;b=9}
+  if(n===11&&!b){a=b=6}
+  if(n===9&&!b){const scenes=[...document.querySelectorAll('main article.story')];a=1+scenes.findIndex(x=>x.getClientRects().length);b=scenes.length}
+  if(n===7&&!b){a=$('#rules')?.getClientRects().length?1:3;b=6}
+  const task=$('#work .chip')||$('#work small');
+  const match=task?.textContent.match(/(\d+)\s*(?:из|\/)\s*(\d+)/);
+  if(match&&n>=14&&!$('#work .jlSteps')){
+   const strip=steps.cloneNode(false);
+   strip.innerHTML=Array.from({length:Math.min(10,+match[2])},(_,i)=>'<span class="'+(i<Math.ceil(+match[1]*Math.min(10,+match[2])/+match[2])?'jlOn':'')+'">'+paw+'</span>').join('');
+   (task.closest('.top')||task).after(strip);
+  }
+  const key=a+'/'+b;
+  if(previous===key)return;previous=key;
+  num.textContent=b?a+' из '+b:'';
+  const count=Math.min(10,b),filled=b?Math.ceil(a*count/b):0;
+  steps.innerHTML=Array.from({length:count},(_,i)=>'<span class="'+(i<filled?'jlOn':'')+'">'+paw+'</span>').join('');
+ }
+ sync();
+ const changes=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(sync)}});
+ changes.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','value','aria-current','class']});
+ if(n>=14){
+  document.addEventListener('click',e=>{
+   const button=e.target.closest('#work .pair button:first-child');
+   if(!button||button.disabled||!button.getAttribute('onclick')?.startsWith('pick('))return;
+   const box=button.closest('.pair');
+   requestAnimationFrame(()=>{
+    if(!box.isConnected||!button.disabled||!$('#advance button')||!$('#msg')?.textContent.includes('Верно'))return;
+    box.classList.add('jlRight');
+    const line=$('#work .big');
+    if(!line||line.children.length||!line.textContent.includes('___'))return;
+    const [left,right]=line.textContent.split('___'),mark=document.createElement('mark');
+    mark.textContent=button.textContent;line.replaceChildren(left,mark,right);
+   });
+  },true);
+ }
+}
+if(document.readyState==='loading'||!$('.elLogo'))document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
