@@ -1,5 +1,7 @@
 import zipfile, pathlib, re, base64
 import json, html
+from curriculum import check_course
+check_course(pathlib.Path('.'))
 sources = sorted((p for p in pathlib.Path('.').iterdir() if p.is_dir() and re.fullmatch(r'lesson-[1-9]\d*', p.name) and int(p.name.split('-')[1]) > 3), key=lambda p:int(p.name.split('-')[1]))
 numbers = [1,2,3] + [int(p.name.split('-')[1]) for p in sources]
 assert 4 in numbers, 'Lesson 4 missing'

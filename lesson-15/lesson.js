@@ -219,7 +219,7 @@ function talk(reply='',echo=''){
  const box=$('chat')
  if(i===chat.length){
  mode='end'
- box.innerHTML='<h2>Ты молодец!</h2><p>Все 8 вопросов Лапиша пройдены.</p><div class=highlight>С первой попытки — '+[...scores.values()].filter(Boolean).length+' из '+scores.size+' выполненных заданий.</div>'+play('Well done!')+'<a class=primary style="display:block;text-align:center;text-decoration:none" href="../books/read.html?book=toy">Читать сказку The Toy Shop</a><a href="../" style="display:block;text-align:center;color:inherit;padding:15px">Все уроки</a><button class=primary onclick="scores.clear();go(0)">Начать заново</button>'
+ box.innerHTML='<h2>Ты молодец!</h2><p>Все 8 вопросов Лапиша пройдены.</p><div class=highlight>С первой попытки — '+[...scores.values()].filter(Boolean).length+' из '+scores.size+' выполненных заданий.</div>'+play('Well done!')+'<a class=primary style="display:block;text-align:center;text-decoration:none" href="../books/read.html?book=toy">Читать сказку Let’s Go Together!</a><a href="../" style="display:block;text-align:center;color:inherit;padding:15px">Все уроки</a><button class=primary onclick="scores.clear();go(0)">Начать заново</button>'
  say(reply||'Well done!',reply?()=>say('Well done!'):null);return
  }
  let [q,r,a]=chat[i]

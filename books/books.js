@@ -82,25 +82,25 @@
    ]}
   ]
  },
- toy:{title:"The Toy Shop",min:1,parts:[
-  {art:"toy-1.webp",alt:"В витрине",text:["This is a toy shop.\nLook! A little bear!"]},
-  {art:"toy-2.webp",alt:"Первая встреча",text:["A girl comes in.\n“Hello, Bear!”\n“Can I take you home?”"]},
-  {art:"toy-3.webp",alt:"Две монетки",text:["Three coins for the bear.\n“I have only two.”\n“I can’t buy you.”"]},
-  {art:"toy-4.webp",alt:"За стеклом",text:["The girl walks home.\nThe bear is sad.\nHe sees her red door."]},
-  {art:"toy-5.webp",alt:"В полночь",text:["It is night.\nThe toys wake up."]},
-  {art:"toy-6.webp",alt:"Решение мишки",text:["“I can go to her!”\n“We can help!”"]},
-  {art:"toy-7.webp",alt:"Побег",text:["The soldier opens the window.\n“Jump, Bear!”"]},
-  {art:"toy-8.webp",alt:"По следам",text:["“Look! A bridge!”\nThey walk across it."]},
-  {art:"toy-9.webp",alt:"Кто там?",text:["“Look! A big dog!”\n“Run!”"]},
-  {art:"toy-10.webp",alt:"Нос к носу",text:["They are under the bench.\n“Can I play, too?”"]},
-  {art:"toy-11.webp",alt:"Красная дверь",text:["“Look! The red door!”\n“This is her house!”"]},
-  {art:"toy-12.webp",alt:"Стук в окно",text:["Tap, tap, tap!\n“Bear? Is that you?”"]},
-  {art:"toy-13.webp",alt:"На пороге",text:["“You are here!”\n“Yes! And my friends, too!”"]},
-  {art:"toy-14.webp",alt:"Самый важный вопрос",text:["“I have only two coins.”\n“Can I have a hug?”\n“You can have two!”"]},
-  {art:"toy-15.webp",alt:"Дома",text:["One hug. Two hugs.\nNow they are all home."]}
+ toy:{title:"Let’s Go Together!",min:1,parts:[
+  {art:"toy-1.webp",alt:"В витрине",text:["Look!\nWho is that?"]},
+  {art:"toy-2.webp",alt:"Первая встреча",text:["Hello!\nDo you want to go with me?"]},
+  {art:"toy-3.webp",alt:"Две монетки",text:["One, two…\nOnly two!\nOh, no!"]},
+  {art:"toy-4.webp",alt:"За стеклом",text:["Wait!\nI can see her!"]},
+  {art:"toy-5.webp",alt:"В полночь",text:["Are you sleeping?\nNo, I am not."]},
+  {art:"toy-6.webp",alt:"Решение мишки",text:["I want to go to her.\nCan you help me?\nYes, we can!"]},
+  {art:"toy-7.webp",alt:"Побег",text:["Are you ready?\nYes, I am!\nJump!"]},
+  {art:"toy-8.webp",alt:"По следам",text:["Where are we?\nLook!"]},
+  {art:"toy-9.webp",alt:"Кто там?",text:["What is that?\nOh, no!"]},
+  {art:"toy-10.webp",alt:"Нос к носу",text:["Do you want to play?\nNot now!"]},
+  {art:"toy-11.webp",alt:"Красная дверь",text:["Look!\nShe is at home!"]},
+  {art:"toy-12.webp",alt:"Стук в окно",text:["Who is that?\nIs that you?"]},
+  {art:"toy-13.webp",alt:"На пороге",text:["You are here!\nYes!\nMe, too!"]},
+  {art:"toy-14.webp",alt:"Самый важный вопрос",text:["One, two!\nAgain?\nYes, please!"]},
+  {art:"toy-15.webp",alt:"Дома",text:["They are happy.\nThey are at home."]}
  ]}};
- const translationRows=[["Это магазин игрушек.","Смотри! Маленький мишка!"],["Входит девочка.","«Привет, Мишка!»","«Можно я заберу тебя домой?»"],["Мишка стоит три монетки.","«У меня только две».","«Я не могу тебя купить»."],["Девочка идёт домой.","Мишке грустно.","Он видит её красную дверь."],["Наступила ночь.","Игрушки просыпаются."],["«Я могу сам пойти к ней!»","«Мы поможем!»"],["Солдатик открывает окно.","«Прыгай, Мишка!»"],["«Смотрите! Мост!»","Они переходят его."],["«Смотрите! Большая собака!»","«Бежим!»"],["Они под скамейкой.","«Можно я тоже поиграю?»"],["«Смотрите! Красная дверь!»","«Это её дом!»"],["Тук-тук-тук!","«Мишка? Это ты?»"],["«Ты здесь!»","«Да! И мои друзья тоже!»"],["«У меня только две монетки».","«А можно меня обнять?»","«Я обниму тебя два раза!»"],["Одно объятие. Два объятия.","Теперь они все дома."]];
- const hints=["toy shop — магазин игрушек · bear — мишка","girl — девочка · take home — взять домой","coins — монетки · only — только · buy — купить","walk home — идти домой · sad — грустный · red door — красная дверь","night — ночь · wake up — просыпаться","go to her — пойти к ней · help — помочь","soldier — солдатик · window — окно · jump — прыгать","bridge — мост · walk across — переходить","dog — собака · run — бежать","under — под · bench — скамейка · play — играть","door — дверь · house — дом","tap — тук · window — окно","here — здесь · friends — друзья","coins — монетки · hug — объятие","hugs — объятия · at home — дома"];
+ const translationRows=[["Смотри!","Кто это?"],["Привет!","Хочешь пойти со мной?"],["Одна, две…","Всего две!","Ой, нет!"],["Подожди!","Я её вижу!"],["Ты спишь?","Нет, не сплю."],["Я хочу пойти к ней.","Вы мне поможете?","Да, поможем!"],["Ты готов?","Да!","Прыгай!"],["Где мы?","Смотрите!"],["Что это?","Ой, нет!"],["Хотите поиграть?","Не сейчас!"],["Смотрите!","Она дома!"],["Кто это?","Это ты?"],["Ты здесь!","Да!","И я тоже!"],["Раз, два!","Ещё раз?","Да, пожалуйста!"],["Они счастливы.","Они дома."]];
+ const hints=["У витрины","Первая встреча","Мишка стоит три монетки, а у девочки только две","Девочка уходит со слезинкой на щеке. Мишка видит, где она живёт","В полночь игрушки оживают","Мишка решает сам пойти к девочке","Побег через окно","Друзья идут по следам через мост","Кто-то бежит за друзьями","Под скамейкой","Мишка узнаёт дом с красной дверью","У окна","Девочка открывает дверь","У девочки по-прежнему две монетки. Мишка просит обнять его два раза","Девочка обнимает мишку. Теперь у всех есть дом"];
  const level=window.englishLogicBooks?.level()??1;
  const reader=document.querySelector("#reader");if(!reader)return;
  const id=new URLSearchParams(location.search).get("book");
@@ -126,7 +126,7 @@
   reader.classList.add("toy-reader");
   hint.textContent="Нажми на фразу для перевода.";
   glossary=node("details","","toy-glossary");
-  node("summary","Слова на странице","",glossary);
+  node("summary","Что происходит на картинке?","",glossary);
   terms=node("div","","",glossary);
  }
  const sheet=node("div","","leaf-frame");
