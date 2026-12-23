@@ -70,14 +70,14 @@ def install(root):
         lesson = match[1] if match else '0'
         role = 'home' if len(rel.parts)==1 else ('lesson' if match else rel.parts[0])
         tags = (f'<link rel="stylesheet" href="{base}studio/theme.css?v=phone2">'
-                f'<script src="{base}studio/app.js?v=lesson15" data-role="{role}" data-lesson="{lesson}"></script>')
+                f'<script src="{base}studio/app.js?v=journey2" data-role="{role}" data-lesson="{lesson}"></script>')
         s, count = re.subn(r'<meta charset="utf-8"\s*/?>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         if not count:
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=menu4"><script defer src="{base}studio/design.js?v=menu4"></script>'
         if role in ('home','lesson') and int(lesson) <= 15:
             finish += (f'<link rel="stylesheet" href="{base}studio/journey.css?v=1">'
-                       f'<script defer src="{base}studio/journey.js?v=1"></script>')
+                       f'<script defer src="{base}studio/journey.js?v=2"></script>')
         if role == 'home':
             finish = finish.replace('?v=menu4', '?v=scroll5')
         s = s.replace('</head>',finish+'</head>',1) if '</head>' in s else s + finish

@@ -1,6 +1,6 @@
 (()=>{
 const doc=document.documentElement, n=Number(doc.dataset.lesson||doc.dataset.elLesson||document.querySelector('script[data-lesson]')?.dataset.lesson);
-const $=s=>document.querySelector(s), names=['На рыбалке','На кухне','Ужин у озера','На пикнике','Велопрогулка','На развилке','Рейчел и кот','В зоомагазине','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне','На стадионе','Одна луна на двоих','Незваный пассажир','Необитаемый остров'];
+const $=s=>document.querySelector(s), names=['На рыбалке','На кухне','После ужина','На пикнике','У озера','На развилке','В парке','В зоомагазине','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне','На стадионе','Одна луна на двоих','Незваный пассажир','Необитаемый остров'];
 const paints=['185961','804529','775124','405937','315e55','495935','874424','745120','345631','734427','426034','225642','414773','26506b','075954'];
 const root=new URL('.',document.currentScript.src);
 function tint(i){
@@ -9,6 +9,14 @@ function tint(i){
 }
 function picture(i){
  const art=document.createElement('div');art.className='jlArt';art.setAttribute('aria-hidden','true');
+ if(i<8){
+  // Use the original album frames and the opening scene of lesson 7.
+  const source=i===7?'lesson-7/art/park.webp':'lesson-10/photo-'+i+'.webp';
+  art.style.backgroundImage='url("'+new URL('../'+source,root).href+'")';
+  art.style.backgroundPosition='center '+[0,25,24,27,17,20,20,15][i]+'%';
+  art.style.aspectRatio=i===7?'1.65':'1.8';
+  return art;
+ }
  art.style.backgroundImage='url("'+new URL('story'+Math.floor((i-1)/3)+'.webp',root).href+'")';
  art.style.backgroundPosition='center '+[2,50,98][(i-1)%3]+'%';
  return art;
@@ -23,6 +31,12 @@ function init(){
    const i=Number($('#open').pathname.match(/lesson-(\d+)/)?.[1])||1;
    if(!names[i-1])return;
    tint(i);
+   const practice=i<8?[1,2,4,5].map(x=>'lesson-10/photo-'+x+'.webp'):['lesson-6/story/art/fishing.webp','lesson-7/art/ride-basket.webp','lesson-8/cat-dinner.webp','lesson-9/cat-mouse-bike.webp'];
+   document.querySelectorAll('.hub .modes img').forEach((img,k)=>{
+    if(!practice[k])return;
+    const url=new URL('../'+practice[k],root).href;
+    if(img.src!==url)img.src=url;
+   });
    const item=$('article[data-number="'+i+'"]');
    const art=hero.querySelector('.jlArt')||hero.querySelector('img');
    if(art)art.replaceWith(picture(i));
@@ -38,7 +52,7 @@ function init(){
  head.innerHTML='<div class="jlMeta"><span>Урок '+n+' · '+names[n-1]+'</span><span class="jlNum"></span></div><div class="jlSteps" aria-hidden="true"></div>';
  head.append(picture(n));bar.after(head);
  const steps=head.querySelector('.jlSteps'),num=head.querySelector('.jlNum');
- const paw='<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="4" cy="10" rx="2.4" ry="3.5" transform="rotate(-24 4 10)"/><ellipse cx="9" cy="6" rx="2.4" ry="3.6"/><ellipse cx="15" cy="6" rx="2.4" ry="3.6"/><ellipse cx="20" cy="10" rx="2.4" ry="3.5" transform="rotate(24 20 10)"/><path d="M5 18Q5 16 9 12Q12 9 15 12Q19 16 19 18Q19 22 15 21Q12 20 9 21Q5 22 5 18"/></svg>';
+ const paw=n<8?'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="4" cy="10" rx="2.4" ry="3.5" transform="rotate(-24 4 10)"/><ellipse cx="9" cy="6" rx="2.4" ry="3.6"/><ellipse cx="15" cy="6" rx="2.4" ry="3.6"/><ellipse cx="20" cy="10" rx="2.4" ry="3.5" transform="rotate(24 20 10)"/><path d="M5 18Q5 16 9 12Q12 9 15 12Q19 16 19 18Q19 22 15 21Q12 20 9 21Q5 22 5 18"/></svg>';
  const counter=['','#stepCounter','#stepLabel','.nav span','#root small','#app small','progress','.rule-step,.scene-step,.ride-label','.step','.scene-brand span,#lesson-stage .eyebrow','#album-position,#album-folio','#counter','#number','#count,#moon output','#work small,#bar','#work .chip,#bar'][n];
  let previous='',queued=false;
  function sync(){

@@ -156,7 +156,7 @@ function goal(){
 function mountWorkshop(){
  const cover=$('.feature');
  const hub=document.createElement('section');hub.className='hub';
- const pictures=['lesson-6/story/art/fishing.webp','lesson-7/art/ride-basket.webp','lesson-8/cat-dinner.webp','lesson-9/cat-mouse-bike.webp'];
+ const pictures=current<8?[1,2,4,5].map(photo):['lesson-6/story/art/fishing.webp','lesson-7/art/ride-basket.webp','lesson-8/cat-dinner.webp','lesson-9/cat-mouse-bike.webp'];
  const desc=['Выбери реплику','Расставь слова','Пойми на слух','Найди перевод'];
  hub.innerHTML='<div class="dayHead"><h2>Сегодня</h2>'+btn('theme',state.dark?'Светлая':'Тёмная','switch')+'</div>'+
  '<button data-act="goal" class="goal"><b id="goalRing"></b><span><strong id="goalTitle"></strong><small id="goalNote"></small></span><i>→</i></button>'+
