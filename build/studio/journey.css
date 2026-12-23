@@ -215,3 +215,102 @@ html.polished[data-journey] body main .lesson-title{margin-bottom:14px}
 html.polished[data-journey] body main #card .word-heading{margin-bottom:12px!important}
 
 html.polished[data-journey="6"][data-el-page=lesson] body main article.slide-surface:has(>#card){border:none!important;box-shadow:none!important;background:transparent!important}
+
+/* Shared lesson reading scale. Important layer takes precedence over the archived
+   screen-specific !important rules without duplicating ID selectors. */
+@layer lessonPaper {
+ html.polished[data-el-page=lesson][data-journey] {
+  --story-title:clamp(21px,5.75vw,26px);
+  --story-photo:saturate(.69) contrast(.88) brightness(1.055) sepia(.06);
+ }
+ html.polished[data-el-page=lesson][data-journey]:not([data-el-theme=night]){
+  --el-bg:#fcf7ed!important;--el-paper:#fffcf6!important;--el-soft:#f5ecdc!important;
+  --el-line:#e6dfd0!important;--cta:#ae533b!important;
+ }
+ html.polished[data-el-page=lesson][data-journey] body{font:16px/1.45 system-ui,sans-serif!important}
+ .jlCompact .jlMeta{display:none!important}
+ .jlCompact :is(.slideTop,.jlRow){display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0!important}
+ .jlCompact :is(.slideTop,.jlRow) strong{font:700 clamp(16px,4.6vw,21px)/1.2 Georgia,serif!important;letter-spacing:-.25px!important;text-align:left!important}
+ .jlCompact select{pointer-events:auto!important;font:600 14px system-ui!important;min-width:80px!important;flex:none;min-height:44px!important;padding:5px 8px!important;border-radius:13px!important}
+ .jlCompact .jlSteps{padding:1px 0 7px!important}
+ .jlCompact .jlSteps span{width:15px;height:15px}
+ .jlCompact :is(.jlTrack,#bar){height:4px!important;margin:0 0 10px!important}
+ .jlCompact .jlEy,html[data-journey] main .ey{font:700 11px/1.4 system-ui!important;letter-spacing:1.35px!important;margin:10px 0 5px!important}
+ html[data-el-page=lesson][data-journey] :is(main img:not(.avatar,.icon,[width="24"]),.jlHead .jlArt,main .shop-visual,main .chat-cover){
+  filter:var(--story-photo);border:0!important;box-shadow:none!important
+ }
+ html[data-el-page=lesson][data-journey] main :is(.slide-surface,#card,.task,.exercise,.exercise-card,.step-card,.card,.memo,.goal,.logic-card,.rule-examples>div,.lesson-rules p,.analysis-block,.grammar-block,.box,.logic-intro,.panel,.intro,.hero,.speech,.rule,.workspace,.study-panels,.vbox,.story-reading,.question-cards,.reading-page,.scene-frame,figure,details){
+  border:0!important;box-shadow:none!important;outline-offset:3px
+ }
+ html[data-el-page=lesson][data-journey] main :is(.slide-surface,#card,.logic-intro,.panel,.hero,.step-card,.card,.task,.exercise,.exercise-card,.box,.workspace,.study-panels,.speech):not(.good,.correct,.wrong,.bad){
+  background:transparent!important;padding:0!important;border-radius:0!important
+ }
+ html[data-journey] main :is(.goal,.memo,.rule-examples>div,.grammar-block,.rule-key,.highlight,.lesson-rules p){
+  padding:10px 12px!important;margin-block:8px!important;border-radius:12px!important
+ }
+ html[data-journey]:not([data-el-theme=night]) main :is(.goal,.memo,.rule-examples>div,.grammar-block,.highlight,.word-example){background:#eaf0e4!important;color:#284f44!important}
+ html[data-journey] main :is(.task,.exercise,.exercise-card,.card,.speech,.box){margin-block:12px!important}
+ html[data-journey] main :is(.task,.exercise,.exercise-card,.speech)+:is(.task,.exercise,.exercise-card,.speech){padding-top:12px!important;border-top:1px solid var(--el-line)!important}
+ html[data-journey] main :is(h1,.album-title,.big){font:700 var(--story-title)/1.2 Georgia,serif!important;letter-spacing:-.35px!important;margin-block:5px 10px!important;text-wrap:pretty}
+ html[data-journey] main h2{font:700 clamp(18px,5vw,22px)/1.22 Georgia,serif!important;margin-block:12px 7px!important;letter-spacing:-.2px!important}
+ html[data-journey] main h3{font-size:17px!important;line-height:1.32!important;margin-block:9px 5px!important}
+ html[data-journey] main p:not(.ey,.step,.kicker,.eyebrow,.mini-label,.rule-step,.step-title,.scene-step,.big,.small,.muted,.speaker,.translation,.caption-bark,.english-line){
+  font-size:15px!important;line-height:1.45!important;margin-block:7px!important
+ }
+ html[data-journey] main :is(small,.small,.muted,.translation){font:400 14px/1.4 system-ui!important;margin-block:3px!important}
+ html[data-journey] main details{padding:0!important;margin:6px 0!important}
+ html[data-journey] main details>summary{font:600 15px/1.35 system-ui!important;padding:12px!important;border-radius:12px!important}
+ html[data-journey] main :is(.choices,.opts,.options,.grid,.answers,.exercise-options) button:not([data-say],.listen,.listen-mini,.elSave,.el-audio){
+  font-size:16px!important;line-height:1.25!important;min-height:44px!important
+ }
+ html[data-journey] main :is(.primary,button.forward,button.rule-btn:not(.quiet),button.go,.nav a.btn:not(.alt),.scene-button:not(.back),.next,.scene-next:is(button),#album-check,#open-album,button#next:not(.alt),.bottom button:last-child):not(.back,.elTool,.correct,.wrong,.good,.bad){
+  font:650 16px/1.3 system-ui!important;border-radius:13px!important;min-height:45px!important;padding:10px 13px!important;
+  box-shadow:none!important;border:0!important;background:#b5573e!important;color:white!important
+ }
+ html[data-journey] main :is(.scene-art,.photo,.word-art,.scene:is(img),.illustration){
+  border-radius:14px!important;margin-block:9px 11px!important
+ }
+ html[data-journey="6"] #card .word-art{display:block;width:min(100%,36svh,328px)!important;height:auto!important;margin:6px auto 10px!important}
+ html[data-journey="6"] #card .word-heading{margin:0!important}
+ html[data-journey="6"] #card .word-heading h1{font-size:21px!important;margin:0!important}
+ html[data-journey="6"] #card .word-example{display:grid;grid-template-columns:1fr 44px;align-items:center;column-gap:5px;padding:9px 12px!important;margin:8px 0!important;border-radius:13px}
+ html[data-journey="6"] .word-example button{grid-area:1/2/3/3}
+ html[data-journey="6"] .word-example .translation{grid-area:2/1}
+ html[data-journey="6"] .dialogue{margin:0!important}
+ html[data-journey="6"] .dialogue li{gap:6px;padding:8px 1px!important;border:0!important}
+ html[data-journey="6"] .dialogue li+li{border-top:1px solid var(--el-line)!important}
+ html[data-journey="6"] .dialogue li strong,html[data-journey] main .speech .speaker{font:600 13px/1.3 system-ui!important;margin:0 0 2px!important}
+ html[data-journey="6"]:not([data-el-theme=night]) .dialogue li strong{color:#945037!important}
+ html[data-journey] main :is(.dialogue [lang=en],.word-example strong,.speech .english-line,.script .play){font:600 16px/1.35 system-ui!important}
+ html[data-journey="6"] #card .translation{margin:1px 0 0!important}
+ html[data-journey="6"] :is(.dialogue,.word-example,.word-heading) button.listen{
+  display:grid;place-items:center;min-height:44px;width:44px;margin:0;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important;font-size:0!important;color:var(--pine)!important
+ }
+ html[data-journey="6"] :is(.dialogue,.word-example,.word-heading) button.listen:before{content:'♫';font:20px/1 Georgia;opacity:.8}
+}
+@layer lessonPaper {
+ html[data-journey]:is([data-journey="1"],[data-journey="2"],[data-journey="3"]) .jlEy{display:none!important}
+ html[data-journey] main :is(.play b,.phrase,.logic-formula,.english-line,.lesson-title p,.script .play span){font-size:16px!important;line-height:1.4!important}
+ html[data-journey] main :is(.play small,.script .name,.script .speaker){font-size:13px!important;line-height:1.35!important}
+ html[data-journey] main .play:not(.big){padding:8px 4px!important;min-height:44px!important}
+ html[data-journey] main :is(#dialog,.script) .play{margin:0!important}
+ html[data-journey] main :is(.lesson-title,.hero,.intro,.logic-intro,.rule-page,.lesson-title p){text-align:left!important}
+ html[data-journey="3"] main>h1{text-align:left!important}
+ html[data-journey="9"] main .ground :is(section,.word,.rule-example,.example,.caption-bark){border:0!important;box-shadow:none!important}
+ html[data-journey="9"] main .caption-bark{font:15px/1.45 system-ui!important;background:var(--el-soft)!important;color:var(--pine)!important;padding:10px 12px!important;border-radius:12px!important}
+ html[data-journey] :is(main#garden,#garden .leaf,#garden figure,#match section,#match .board){
+  color:var(--pine)!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important
+ }
+ html[data-journey] :is(#garden .spread,main#match){grid-template-columns:1fr!important;gap:6px!important}
+ html[data-journey] #garden figcaption{font:15px/1.45 system-ui!important;color:var(--pine)!important;padding:9px 0 0!important}
+ html[data-journey] #garden #exercise{padding:0!important}
+ html[data-journey] :is(#garden,#match) figure img{border-radius:14px!important}
+ html[data-journey] #match .goals{display:flex;align-items:center;gap:6px;font:600 12px system-ui!important}
+ html[data-journey] #match #score{font:650 14px system-ui!important;color:var(--pine)!important}
+ html[data-journey] #match .board{margin:0 0 6px!important}
+ html[data-journey] #match .board>div:first-child{display:none!important}
+ html[data-journey="10"] main .cover-kicker{font:700 21px/1.2 Georgia,serif!important}
+ html[data-journey] main :is(.story-reading,.reading-page,.spread,.album-cover,.leaf,.scene-frame){box-shadow:none!important}
+ html[data-el-page=lesson][data-journey] main :is(.word,.exercise,.task,.intro,.logic-card,.memo,.lesson-rules,.goal,.card){font-size:15px;line-height:1.45}
+ html[data-el-page=lesson][data-journey] main :is(.study-panels,.rule-examples,.lesson-rules,.logic-pair,.lower-cards){gap:8px!important}
+}

@@ -80,7 +80,7 @@ function init(){
   });
   if(illustrated){fallback?.remove();return}
   if(!fallback)fallback=picture(n);
-  if(!fallback.parentNode)steps.after(fallback);
+  if(!fallback.parentNode)head.append(fallback);
  }
  const steps=head.querySelector('.jlSteps'),num=head.querySelector('.jlNum');
  const paw=n<8?'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="4" cy="10" rx="2.4" ry="3.5" transform="rotate(-24 4 10)"/><ellipse cx="9" cy="6" rx="2.4" ry="3.6"/><ellipse cx="15" cy="6" rx="2.4" ry="3.6"/><ellipse cx="20" cy="10" rx="2.4" ry="3.5" transform="rotate(24 20 10)"/><path d="M5 18Q5 16 9 12Q12 9 15 12Q19 16 19 18Q19 22 15 21Q12 20 9 21Q5 22 5 18"/></svg>';
@@ -106,7 +106,7 @@ function init(){
  let select,fill;
  if(n<14){
   const block=document.createElement('div');block.className='jlTop';
-  block.innerHTML='<div class="jlRow"><strong>Урок '+n+'</strong><select id="jlJump" aria-label="Выбрать слайд"></select></div><div class="jlTrack"><div></div></div><div class="jlEy">Урок '+n+' · '+topics[n]+'</div>';
+  block.innerHTML='<div class="jlRow"><strong>Урок '+n+'</strong><select id="jlJump" aria-label="Выбрать слайд"></select></div><div class="jlTrack"><div></div></div><div class="jlEy">'+topics[n]+'</div>';
   head.append(block);
   select=block.querySelector('select');fill=block.querySelector('.jlTrack div');
   select.onchange=()=>{
@@ -114,6 +114,15 @@ function init(){
    if(k===at||k<0||select.options[k].disabled)return;
    jump(k);window.scrollTo(0,0);schedule();
   };
+ }
+ // Use a single title and picker, including the native controls in lessons 14–15.
+ const row=n<14?head.querySelector('.jlRow'):$('.slideTop');
+ const track=n<14?head.querySelector('.jlTrack'):$('#bar');
+ if(row&&track){
+  row.querySelector('strong').textContent='Урок '+n+' · '+names[n-1];
+  head.prepend(row);
+  steps.after(track);
+  head.classList.add('jlCompact');
  }
  let previous='',queued=false;
  function sync(){
