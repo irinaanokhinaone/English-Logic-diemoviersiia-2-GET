@@ -157,6 +157,7 @@ function useVoice(text){
  speechSynthesis.resume();
  speechSynthesis.speak(u);
 }
+if(role==='lesson')window.elReadTerm=speak;
 function speak(text){
  stop();
  const file=text.toLowerCase().trim().replace(/[’',]/g,'').replace(/[.?!]+$/,'').replace(/ +/g,'-')+'.mp3';

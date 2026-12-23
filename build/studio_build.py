@@ -119,14 +119,19 @@ def install(root):
                 s=s.replace('done++;progress.value=done;'+tail,
                             'credited.add(idx+":"+ '+token+');done=credited.size;progress.value=done;'+tail)
         tags = (f'<link rel="stylesheet" href="{base}studio/theme.css?v=phone2">'
-                f'<script src="{base}studio/app.js?v=frames3" data-role="{role}" data-lesson="{lesson}"></script>')
+                f'<script src="{base}studio/app.js?v=terms1" data-role="{role}" data-lesson="{lesson}"></script>')
         s, count = re.subn(r'<meta charset="utf-8"\s*/?>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         if not count:
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=menu4"><script defer src="{base}studio/design.js?v=menu4"></script>'
         if role in ('home','lesson') and int(lesson) <= 15:
             finish += (f'<link rel="stylesheet" href="{base}studio/journey.css?v=6">'
-                       f'<script defer src="{base}studio/journey.js?v=10"></script>')
+                       f'<script defer src="{base}studio/journey.js?v=11"></script>')
+        if role == 'lesson' and 1 <= int(lesson) <= 15:
+            finish = f'<link rel="stylesheet" href="{base}studio/wheel.css?v=1">' + finish
+            if int(lesson) <= 10:
+                finish += f'<script defer src="{base}words/catalog.js?v=wheel1"></script>'
+            finish += f'<script defer src="{base}studio/wheel.js?v=1" data-lesson="{lesson}"></script>'
         if lesson == '1':
             # Also protect the cover when returning to the introduction from browser history.
             finish += '<style>body:has(#overview:not(.hidden):not([hidden])) .jlHead .jlArt{display:none!important}</style>'
