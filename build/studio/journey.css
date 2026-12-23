@@ -221,8 +221,7 @@ html.polished[data-journey="6"][data-el-page=lesson] body main article.slide-sur
 @layer lessonPaper {
  html.polished[data-el-page=lesson][data-journey] {
   --story-title:clamp(21px,5.75vw,26px);
-  --story-photo:saturate(.98) brightness(1.13);
-  --story-edge:linear-gradient(black 80%,#000c 88%,transparent 100%);
+  --story-edge:linear-gradient(black 93%,#000c 96%,transparent 100%);
  }
  html.polished[data-el-page=lesson][data-journey]:not([data-el-theme=night]){
   --el-bg:#fcf7ed!important;--el-paper:#fffcf6!important;--el-soft:#f5ecdc!important;
@@ -238,7 +237,7 @@ html.polished[data-journey="6"][data-el-page=lesson] body main article.slide-sur
  .jlCompact :is(.jlTrack,#bar){height:4px!important;margin:0 0 10px!important}
  .jlCompact .jlEy,html[data-journey] main .ey{font:700 11px/1.4 system-ui!important;letter-spacing:1.35px!important;margin:10px 0 5px!important}
  html[data-el-page=lesson][data-journey] :is(main img:not(.avatar,.icon,[width="24"],.chat-portrait img),.jlHead .jlArt,main .shop-visual,main .chat-cover,main svg image, #cat canvas){
-  filter:var(--story-photo);border:0!important;box-shadow:none!important
+  border:0!important;box-shadow:none!important
  }
  /* Keep lettering, controls and inset portraits legible down to the last row. */
  html[data-el-page=lesson][data-journey] :is(main img:not(.avatar,.icon,[width="24"],.chat-portrait img,.interview-scene img,[alt="Questions with TO BE"]),.jlHead .jlArt,main .interview-scene,#cat canvas){
