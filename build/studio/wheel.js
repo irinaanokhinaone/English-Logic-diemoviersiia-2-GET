@@ -88,22 +88,48 @@ function dataRow(row){
  const d=row.matches('[data-word]')?row:$('[data-word]',row);
  return [d?.dataset.word,d?.dataset.ru,row.matches('button')?row:$('button',row)];
 }
+// Standalone vocabulary blocks need their own disclosure, not a second visible reel.
+function fold(box){
+ if(box.closest('details'))return;
+ const prev=box.previousElementSibling;
+ const heading=prev?.matches('h3,h4')&&/слова/i.test(prev.textContent);
+ const title=heading?prev.textContent:box.getAttribute('aria-label')||'Слова с озвучкой';
+ const panel=make('details','elVocabulary');
+ panel.append(make('summary','',title));
+ box.before(panel);panel.append(box);
+ if(heading)prev.remove();
+}
 function scan(){
+ if(n===15){
+  const panel=all('#app details').find(d=>/слова/i.test($('summary',d)?.textContent));
+  if(panel&&!panel.dataset.reel){
+   const seen=new Set(all('button[data-say]',panel).map(b=>b.dataset.say));
+   for(const extra of all('#app > .highlight')){
+    const rows=[...extra.children];
+    if(!rows.length||!rows.every(b=>b.matches('button.play[data-say]')&&$('small',b)))continue;
+    for(const b of rows)if(!seen.has(b.dataset.say)){seen.add(b.dataset.say);panel.append(b)}
+    extra.remove();
+   }
+  }
+ }
+ if(n<=9)for(const box of all('.transfer-vocab,.picture-vocab,.twig-grid,.reverse-vocab,#shop-vocab'))fold(box);
+ if(n===13)for(const box of all('#moon .vbox:not([data-reel]):has(> .vrow)')){
+  const rows=all(':scope > .vrow',box);
+  const group=make('div','elReview');
+  rows[0].before(group);group.append(...rows);fold(group);
+  replaceRows(group,rows,r=>[r.firstChild.textContent.replace(/^▷\s*/,''),r.lastChild.textContent,r]);
+ }
  if(n===3)for(const box of all('.transfer-vocab:not([data-reel])'))replaceRows(box,[...box.children],r=>[$('b',r)?.textContent,$('small',r)?.textContent]);
  if(n===7||n===9)for(const box of all('.picture-vocab,.twig-grid,.reverse-vocab'))replaceRows(box,[...box.children],dataRow);
  if(n===8)replaceRows($('#shop-vocab'),all('#shop-vocab .shop-word'),r=>[$('b',r)?.textContent,$('p:last-child',r)?.textContent,$('button',r),$('.shop-visual',r)]);
  if(n===11||n===12)replaceRows($('#terms'),all('#terms > [data-word]'),dataRow);
- if(n===13)for(const box of all('#words,#moon .vbox:has(.vrow)')){
+ if(n===13)for(const box of all('#words')){
   replaceRows(box,all(':scope > .vrow',box),r=>[r.firstChild.textContent.replace(/^▷\s*/,''),r.lastChild.textContent,r]);
  }
  if(n>=14){
   for(const box of all('#app details:not([data-reel])')){
    if(!/слова/i.test($('summary',box)?.textContent))continue;
    replaceRows(box,all(':scope > button[data-say]',box),r=>[r.dataset.say,$('small',r)?.textContent||r.textContent.split(' — ').slice(1).join(' — '),r]);
-  }
-  if(n===15)for(const box of all('#app .highlight:not([data-reel])')){
-   if(box.children.length<2||!all(':scope > *',box).every(c=>c.matches('button.play[data-say]')&&$('small',c)))continue;
-   replaceRows(box,[...box.children],r=>[r.dataset.say,$('small',r).textContent,r]);
   }
  }
 }
@@ -127,6 +153,14 @@ function init(){
   }
  }
  scan();
+ // The same glossary can persist across multiple slides. Reset only on navigation.
+ function reset(){
+  for(const d of all('details[open]'))if($('.elReel',d)||/^(Слова|Вспомнить слова)/i.test($('summary',d)?.textContent.trim()))d.open=false;
+ }
+ reset();
+ const counter=$('.jlNum');
+ if(counter)new MutationObserver(reset).observe(counter,{childList:true});
+ window.addEventListener('pageshow',e=>{if(e.persisted)reset()});
  if(n>=13){
   const root=n===13?$('#moon'):$('#app');
   if(root)new MutationObserver(scan).observe(root,{childList:true,subtree:true});
