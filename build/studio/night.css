@@ -72,3 +72,65 @@ html[data-course16][data-theme]:not([data-theme="light"]) body.night :is(.main,.
 html[data-el-pilot="1"][data-el-theme="night"]{--pilot-paper:var(--night-bg)!important;--pilot-ink:var(--night-text)!important;--pilot-accent:var(--night-accent)!important;--pilot-surface:var(--night-surface)!important;--pilot-field:var(--night-raised)!important;--pilot-line:var(--night-border)!important;--pilot-ok:var(--night-good)!important;--pilot-bad:var(--night-bad)!important}
 
 html[data-course16][data-el-theme="night"] body main :is(.next,.forward,.go,.primary,.main,#next,#start):disabled:not(.correct,.good,.wrong,.bad){background:var(--night-raised)!important;color:var(--night-muted)!important;border-color:var(--night-border)!important;box-shadow:none!important}
+
+/* Warm decorative accents are exclusive to the light theme.
+   Switch the fill, border, shadow, texture and underline together. */
+html:is([data-el-theme="night"],[data-theme="dark"],[data-theme="graphite"],[data-theme="blue"]){
+ --journey-action-fill:var(--night-action);--journey-action-border:transparent;
+ --journey-action-shadow:none;--journey-action-texture:none;
+ --journey-underline:var(--night-accent);--journey-choice-border:var(--night-border);
+ --journey-choice-border-alt:var(--night-border);--gold:var(--night-accent)!important;
+}
+html.polished[data-journey][data-el-theme="night"] body :is(.resume #open,#next:not(.alt),button.forward,button.rule-btn:not(.quiet),button.primary,button.go,.nav a.btn:not(.alt),.scene-button:not(.back),#advance button.primary,#advance button.go,.bottom button:last-child):not(.elTool,.correct,.wrong,.good,.bad,.yes),
+html.polished[data-journey][data-el-page="lesson"][data-el-theme="night"] body :is(.next,.scene-next,#album-check,#open-album,#garden #next,#moon #next,#match #next,#restart.next):not(.back,.elTool,.correct,.wrong,.good,.bad,.yes){
+ background:var(--night-action)!important;background-image:none!important;
+ border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;color:#fff!important;
+}
+html.polished[data-journey][data-el-theme="night"] body :is(#next,.next,.forward,.go,.primary,.scene-next,#album-check,#open-album):disabled:not(.correct,.good,.wrong,.bad,.yes){
+ background:var(--night-raised)!important;color:var(--night-muted)!important;border-color:var(--night-border)!important;box-shadow:none!important;
+}
+html[data-el-theme="night"] .resume .jlBrowse{ text-decoration-color:var(--night-accent)!important; }
+html[data-el-theme="night"] :focus-visible{outline-color:var(--night-accent)!important}
+html[data-el-theme="night"] :is(#elStats,.goal i,.elFlying){color:var(--night-accent)!important}
+html[data-el-theme="night"] .goal i{border-color:var(--night-accent)!important}
+html[data-el-theme="night"] #goalRing{background:conic-gradient(var(--night-accent) var(--done),var(--night-border) 0)!important}
+html[data-el-theme="night"] #goalRing::before{background:var(--night-surface)!important}
+html[data-el-theme="night"] .elFlying{background:var(--night-surface)!important}
+html[data-el-theme="night"] .elSpark{background:var(--night-accent)!important}
+html[data-el-theme="night"][data-el-page="home"] main :is(a[href="tutors/"],a#think-english-home)>span:last-child{color:var(--night-accent)!important}
+html[data-el-theme="night"][data-el-page="home"] .goal{background:var(--night-surface)!important;border:1px solid var(--night-border)!important;box-shadow:none!important;color:var(--night-text)!important}
+html[data-el-theme="night"][data-el-page="home"] .goal strong{color:var(--night-text)!important}
+html[data-el-theme="night"][data-el-page="home"] .goal small{color:var(--night-muted)!important}
+/* Legacy lesson decorations: keep photographs and the meaning of right/wrong states. */
+html[data-el-theme="night"][data-journey="1"] .line.right .bubble{background:var(--night-raised)!important}
+html[data-el-theme="night"][data-journey="1"] .line.right .bubble::before{border-right-color:transparent!important;border-left-color:var(--night-raised)!important}
+html[data-el-theme="night"][data-journey="3"] :is(.panel,.scene,.phrase,.goal,.sentence,.choice,.btn.alt){border-color:var(--night-border)!important;box-shadow:none!important}
+html[data-el-theme="night"][data-journey="3"] :is(.num,.dot[aria-current=step],.bar span){background:var(--night-accent)!important;color:#101015!important;border-color:var(--night-accent)!important}
+html[data-el-theme="night"][data-journey="3"] .dot{border-color:var(--night-border)!important}
+html[data-el-theme="night"][data-journey="3"] :is(.footer,.brand,.level){color:var(--night-muted)!important}
+html[data-el-theme="night"][data-journey="5"] .question-voice-status{color:var(--night-muted)!important}
+html[data-el-theme="night"][data-journey="7"]{--gold:var(--night-accent)!important}
+html[data-el-theme="night"][data-journey="7"] :is(.guide,.inline-translation,.lesson-rules span){color:var(--night-text)!important}
+html[data-el-theme="night"][data-journey="7"] .lesson-rules p{border-left-color:var(--night-accent)!important}
+html[data-el-theme="night"][data-journey="7"] .words button[aria-pressed=true]{border-color:var(--night-accent)!important}
+html[data-el-theme="night"][data-journey="7"] .spot{border-color:var(--night-accent)!important}
+html[data-el-theme="night"][data-journey="7"] .spot.hot{background:var(--night-accent)!important;box-shadow:0 0 0 4px #72b9ff40!important;animation-name:elNightSpot!important}
+@keyframes elNightSpot{50%{box-shadow:0 0 0 7px #72b9ff40}}
+html[data-el-theme="night"][data-journey="9"] :is(.glade,.bramble){--mat:var(--night-surface);--card:var(--night-surface);--rim:var(--night-border);--accent:var(--night-accent)}
+html[data-el-theme="night"][data-journey="9"] .scroll-paper{background:var(--night-surface)!important;color:var(--night-text)!important;border-color:var(--night-border)!important;box-shadow:none!important}
+html[data-el-theme="night"][data-journey="9"] .scroll-paper :is(h3,label,input){color:var(--night-text)!important}
+html[data-el-theme="night"][data-journey="9"] .scroll-paper input{background:var(--night-raised)!important;border-color:var(--night-border)!important;box-shadow:none!important}
+html[data-el-theme="night"][data-journey="9"] .bramble .bubble.angelina::before{background:var(--night-surface)!important;border-color:var(--night-border)!important}
+html[data-el-theme="night"][data-journey="10"] .leaves{box-shadow:none!important}
+html[data-el-theme="night"][data-journey="10"] .leaf{background:var(--night-surface)!important;border-color:var(--night-border)!important}
+html[data-el-theme="night"][data-journey="10"] .leaf::before,html[data-el-theme="night"][data-journey="10"] .print::before,html[data-el-theme="night"][data-journey="10"] .print::after,html[data-el-theme="night"][data-journey="10"] .cover-print::before{background:var(--night-border)!important}
+html[data-el-theme="night"][data-journey="10"] #album-folio{color:var(--night-muted)!important}
+html[data-el-theme="night"][data-journey="11"] :is(.kicker,#who){color:var(--night-accent)!important}
+html[data-el-theme="night"][data-journey="11"] #marks .now{background:var(--night-accent)!important}
+html[data-el-theme="night"][data-journey="11"] #garden button:active:not(:disabled,.correct,.good,.bad,.wrong){background:var(--night-action)!important;color:white!important}
+html[data-el-theme="night"][data-journey="12"] #match output,html[data-el-theme="night"][data-journey="13"] #moon output{color:var(--night-accent)!important}
+html[data-el-theme="night"][data-journey="12"] #match i{background:var(--night-accent)!important}
+html[data-el-theme="night"][data-journey="13"] #moon progress{accent-color:var(--night-accent)!important}
+html[data-el-theme="night"][data-journey="13"] #moon progress::-webkit-progress-value{background:var(--night-accent)!important}
+html[data-el-theme="night"]:is([data-journey="14"],[data-journey="15"]) :is(.ey,.tag,.line small,.highlight strong,em){color:var(--night-accent)!important}
+html[data-el-theme="night"]:is([data-journey="14"],[data-journey="15"]) #notice{color:var(--night-bad)!important}

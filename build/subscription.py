@@ -24,7 +24,7 @@ subscription.write_text(subscription.read_text().replace('</head>', '''
 <link rel="stylesheet" href="../studio/theme.css?v=phone2">
 <link rel="stylesheet" href="../studio/design.css?v=night2">
 <script src="../studio/app.js?v=night2" data-role="subscription" data-lesson="0"></script>
-<script defer src="../studio/design.js"></script><link rel="stylesheet" href="../studio/night.css?v=2"></head>'''))
+<script defer src="../studio/design.js"></script><link rel="stylesheet" href="../studio/night.css?v=3"></head>'''))
 
 
 shutil.copytree(pathlib.Path(__file__).parent/'tutors',root/'tutors',dirs_exist_ok=True)
@@ -38,7 +38,7 @@ for page in root.rglob('*.html'):
     tags = (f'<link rel="stylesheet" href="{base}studio/drawer.css?v=night2">'
             f'<script defer src="{base}studio/drawer.js?v=1"></script>')
     if 'studio/night.css' not in source:
-        tags += f'<link rel="stylesheet" href="{base}studio/night.css?v=2">'
+        tags += f'<link rel="stylesheet" href="{base}studio/night.css?v=3">'
     page.write_text(source.replace('</head>', tags + '</head>', 1), encoding="utf-8")
 
 from standalone import install_app

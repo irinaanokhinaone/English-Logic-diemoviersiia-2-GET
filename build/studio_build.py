@@ -73,7 +73,7 @@ def install(root):
                           f'<script defer src="{base}studio/course16.js?v=4"></script>')
                 s = s.replace('app.js?v=3', 'app.js?v=night2')
                 s = s.replace('<script src="keyboard.js"></script>', '<script>function bindAnswer(field){return function(){}}</script>')
-                finish += f'<link rel="stylesheet" href="{base}studio/night.css?v=2">'
+                finish += f'<link rel="stylesheet" href="{base}studio/night.css?v=3">'
                 s = s.replace('</head>',finish+'</head>',1)
                 page.write_text(s,encoding='utf8')
             continue
@@ -146,7 +146,7 @@ def install(root):
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=night2"><script defer src="{base}studio/design.js?v=motion1"></script>'
         if role in ('home','lesson') and int(lesson) <= 15:
-            finish += (f'<link rel="stylesheet" href="{base}studio/journey.css?v=night2">'
+            finish += (f'<link rel="stylesheet" href="{base}studio/journey.css?v=accent3">'
                        f'<script defer src="{base}studio/journey.js?v=18"></script>')
         if role == 'lesson' and 1 <= int(lesson) <= 15:
             finish = f'<link rel="stylesheet" href="{base}studio/wheel.css?v=night2">' + finish
@@ -191,7 +191,7 @@ document.addEventListener('DOMContentLoaded',()=>{
             finish += (f'<script src="{base}studio/word-voice.js?v=1"></script>'
                        f'<link rel="stylesheet" href="{base}studio/course16.css?v=clean1">'
                        f'<script defer src="{base}studio/course16.js?v=4"></script>')
-        finish += f'<link rel="stylesheet" href="{base}studio/night.css?v=2">'
+        finish += f'<link rel="stylesheet" href="{base}studio/night.css?v=3">'
         s = s.replace('</head>',finish+'</head>',1) if '</head>' in s else s + finish
         assert 'studio/app.js' in s, rel
         # Respect the safe area of phones with a cutout and allow pinch zoom.
@@ -210,4 +210,4 @@ document.addEventListener('DOMContentLoaded',()=>{
     # Fail the build rather than publish a lesson that silently drops the common dark palette.
     for number in range(1,17):
         page = root / f'lesson-{number}' / 'index.html'
-        assert 'studio/night.css?v=2' in page.read_text(encoding='utf8'), page
+        assert 'studio/night.css?v=3' in page.read_text(encoding='utf8'), page
