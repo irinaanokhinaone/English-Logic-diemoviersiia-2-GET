@@ -66,6 +66,7 @@ def install(root):
         if 'http-equiv="refresh"' in s: continue
         rel = page.relative_to(root)
         if rel.parts[0]=='lesson-16': continue  # Uses the tracking-only studio entry
+        if rel.as_posix()=='studio/conversation.html': continue  # Independent conversation UI
         base = '../' * (len(rel.parts)-1)
         match = re.match(r'lesson-(\d+)',rel.parts[0])
         lesson = match[1] if match else '0'
@@ -164,6 +165,8 @@ document.addEventListener('DOMContentLoaded',()=>{
             finish = finish.replace('?v=menu4', '?v=scroll5')
             if page.name == 'index.html':
                 finish += f'<link rel="stylesheet" href="{base}studio/vanilla.css?v=1">'
+                finish += (f'<link rel="stylesheet" href="{base}studio/conversation-entry.css?v=1">'
+                           f'<script defer src="{base}studio/conversation-entry.js?v=1"></script>')
                 s = s.replace('name="theme-color" content="#133c33"', 'name="theme-color" content="#fff8e9"')
         s = s.replace('</head>',finish+'</head>',1) if '</head>' in s else s + finish
         assert 'studio/app.js' in s, rel
