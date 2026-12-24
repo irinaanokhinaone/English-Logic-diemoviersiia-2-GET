@@ -1,0 +1,34 @@
+name: English Logic pilot checks
+on:
+  push:
+    branches:
+      - modernization-lesson1-ios
+  pull_request:
+    paths:
+      - 'build/studio/**'
+      - 'build/studio_build.py'
+      - 'server/**'
+      - '.github/workflows/modernization-checks.yml'
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Python syntax and server tests (mocked AI)
+        run: |
+          python -m py_compile build/studio_build.py server/lapish_service.py
+          python -m unittest discover -s server -p 'test_*.py'
+      - name: JavaScript syntax
+        run: |
+          node --check build/studio/lesson-pilot.js
+          node --check build/studio/conversation.js
+          node --check build/studio/conversation-entry.js
+          node --check build/studio/lapish-avatar.js
