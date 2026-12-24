@@ -69,8 +69,9 @@ def install(root):
             # Keep the actual lesson 16 controller, with the same shared iOS/answer layer.
             if page.name == 'index.html':
                 base = '../' * (len(rel.parts)-1)
-                finish = (f'<link rel="stylesheet" href="{base}studio/course16.css?v=4">'
+                finish = (f'<link rel="stylesheet" href="{base}studio/course16.css?v=clean1">'
                           f'<script defer src="{base}studio/course16.js?v=4"></script>')
+                s = s.replace('app.js?v=3', 'app.js?v=clean1')
                 s = s.replace('<script src="keyboard.js"></script>', '<script>function bindAnswer(field){return function(){}}</script>')
                 s = s.replace('</head>',finish+'</head>',1)
                 page.write_text(s,encoding='utf8')
@@ -137,8 +138,8 @@ def install(root):
             for tail, token in [('group.hidden=true','cursor'), ('next.disabled=solved.size','key')]:
                 s=s.replace('done++;progress.value=done;'+tail,
                             'credited.add(idx+":"+ '+token+');done=credited.size;progress.value=done;'+tail)
-        tags = (f'<link rel="stylesheet" href="{base}studio/theme.css?v=motion1">'
-                f'<script src="{base}studio/app.js?v=terms16" data-role="{role}" data-lesson="{lesson}"></script>')
+        tags = (f'<link rel="stylesheet" href="{base}studio/theme.css?v=clean1">'
+                f'<script src="{base}studio/app.js?v=clean1" data-role="{role}" data-lesson="{lesson}"></script>')
         s, count = re.subn(r'<meta charset="utf-8"\s*/?>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         if not count:
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
@@ -177,7 +178,7 @@ document.addEventListener('DOMContentLoaded',()=>{
             finish += '<style>body:has(#overview:not(.hidden):not([hidden])) .jlHead .jlArt{display:none!important}</style>'
         if lesson == '1' and page.name == 'index.html':
             finish += (f'<link rel="stylesheet" href="{base}studio/lesson-pilot.css?v=1">'
-                       f'<script defer src="{base}studio/lesson-pilot.js?v=1"></script>')
+                       f'<script defer src="{base}studio/lesson-pilot.js?v=clean1"></script>')
         if role == 'home':
             finish = finish.replace('?v=menu4', '?v=scroll5')
             if page.name == 'index.html':
@@ -187,7 +188,7 @@ document.addEventListener('DOMContentLoaded',()=>{
                 s = s.replace('name="theme-color" content="#133c33"', 'name="theme-color" content="#fff8e9"')
         if role == 'lesson' and 1 <= int(lesson) <= 15:
             finish += (f'<script src="{base}studio/word-voice.js?v=1"></script>'
-                       f'<link rel="stylesheet" href="{base}studio/course16.css?v=4">'
+                       f'<link rel="stylesheet" href="{base}studio/course16.css?v=clean1">'
                        f'<script defer src="{base}studio/course16.js?v=4"></script>')
         s = s.replace('</head>',finish+'</head>',1) if '</head>' in s else s + finish
         assert 'studio/app.js' in s, rel

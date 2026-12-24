@@ -39,7 +39,7 @@ let state={days:[],scores:{},errors:[],words:[],dark:false,mastered:[]}, offline
 function read(){try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{offline=true}}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{offline=true}}
 read();
-const theme=()=>doc.dataset.elTheme=state.dark?'night':'day';
+const themeKey='english-logic.theme.v1',themeMedia=matchMedia('(prefers-color-scheme:dark)');let themeMode='system';const theme=()=>{try{themeMode=localStorage.getItem(themeKey)||'system'}catch{}const effective=themeMode==='system'?(themeMedia.matches?'dark':'light'):themeMode;state.dark=['dark','graphite','blue'].includes(effective);doc.dataset.elTheme=state.dark?'night':'day';doc.dataset.theme=effective;};themeMedia.addEventListener('change',theme);
 theme();
 const topics=['На рыбалке','На кухне','После ужина','На пикнике','У озера','На развилке','В парке','У кастрюли','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне','Тайное свидание','Одна луна на двоих','Незваный пассажир','Необитаемый остров','Случайные кинозвёзды'];
 const rules=['С I ставим am, с you — are.','С he, she и it ставим is.','С we и they ставим are.','Для отрицания поставь not после am, is или are.','В вопросе с to be перенеси am, is или are в начало.','Where — где, who — кто, why — почему, what — что.','Для действия нужен смысловой глагол. С he, she и it добавь -s или -es.','В вопросе о действии ставь does с he, she, it. С остальными используй do. После них глагол без -s.','После don’t и doesn’t глагол идёт без -s. С he, she и it выбирай doesn’t.','Повтори формы to be и вопросы о действиях.','Can — могу, can’t — не могу. I can jump. Я умею прыгать. Чтобы спросить, начни с can. Can I jump?','Сейчас — am, is или are + действие с -ing. Добавь not после помощника или перенеси помощника вперёд для вопроса.','Обычно — Present Simple. Сейчас — am, is или are + глагол с -ing.','В прошлом к правильному глаголу добавь -ed. После Did оставь глагол без -ed.','После didn’t ставим глагол без окончания -ed.'];
@@ -298,7 +298,7 @@ const actions={
  again:()=>{card.due=localDay()+1;card.stage=0;activity();save();stats();review()},
  voice:()=>{voiceIndex=0;voice()},example:()=>speak(sentence((current-1)*3+voiceIndex)),mic:listen,
  another:()=>{voiceIndex=(voiceIndex+1)%3;voice()},
- theme:()=>{state.dark=!state.dark;save();theme();$('#elTheme').textContent=state.dark?'Светлая':'Тёмная'},
+ theme:()=>{try{localStorage.setItem(themeKey,state.dark?'light':'dark')}catch{}theme();save();if($('#elTheme'))$('#elTheme').textContent=state.dark?'Светлая':'Тёмная'},
  library:()=>draw('Библиотека',btn('words','Личный словарь','primary')+'<a href="'+new URL('books/',root).href+'">Книги →</a><a href="'+new URL('words/',root).href+'">Слова курса →</a>')
 };
 // Insert workshop

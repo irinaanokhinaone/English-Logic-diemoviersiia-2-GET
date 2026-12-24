@@ -3,8 +3,8 @@
  --el-soft:#e4eedc;--el-primary:#194737;--el-on:#fffef6;--el-accent:#ffdb91;--el-bad:#a42e31
 }
 html[data-el-theme=night]{
- color-scheme:dark;--el-ink:#eff5e6;--el-paper:#203b34;--el-bg:#122922;--el-soft:#315447;
- --el-line:#426458;--el-primary:#ffda90;--el-on:#153d2f;--el-bad:#ffafa2
+ color-scheme:dark;--el-ink:#f5f5f7;--el-paper:#1c1c1e;--el-bg:#000;--el-soft:#2c2c2e;
+ --el-line:#38383a;--el-primary:#72b9ff;--el-on:#101015;--el-bad:#ff9288
 }
 html[data-el-page] body{background:var(--el-bg)!important;color:var(--el-ink)!important}
 html[data-el-page] [data-el-global-header]{
@@ -69,7 +69,7 @@ html[data-el-theme=night] main :is(.bubble,.dialogue,.example,.answer,.phrase,.r
 }
 html[data-el-theme=night] .wheel :is(small,button){color:#c6d6c6!important}
 html[data-el-theme=night] .wheel [aria-pressed=true] svg{color:var(--el-accent)!important;fill:var(--el-accent)!important}
-html[data-el-theme=night] .filters{background:#122922}
+html[data-el-theme=night] .filters{background:var(--el-bg)}
 html[data-el-theme=night] main :is(.bad,.wrong,[data-el-verdict=wrong]){color:var(--el-bad)!important}
 html[data-el-theme=night] main :is(.good,.correct,[data-el-verdict=correct]){background:#356e4b!important;color:white!important}
 #elPanel{
@@ -123,7 +123,7 @@ html[data-el-theme=night] :is(.memo div,.logic-card b,.goal b,.album-top span,ma
  background-color:var(--el-soft)!important;color:var(--el-ink)!important
 }
 html[data-el-theme=night][data-el-page=lesson] main :is(small,.small,.muted,.mini-label,.rule-title,.eyebrow,.topline,.subtitle,figcaption,.step-title,.rule-example){color:#c3d6c6!important}
-html[data-el-theme=night] main button.el-word-audio:not(.correct):not(.wrong){background:#e8e8d9!important;color:#173b31!important}
+html[data-el-theme=night] main button.el-word-audio:not(.correct):not(.wrong){background:var(--el-soft)!important;color:var(--el-ink)!important}
 html[data-el-theme=night] .album-top button{color:var(--el-ink)!important}
 html[data-el-theme=night] main .filters button[aria-pressed=true]{background:var(--el-accent);color:#163d34}
 html[data-el-page=lesson] [data-el-global-header] nav{display:flex!important;gap:2px!important;flex-wrap:wrap!important}
@@ -169,3 +169,7 @@ html[data-el-page=home] .feature h2{color:#fffdf6!important}
 /* Use the shared page fade instead of nested entrance animations. */
 html[data-journey="4"] #slide.slide-enter,
 html[data-journey="11"] :is(#scene,#bank>div){animation:none!important}
+
+html[data-el-theme=night][data-theme=graphite]{--el-bg:#18191c;--el-paper:#282a30;--el-soft:#363941;--el-line:#464850;--el-primary:#8ac6ff}
+html[data-el-theme=night][data-theme=blue]{--el-bg:#101926;--el-paper:#203249;--el-soft:#273d57;--el-line:#34465e;--el-primary:#9dcaff}
+html[data-el-theme=night][data-el-page] [data-el-global-header]{background:var(--el-paper)!important;color:var(--el-ink)!important}

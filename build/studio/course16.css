@@ -27,3 +27,7 @@ html[data-course16][data-course16][data-course16][data-course16][data-course16] 
 html[data-course16][data-course16][data-course16][data-course16][data-course16] body:has(.c16-field:focus){padding-bottom:var(--c16-keyboard-room,0px)!important;scroll-padding-bottom:var(--c16-keyboard-room,0px)}
 html[data-course16][data-course16][data-course16][data-course16][data-course16] body .c16-keyboard-active{scroll-margin-block:80px 110px}
 html[data-course16][data-course16][data-course16][data-course16][data-course16] body:has(.c16-field:focus) :is(#courseBottom,.bottom-dock,.elBottom){visibility:hidden}
+
+html[data-course16][data-theme=graphite]{--c16-paper:#18191c;--c16-sand:#282a30;--c16-field:#282a30;--c16-line:#393b41;--c16-deep:#8ac6ff}
+html[data-course16][data-theme=blue]{--c16-paper:#101926;--c16-sand:#203249;--c16-field:#203249;--c16-line:#34465e;--c16-deep:#9dcaff}
+html[data-course16] body.night{--paper:var(--c16-paper);--ink:var(--c16-ink);--deep:var(--c16-deep);--wash:var(--c16-wash);--sand:var(--c16-sand);--line:var(--c16-line);--field:var(--c16-field);--ok:var(--c16-ok)}

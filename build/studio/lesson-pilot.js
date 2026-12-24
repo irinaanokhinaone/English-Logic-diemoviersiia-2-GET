@@ -5,12 +5,12 @@ doc.dataset.elPilot='1';
 const key='english-logic.theme.v1',media=matchMedia('(prefers-color-scheme: dark)');
 let mode='system';
 try{mode=localStorage.getItem(key)||'system'}catch{}
-if(!['system','light','dark'].includes(mode))mode='system';
-function applyTheme(){const night=mode==='dark'||(mode==='system'&&media.matches);const value=night?'night':'day';if(doc.dataset.elTheme!==value)doc.dataset.elTheme=value;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=night?'#000000':'#fffbf2';}
+if(!['system','light','dark','graphite','blue'].includes(mode))mode='system';
+function applyTheme(){const night=['dark','graphite','blue'].includes(mode)||(mode==='system'&&media.matches);const value=night?'night':'day';doc.dataset.theme=night?(mode==='system'?'dark':mode):'light';if(doc.dataset.elTheme!==value)doc.dataset.elTheme=value;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=night?'#000000':'#fffbf2';}
 applyTheme();media.addEventListener('change',applyTheme);
 new MutationObserver(applyTheme).observe(doc,{attributes:true,attributeFilter:['data-el-theme']});
 window.addEventListener('pageshow',applyTheme);
-window.addEventListener('click',e=>{if(!e.target.closest('#elTheme'))return;e.preventDefault();e.stopImmediatePropagation();mode={system:'dark',dark:'light',light:'system'}[mode];try{localStorage.setItem(key,mode)}catch{}applyTheme();const b=document.getElementById('elTheme');if(b)b.title='Тема: '+({system:'системная',dark:'тёмная',light:'светлая'}[mode]);},true);
+window.addEventListener('click',e=>{if(!e.target.closest('#elTheme'))return;e.preventDefault();e.stopImmediatePropagation();mode={system:'dark',dark:'light',graphite:'light',blue:'light',light:'system'}[mode];try{localStorage.setItem(key,mode)}catch{}applyTheme();const b=document.getElementById('elTheme');if(b)b.title='Тема: '+({system:'системная',dark:'тёмная',light:'светлая'}[mode]);},true);
 const work=document.querySelector('#lessonWork'),next=document.querySelector('#next'),groups=[...work.querySelectorAll('[data-step]')].filter(s=>s.querySelector('.choice[data-answer]'));
 const status=document.createElement('p');status.id='el-pilot-status';status.setAttribute('role','status');work.before(status);
 const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
