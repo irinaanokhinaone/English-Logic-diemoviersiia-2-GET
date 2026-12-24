@@ -65,6 +65,7 @@ def install(root):
         s = page.read_text(encoding='utf8')
         if 'http-equiv="refresh"' in s: continue
         rel = page.relative_to(root)
+        if rel.parts[0]=='lesson-16': continue  # Uses the tracking-only studio entry
         base = '../' * (len(rel.parts)-1)
         match = re.match(r'lesson-(\d+)',rel.parts[0])
         lesson = match[1] if match else '0'
@@ -119,14 +120,14 @@ def install(root):
                 s=s.replace('done++;progress.value=done;'+tail,
                             'credited.add(idx+":"+ '+token+');done=credited.size;progress.value=done;'+tail)
         tags = (f'<link rel="stylesheet" href="{base}studio/theme.css?v=motion1">'
-                f'<script src="{base}studio/app.js?v=terms1" data-role="{role}" data-lesson="{lesson}"></script>')
+                f'<script src="{base}studio/app.js?v=terms16" data-role="{role}" data-lesson="{lesson}"></script>')
         s, count = re.subn(r'<meta charset="utf-8"\s*/?>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         if not count:
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=menu4"><script defer src="{base}studio/design.js?v=motion1"></script>'
         if role in ('home','lesson') and int(lesson) <= 15:
             finish += (f'<link rel="stylesheet" href="{base}studio/journey.css?v=6">'
-                       f'<script defer src="{base}studio/journey.js?v=13"></script>')
+                       f'<script defer src="{base}studio/journey.js?v=16"></script>')
         if role == 'lesson' and 1 <= int(lesson) <= 15:
             finish = f'<link rel="stylesheet" href="{base}studio/wheel.css?v=2">' + finish
             if int(lesson) <= 10:

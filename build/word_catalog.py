@@ -96,6 +96,10 @@ def build_catalog(site):
                   3:['we are','they are'], 4:['at work','at school','in','on','to be','am not','is not','are not'],
                   5:['at home','am I right'], 6:['left','right','near the lake','bike ride']}
         parser.data.extend(extras.get(number, []))
+        if number == 16:
+            js = (folder/'data.js').read_text(encoding='utf8')
+            vocabulary = js.split('const vocabulary="',1)[1].split('"',1)[0]
+            parser.explicit.update(item.split(':',1) for item in vocabulary.split('|'))
         merged = {**gloss, **parser.explicit}
         entries = rows(parser.data, merged)
         for word, meaning in parser.explicit.items():

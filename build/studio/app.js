@@ -41,7 +41,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{offlin
 read();
 const theme=()=>doc.dataset.elTheme=state.dark?'night':'day';
 theme();
-const topics=['На рыбалке','На кухне','После ужина','На пикнике','У озера','На развилке','В парке','У кастрюли','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне','Тайное свидание','Одна луна на двоих','Незваный пассажир','Необитаемый остров'];
+const topics=['На рыбалке','На кухне','После ужина','На пикнике','У озера','На развилке','В парке','У кастрюли','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне','Тайное свидание','Одна луна на двоих','Незваный пассажир','Необитаемый остров','Случайные кинозвёзды'];
 const rules=['С I ставим am, с you — are.','С he, she и it ставим is.','С we и they ставим are.','Для отрицания поставь not после am, is или are.','В вопросе с to be перенеси am, is или are в начало.','Where — где, who — кто, why — почему, what — что.','Для действия нужен смысловой глагол. С he, she и it добавь -s или -es.','В вопросе о действии ставь does с he, she, it. С остальными используй do. После них глагол без -s.','После don’t и doesn’t глагол идёт без -s. С he, she и it выбирай doesn’t.','Повтори формы to be и вопросы о действиях.','Can — могу, can’t — не могу. I can jump. Я умею прыгать. Чтобы спросить, начни с can. Can I jump?','Сейчас — am, is или are + действие с -ing. Добавь not после помощника или перенеси помощника вперёд для вопроса.','Обычно — Present Simple. Сейчас — am, is или are + глагол с -ing.','В прошлом к правильному глаголу добавь -ed. После Did оставь глагол без -ed.','После didn’t ставим глагол без окончания -ed.'];
 // Each row contains a translation, a sentence, the missing word and distractors.
 const deck=[
@@ -89,7 +89,10 @@ const deck=[
 ['Брэд открыл чемодан?','Did Brad _ the suitcase?','open','opens','opened'],
 ['Брэд не развёл костёр.',"Brad didn't _ a fire.",'make','made','makes'],
 ['Анджелина не позвонила.',"Angelina didn't _.",'call','called','calls'],
-['Они не ели.',"They didn't _.",'eat','eats','eating']
+['Они не ели.',"They didn't _.",'eat','eats','eating'],
+['Она была счастлива.','She _ happy.','was','were','is'],
+['Они были вместе.','They _ together.','were','was','are'],
+['Брэд был здесь.','Brad _ here.','was','were','is']
 ];
 // The same frame is used by the lesson, home, catalog and practice.
 const lessonPhotos=[
@@ -102,7 +105,7 @@ const lessonPhotos=[
   'lesson-12/2.webp',
   'lesson-13/7.webp',
   'lesson-14/8.webp',
-  'lesson-15/photos/5.webp'
+  'lesson-15/photos/5.webp', 'lesson-16/01-film.webp'
 ];
 const photo=n=>new URL(lessonPhotos[n]||'menu-cover.png',root).href;
 window.elLessonPhoto=photo;
@@ -299,6 +302,7 @@ const actions={
  library:()=>draw('Библиотека',btn('words','Личный словарь','primary')+'<a href="'+new URL('books/',root).href+'">Книги →</a><a href="'+new URL('words/',root).href+'">Слова курса →</a>')
 };
 // Insert workshop
+if(role==="tracking"){addEventListener("pageshow",read);return}
 window.addEventListener('click',e=>{
  const target=e.target.closest('button');
  if(!target)return;

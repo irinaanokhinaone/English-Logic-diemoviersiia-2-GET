@@ -7,7 +7,7 @@ numbers = [1,2,3] + [int(p.name.split('-')[1]) for p in sources]
 assert 4 in numbers, 'Lesson 4 missing'
 for p in sources:
     assert (p/'index.html').is_file(), p
-labels = {1:'I AM / YOU ARE',2:'HE IS / SHE IS / IT IS',3:'WE ARE / THEY ARE',4:'TO BE + NOT',5:'ВОПРОСЫ С TO BE',6:'WHERE / WHAT / WHO / WHY',7:'КОГДА НЕ НУЖНЫ AM / IS / ARE',8:'ВОПРОСЫ С DO / DOES',9:'DON’T / DOESN’T',10:'ФОТОАЛЬБОМ · ПОВТОРЕНИЕ',11:'CAN / CAN’T',12:'PRESENT CONTINUOUS',13:'PRESENT SIMPLE ИЛИ PRESENT CONTINUOUS?',14:'PAST SIMPLE',15:'PAST SIMPLE · DIDN’T'}
+labels = {1:'I AM / YOU ARE',2:'HE IS / SHE IS / IT IS',3:'WE ARE / THEY ARE',4:'TO BE + NOT',5:'ВОПРОСЫ С TO BE',6:'WHERE / WHAT / WHO / WHY',7:'КОГДА НЕ НУЖНЫ AM / IS / ARE',8:'ВОПРОСЫ С DO / DOES',9:'DON’T / DOESN’T',10:'ФОТОАЛЬБОМ · ПОВТОРЕНИЕ',11:'CAN / CAN’T',12:'PRESENT CONTINUOUS',13:'PRESENT SIMPLE ИЛИ PRESENT CONTINUOUS?',14:'PAST SIMPLE',15:'PAST SIMPLE · DIDN’T',16:'WAS / WERE'}
 catalog = [(n,labels.get(n,'')) for n in numbers]
 shared_script = pathlib.Path('lesson-audio.js').read_text(encoding='utf-8')
 old = "['I AM / YOU ARE','HE IS / SHE IS / IT IS','WE ARE / THEY ARE'].forEach((label,i)=>"
@@ -55,6 +55,10 @@ navigation_only = shared_script[shared_script.index(marker):]
 for source in sources:
     dest = pathlib.Path('site') / source.name
     shutil.copytree(source,dest)
+    if source.name == 'lesson-16':
+        for name in ('9.webp','10.png'):
+            shutil.copyfile('lesson-15/'+name, dest/name)
+        continue
     if source.name == 'lesson-15':
         with zipfile.ZipFile('build/island15-media.zip') as media:
             assert set(media.namelist()) == ({f'photos/{i}.webp' for i in range(1,11)} | {f'voice/{i}.mp3' for i in range(302)})
@@ -93,6 +97,7 @@ def shared_header(s, root_link):
         return re.sub(r'<body\b[^>]*>',lambda m:m.group()+header,s,count=1,flags=re.I)
     return s.replace('<main>',header+'<main>',1)
 for page in pathlib.Path('site').rglob('*.html'):
+    if page.parent.name == 'lesson-16': continue  # Own mobile header and slide menu
     source=page.read_text(encoding='utf-8')
     if '<script' in source and '<meta http-equiv="refresh"' not in source:
         root_link='../' * len(page.relative_to(pathlib.Path('site')).parts[:-1])

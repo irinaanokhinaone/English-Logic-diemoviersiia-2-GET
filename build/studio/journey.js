@@ -1,7 +1,7 @@
 (()=>{
 const doc=document.documentElement, n=Number(doc.dataset.lesson||doc.dataset.elLesson||document.querySelector('script[data-lesson]')?.dataset.lesson);
-const $=s=>document.querySelector(s), names=['На рыбалке','На кухне','После ужина','На пикнике','У озера','На развилке','В парке','У кастрюли','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне','На стадионе','Одна луна на двоих','Незваный пассажир','Необитаемый остров'];
-const paints=['185961','804529','775124','405937','315e55','495935','874424','745120','345631','734427','426034','225642','414773','26506b','075954'];
+const $=s=>document.querySelector(s), names=['На рыбалке','На кухне','После ужина','На пикнике','У озера','На развилке','В парке','У кастрюли','Кот и мышонок','Фотоальбом Рейчел','Кот на яблоне','На стадионе','Одна луна на двоих','Незваный пассажир','Необитаемый остров','Случайные кинозвёзды'];
+const paints=['185961','804529','775124','405937','315e55','495935','874424','745120','345631','734427','426034','225642','414773','26506b','075954','075954'];
 const root=new URL('.',document.currentScript.src);
 function tint(i){
  doc.style.setProperty('--pine','#'+paints[i-1]);
@@ -10,7 +10,7 @@ function tint(i){
 function picture(i){
  const art=document.createElement('div');art.className='jlArt';art.setAttribute('aria-hidden','true');
  art.style.backgroundImage='url("'+window.elLessonPhoto(i)+'")';
- art.style.backgroundPosition='center '+[0,25,24,27,17,20,20,15,40,36,22,18,30,40,25,27][i]+'%';
+ art.style.backgroundPosition='center '+[0,25,24,27,17,20,20,15,40,36,22,18,30,40,25,27,35][i]+'%';
  art.style.aspectRatio=i===7?'1.65':i===10?'1.4':i<8?'1.8':'1.5';
  return art;
 }

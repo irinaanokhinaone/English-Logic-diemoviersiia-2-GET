@@ -66,6 +66,8 @@ FRAMES = {
     12: [r"are (?:you|we|they) (?:sleeping|eating)"],
     14: [r"(?:do you want|i want|we want) to go (?:with|to) (?:me|her|him|us|you)",
          r"one two", r"only (?:one|two|five)"],
+    16: [r"(?:brad|angelina|i|the cat|she) was (?:near the sea|happy|hungry|here|tired)",
+         r"(?:we|you|they|brad and angelina) were (?:together|near the sea|ready|here)"],
     15: [r"not now",r"yes please",r"me too",r"and my (?:friends|cat) too"],
 }
 
