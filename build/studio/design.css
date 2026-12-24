@@ -4,7 +4,7 @@ html.polished{
  background:var(--el-bg);scroll-padding-top:18px
 }
 html.polished[data-el-theme=night]{
- --el-bg:#0d231f;--el-paper:#19362f;--el-ink:#f6f7e9;--el-soft:#2b5146;--el-line:#36574f;--forest:#102f29
+ --el-bg:var(--night-bg);--el-paper:var(--night-surface);--el-ink:var(--night-text);--el-soft:var(--night-raised);--el-line:var(--night-border);--forest:var(--night-surface)
 }
 html.polished body{min-height:100vh;background:radial-gradient(ellipse at 86% 0%,#b4ceaa30,transparent 45rem),var(--el-bg)!important}
 .elGlyph{width:20px!important;height:20px!important;display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;pointer-events:none}

@@ -10,7 +10,7 @@
   display:block!important;position:relative;isolation:isolate;width:100%;min-width:0!important;box-sizing:border-box;
   background:var(--reel-bg)!important;border-radius:16px;margin:6px auto;overflow:hidden;padding:0!important
  }
- html[data-el-theme=night] .elReel{--reel-bg:#1e3634;--band:#35574d;--tone:#ffebbf;--muted:#d6e7dc}
+ html[data-el-theme=night] .elReel{--reel-bg:var(--night-surface);--band:var(--night-raised);--tone:var(--night-text);--muted:var(--night-muted)}
  .elReel::before{content:"";position:absolute;inset:50% 2px auto;transform:translateY(-50%);height:var(--pitch);background:var(--band);border-radius:13px;pointer-events:none}
  html[data-journey] .elDrum{
   position:relative;display:block!important;box-sizing:content-box!important;padding:0!important;margin:0!important;

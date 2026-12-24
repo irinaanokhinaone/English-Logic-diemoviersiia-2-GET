@@ -22,9 +22,9 @@ dest.mkdir(exist_ok=True)
 subscription = root / 'subscription/index.html'
 subscription.write_text(subscription.read_text().replace('</head>', '''
 <link rel="stylesheet" href="../studio/theme.css?v=phone2">
-<link rel="stylesheet" href="../studio/design.css?v=phone2">
-<script src="../studio/app.js?v=phone2" data-role="subscription" data-lesson="0"></script>
-<script defer src="../studio/design.js"></script></head>'''))
+<link rel="stylesheet" href="../studio/design.css?v=night2">
+<script src="../studio/app.js?v=night2" data-role="subscription" data-lesson="0"></script>
+<script defer src="../studio/design.js"></script><link rel="stylesheet" href="../studio/night.css?v=2"></head>'''))
 
 
 shutil.copytree(pathlib.Path(__file__).parent/'tutors',root/'tutors',dirs_exist_ok=True)
@@ -35,8 +35,10 @@ for page in root.rglob('*.html'):
     if 'http-equiv="refresh"' in source or ('studio/design.js' not in source and page != root/'tutors/index.html'):
         continue
     base = '../' * len(page.relative_to(root).parts[:-1])
-    tags = (f'<link rel="stylesheet" href="{base}studio/drawer.css?v=1">'
+    tags = (f'<link rel="stylesheet" href="{base}studio/drawer.css?v=night2">'
             f'<script defer src="{base}studio/drawer.js?v=1"></script>')
+    if 'studio/night.css' not in source:
+        tags += f'<link rel="stylesheet" href="{base}studio/night.css?v=2">'
     page.write_text(source.replace('</head>', tags + '</head>', 1), encoding="utf-8")
 
 from standalone import install_app

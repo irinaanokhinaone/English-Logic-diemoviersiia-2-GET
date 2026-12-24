@@ -6,7 +6,7 @@ const key='english-logic.theme.v1',media=matchMedia('(prefers-color-scheme: dark
 let mode='system';
 try{mode=localStorage.getItem(key)||'system'}catch{}
 if(!['system','light','dark','graphite','blue'].includes(mode))mode='system';
-function applyTheme(){const night=['dark','graphite','blue'].includes(mode)||(mode==='system'&&media.matches);const value=night?'night':'day';doc.dataset.theme=night?(mode==='system'?'dark':mode):'light';if(doc.dataset.elTheme!==value)doc.dataset.elTheme=value;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=night?'#000000':'#fffbf2';}
+function applyTheme(){try{mode=localStorage.getItem(key)||'system'}catch{}if(!['system','light','dark','graphite','blue'].includes(mode))mode='system';const night=['dark','graphite','blue'].includes(mode)||(mode==='system'&&media.matches);const value=night?'night':'day';doc.dataset.theme=night?(mode==='system'?'dark':mode):'light';if(doc.dataset.elTheme!==value)doc.dataset.elTheme=value;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=night?'#000000':'#fffbf2';}
 applyTheme();media.addEventListener('change',applyTheme);
 new MutationObserver(applyTheme).observe(doc,{attributes:true,attributeFilter:['data-el-theme']});
 window.addEventListener('pageshow',applyTheme);

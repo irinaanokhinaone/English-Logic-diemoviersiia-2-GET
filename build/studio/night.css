@@ -1,0 +1,74 @@
+/* One dark palette for all course screens. Load after all lesson-specific styles.
+   Do not change the light palette, images, answer logic or audio. */
+html[data-el-theme="night"],html[data-theme="dark"],html[data-theme="graphite"],html[data-theme="blue"]{
+ --night-bg:#000;--night-surface:#1c1c1e;--night-raised:#2c2c2e;--night-border:#38383a;
+ --night-text:#f5f5f7;--night-muted:#a1a1a6;--night-accent:#72b9ff;--night-action:#0b65c2;
+ --night-good:#67d89c;--night-good-bg:#18352a;--night-bad:#ff9288;--night-bad-bg:#432420;
+ color-scheme:dark;
+}
+html[data-theme="graphite"]{--night-bg:#18191c;--night-surface:#282a30;--night-raised:#363941;--night-border:#464850;--night-accent:#8ac6ff}
+html[data-theme="blue"]{--night-bg:#101926;--night-surface:#203249;--night-raised:#273d57;--night-border:#34465e;--night-accent:#9dcaff}
+html:is([data-el-theme="night"],[data-theme="dark"],[data-theme="graphite"],[data-theme="blue"]){
+ --el-bg:var(--night-bg)!important;--el-paper:var(--night-surface)!important;--el-soft:var(--night-raised)!important;
+ --el-ink:var(--night-text)!important;--el-line:var(--night-border)!important;--el-primary:var(--night-accent)!important;
+ --el-on:#101015!important;--el-accent:var(--night-accent)!important;--el-bad:var(--night-bad)!important;
+ --pine:var(--night-text)!important;--forest:var(--night-surface)!important;--sand:var(--night-surface)!important;
+ --cta:var(--night-action)!important;--bg:var(--night-bg)!important;--paper:var(--night-surface)!important;
+ --ink:var(--night-text)!important;--muted:var(--night-muted)!important;--line:var(--night-border)!important;
+ background:var(--night-bg)!important;color:var(--night-text)!important;
+}
+html:is([data-el-theme="night"],[data-theme="dark"],[data-theme="graphite"],[data-theme="blue"]) body{
+ --bg:var(--night-bg);--paper:var(--night-surface);--ink:var(--night-text);--muted:var(--night-muted);--line:var(--night-border);
+ --deep:var(--night-accent);--mist:var(--night-muted);--sand:var(--night-surface);--field:var(--night-raised);--wash:var(--night-good-bg);--rust:var(--night-bad);--ok:var(--night-good);
+ --green:var(--night-accent);--green2:var(--night-accent);--peach:var(--night-surface);--shadow:none;
+ background:var(--night-bg)!important;color:var(--night-text)!important;
+}
+html:is([data-el-theme="night"],[data-theme="dark"],[data-theme="graphite"],[data-theme="blue"]) :is(#courseTop,#courseDrawer){
+ --ink:var(--night-text)!important;--mist:var(--night-bg)!important;--glass:var(--night-surface)!important;--edge:var(--night-border)!important;
+ background:var(--night-bg)!important;color:var(--night-text)!important;border-color:var(--night-border)!important;
+}
+html[data-el-theme="night"] :is(#courseTop,#courseDrawer) :is(.courseBrand,button,a){color:var(--night-text)!important}
+html[data-el-theme="night"] #courseDrawer .courseLinks>:is([aria-current],:hover){background:var(--night-raised)!important}
+html[data-el-theme="night"] .elReel{--reel-bg:var(--night-surface);--band:var(--night-raised);--tone:var(--night-text);--muted:var(--night-muted)}
+/* Scope visual changes to course material, not the artwork or the web messenger. */
+html[data-course16]:is([data-el-theme="night"],[data-theme="dark"],[data-theme="graphite"],[data-theme="blue"]){
+ --c16-paper:var(--night-bg)!important;--c16-ink:var(--night-text)!important;--c16-deep:var(--night-accent)!important;
+ --c16-sand:var(--night-surface)!important;--c16-line:var(--night-border)!important;--c16-border:var(--night-border)!important;
+ --c16-field:var(--night-raised)!important;--c16-wash:var(--night-good-bg)!important;
+ --c16-ok:var(--night-good)!important;--c16-bad:var(--night-bad)!important;--c16-bad-bg:var(--night-bad-bg)!important;
+}
+html[data-course16]:is([data-el-theme="night"],[data-theme="dark"],[data-theme="graphite"],[data-theme="blue"]) body{
+ --paper:var(--night-bg)!important;--ink:var(--night-text)!important;--deep:var(--night-accent)!important;--sand:var(--night-surface)!important;--field:var(--night-raised)!important;
+ --line:var(--night-border)!important;--mist:var(--night-muted)!important;--rust:var(--night-bad)!important;--wash:var(--night-good-bg)!important;--ok:var(--night-good)!important;
+}
+html[data-course16][data-el-theme="night"] body :is(main,#app,#root,.workspace,.lesson-work,.lesson-head,.slide-surface,.panel,.stage,.lesson-stage,.practice-page,.ride-page,.reading-page,.scene-opening,.album,.album-header,.album-top,.leaf,.leaves,.board,.spread,.folio,.page-end){
+ background-color:var(--night-bg)!important;color:var(--night-text)!important;border-color:var(--night-border)!important;
+}
+html[data-course16][data-el-theme="night"] body main :is(.card,.step-card,.task,.rule,.rules,.memo,.key-row,.goal,.goal-list,.logic-card,.logic-intro,.logic-pair,.rule-key,.rule-example,.grammar-block,.analysis-block,.tab-panel,.exercise,.exercise-card,.question-cards,.reading-note,.reading-note-body,.dinner-note,.dinner-tip,.lesson-rule,.lesson-score,.picture-vocab,.picture-vocab>div,.picture-complete,.scene-notes,.bubble,.dialogue,.example-box,.word-example,.album-rule,.album-rule-body,.album-rule-intro,.album-rule-note,.album-rule-rows,.three>div,details,dialog){
+ background-color:var(--night-surface)!important;color:var(--night-text)!important;border-color:var(--night-border)!important;box-shadow:none!important;
+}
+html[data-course16][data-el-theme="night"] body main :is(h1,h2,h3,h4,.sentence,.phrase,.question,.en,.example,.word,.sample,.logic-formula,.logic-label,.rule-title,.lesson-title,.title,.line,summary){
+ color:var(--night-text)!important;text-shadow:none!important;
+}
+html[data-course16][data-el-theme="night"] body main :is(.ru,.muted,.mini-label,.small,.eyebrow,.topline,figcaption,.subtitle,.lesson-count,small,.jlNum,.jlEy){color:var(--night-muted)!important}
+html[data-course16][data-el-theme="night"] body main :is(button,input,select,textarea):not(.c16-option,.c16-audio,.c16-field,.el-audio,.elTool,.good,.correct,.wrong,.bad,.yes,.selected,.on,.primary,.main,.next,.forward,.go,.start,.chosen,.active,.jlOn,[data-ok],[data-el-verdict]){
+ background-color:var(--night-raised);color:var(--night-text);border-color:var(--night-border);
+}
+html[data-course16][data-el-theme="night"] body main :is(.primary,.main,.go,.next,.forward,.start,#start,#next,.tabs .chosen):not(:disabled){
+ background:var(--night-action)!important;color:white!important;border-color:transparent!important;box-shadow:none!important;
+}
+html[data-course16][data-el-theme="night"] body main :is(.row .on,.tab.active,.tabs .chosen){background:var(--night-action)!important;color:white!important}
+html[data-course16][data-el-theme="night"] body main :is(.c16-audio,.el-audio,.listen-mini,.speaker){color:var(--night-accent)!important}
+html[data-course16][data-el-theme="night"] body main :is(progress,.bar,.jlTrack){accent-color:var(--night-accent)}
+html[data-course16][data-el-theme="night"] body main :is(.feedback,.result,.notice):not(.good,.correct,.bad,.wrong){color:var(--night-text)}
+html[data-course16][data-el-theme="night"] body main :is(.feedback,.result,.notice,.note):is(.good,.correct,[data-ok=true]){color:var(--night-good)!important}
+html[data-course16][data-el-theme="night"] body main :is(.feedback,.result,.notice,.note):is(.bad,.wrong,[data-ok=false]){color:var(--night-bad)!important}
+/* Lesson 16 has its own controller, rather than the shared studio header. */
+html[data-course16][data-theme]:not([data-theme="light"]) body.night :is(header,.between,.logo,.sentence,.sample,#marks button){color:var(--night-accent)!important}
+html[data-course16][data-theme]:not([data-theme="light"]) body.night :is(details,dialog,select,nav button,.tabs){background:var(--night-surface)!important;border-color:var(--night-border)!important}
+html[data-course16][data-theme]:not([data-theme="light"]) body.night :is(.main,.tabs .chosen,.row .on){background:var(--night-action)!important;color:white!important}
+
+/* Use the same palette in the first lesson's old pilot layer. */
+html[data-el-pilot="1"][data-el-theme="night"]{--pilot-paper:var(--night-bg)!important;--pilot-ink:var(--night-text)!important;--pilot-accent:var(--night-accent)!important;--pilot-surface:var(--night-surface)!important;--pilot-field:var(--night-raised)!important;--pilot-line:var(--night-border)!important;--pilot-ok:var(--night-good)!important;--pilot-bad:var(--night-bad)!important}
+
+html[data-course16][data-el-theme="night"] body main :is(.next,.forward,.go,.primary,.main,#next,#start):disabled:not(.correct,.good,.wrong,.bad){background:var(--night-raised)!important;color:var(--night-muted)!important;border-color:var(--night-border)!important;box-shadow:none!important}

@@ -71,8 +71,9 @@ def install(root):
                 base = '../' * (len(rel.parts)-1)
                 finish = (f'<link rel="stylesheet" href="{base}studio/course16.css?v=clean1">'
                           f'<script defer src="{base}studio/course16.js?v=4"></script>')
-                s = s.replace('app.js?v=3', 'app.js?v=clean1')
+                s = s.replace('app.js?v=3', 'app.js?v=night2')
                 s = s.replace('<script src="keyboard.js"></script>', '<script>function bindAnswer(field){return function(){}}</script>')
+                finish += f'<link rel="stylesheet" href="{base}studio/night.css?v=2">'
                 s = s.replace('</head>',finish+'</head>',1)
                 page.write_text(s,encoding='utf8')
             continue
@@ -139,16 +140,16 @@ def install(root):
                 s=s.replace('done++;progress.value=done;'+tail,
                             'credited.add(idx+":"+ '+token+');done=credited.size;progress.value=done;'+tail)
         tags = (f'<link rel="stylesheet" href="{base}studio/theme.css?v=clean1">'
-                f'<script src="{base}studio/app.js?v=clean1" data-role="{role}" data-lesson="{lesson}"></script>')
+                f'<script src="{base}studio/app.js?v=night2" data-role="{role}" data-lesson="{lesson}"></script>')
         s, count = re.subn(r'<meta charset="utf-8"\s*/?>',lambda m:m[0]+tags,s,count=1,flags=re.I)
         if not count:
             s = re.sub(r'<head\b[^>]*>',lambda m:m[0]+tags,s,count=1,flags=re.I)
-        finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=menu4"><script defer src="{base}studio/design.js?v=motion1"></script>'
+        finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=night2"><script defer src="{base}studio/design.js?v=motion1"></script>'
         if role in ('home','lesson') and int(lesson) <= 15:
-            finish += (f'<link rel="stylesheet" href="{base}studio/journey.css?v=7">'
+            finish += (f'<link rel="stylesheet" href="{base}studio/journey.css?v=night2">'
                        f'<script defer src="{base}studio/journey.js?v=18"></script>')
         if role == 'lesson' and 1 <= int(lesson) <= 15:
-            finish = f'<link rel="stylesheet" href="{base}studio/wheel.css?v=2">' + finish
+            finish = f'<link rel="stylesheet" href="{base}studio/wheel.css?v=night2">' + finish
             if int(lesson) <= 10:
                 finish += f'<script defer src="{base}words/catalog.js?v=wheel1"></script>'
             finish += f'<script defer src="{base}studio/wheel.js?v=wordvoice1" data-lesson="{lesson}"></script>'
@@ -178,9 +179,9 @@ document.addEventListener('DOMContentLoaded',()=>{
             finish += '<style>body:has(#overview:not(.hidden):not([hidden])) .jlHead .jlArt{display:none!important}</style>'
         if lesson == '1' and page.name == 'index.html':
             finish += (f'<link rel="stylesheet" href="{base}studio/lesson-pilot.css?v=1">'
-                       f'<script defer src="{base}studio/lesson-pilot.js?v=clean1"></script>')
+                       f'<script defer src="{base}studio/lesson-pilot.js?v=night2"></script>')
         if role == 'home':
-            finish = finish.replace('?v=menu4', '?v=scroll5')
+            finish = finish.replace('?v=night2', '?v=night2-home')
             if page.name == 'index.html':
                 finish += f'<link rel="stylesheet" href="{base}studio/vanilla.css?v=1">'
                 finish += (f'<link rel="stylesheet" href="{base}studio/conversation-entry.css?v=1">'
@@ -190,6 +191,7 @@ document.addEventListener('DOMContentLoaded',()=>{
             finish += (f'<script src="{base}studio/word-voice.js?v=1"></script>'
                        f'<link rel="stylesheet" href="{base}studio/course16.css?v=clean1">'
                        f'<script defer src="{base}studio/course16.js?v=4"></script>')
+        finish += f'<link rel="stylesheet" href="{base}studio/night.css?v=2">'
         s = s.replace('</head>',finish+'</head>',1) if '</head>' in s else s + finish
         assert 'studio/app.js' in s, rel
         # Respect the safe area of phones with a cutout and allow pinch zoom.
@@ -204,3 +206,8 @@ document.addEventListener('DOMContentLoaded',()=>{
                       ', (pointer:coarse) and (orientation:portrait) and (max-device-width:540px)')
             s = re.sub(r'@media\(max-width:(?:520|740|850)px\)', lambda m: m[0] + narrow, s)
         page.write_text(s,encoding='utf8')
+
+    # Fail the build rather than publish a lesson that silently drops the common dark palette.
+    for number in range(1,17):
+        page = root / f'lesson-{number}' / 'index.html'
+        assert 'studio/night.css?v=2' in page.read_text(encoding='utf8'), page
