@@ -1,0 +1,10 @@
+(()=>{'use strict';
+const root=new URL('../',document.currentScript.src),target=new URL('studio/conversation.html',root),think=new URL(target);think.searchParams.set('mode','think');
+const key='english-logic.lapish.bubble.hidden';let hidden=false;try{hidden=localStorage.getItem(key)==='1'}catch{}
+const wrap=document.createElement('div');wrap.id='lapish-float';wrap.innerHTML='<a aria-label="Chat with Lapish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5c0 4-3.5 7-8 7a10 10 0 0 1-3-.5L5 20l1-4a6.5 6.5 0 0 1-2-4.5c0-4 3.5-7 8-7s8 3 8 7Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a><button type="button" aria-label="Скрыть чат">×</button>';
+wrap.querySelector('a').href=target.href;const button=wrap.querySelector('button');const restore=document.createElement('button');restore.id='lapish-restore';restore.type='button';restore.textContent='◌';restore.setAttribute('aria-label','Показать облачко Лапиша');
+function paint(){wrap.hidden=hidden;restore.hidden=!hidden;try{localStorage.setItem(key,hidden?'1':'0')}catch{}}
+button.onclick=()=>{hidden=true;paint()};restore.onclick=()=>{hidden=false;paint()};document.body.append(wrap,restore);paint();
+const tutor=document.querySelector('main > a[href*="tutors"]');if(tutor){const a=tutor.cloneNode(true);a.id='think-english-home';a.href=think.href;a.querySelector('strong').textContent='Думай по-английски';const sub=a.querySelector('strong')?.parentElement?.querySelector('span');if(sub)sub.textContent='Опиши картинку своими словами';tutor.after(a)}
+function menu(){const links=document.querySelector('#courseDrawer .courseLinks');if(!links||links.querySelector('#think-english-menu'))return;const a=document.createElement('a');a.id='think-english-menu';a.href=think.href;a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"><path d="M4 5h16v13H7l-3 3z M8 10h8 M8 14h5"/></svg>Думай по-английски';const tutor=[...links.children].find(x=>x.textContent.trim()==='Репетиторы');if(tutor)tutor.after(a);else links.append(a)}menu();new MutationObserver(menu).observe(document.body,{childList:true,subtree:true});
+})();
