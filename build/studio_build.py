@@ -127,13 +127,34 @@ def install(root):
         finish = f'<link rel="stylesheet" href="{base}studio/design.css?v=menu4"><script defer src="{base}studio/design.js?v=motion1"></script>'
         if role in ('home','lesson') and int(lesson) <= 15:
             finish += (f'<link rel="stylesheet" href="{base}studio/journey.css?v=7">'
-                       f'<script defer src="{base}studio/journey.js?v=17"></script>')
+                       f'<script defer src="{base}studio/journey.js?v=18"></script>')
         if role == 'lesson' and 1 <= int(lesson) <= 15:
             finish = f'<link rel="stylesheet" href="{base}studio/wheel.css?v=2">' + finish
             if int(lesson) <= 10:
                 finish += f'<script defer src="{base}words/catalog.js?v=wheel1"></script>'
             finish += f'<script defer src="{base}studio/wheel.js?v=3" data-lesson="{lesson}"></script>'
         if lesson == '1':
+            # Keep exercises distinct from legacy slide-number labels even with cached CSS.
+            if 'id="lessonWork"' in s:
+                assert s.count('data-step="') == 7
+                s = s.replace('class="step active" data-step=', 'class="fishing-task active" data-step=')
+                s = s.replace('class="step" data-step=', 'class="fishing-task" data-step=')
+                s = s.replace("querySelectorAll('.step')", "querySelectorAll('#lessonWork [data-step]')")
+                assert s.count('class="fishing-task') == 7 and "querySelectorAll('#lessonWork [data-step]')" in s
+                finish += """<style>
+#lessonWork .fishing-task{display:none!important}
+#lessonWork.show .fishing-task.active{display:block!important}
+main:has(#lessonWork.show) .lesson-head .lesson-title{display:none!important}
+</style><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const slide=Number(new URLSearchParams(location.search).get('slide'));
+ if(Number.isInteger(slide)&&slide>=2&&slide<=8){
+  document.getElementById('start').click();
+  current=slide-2;
+  render();
+ }
+});
+</script>"""
             # Also protect the cover when returning to the introduction from browser history.
             finish += '<style>body:has(#overview:not(.hidden):not([hidden])) .jlHead .jlArt{display:none!important}</style>'
         if role == 'home':
