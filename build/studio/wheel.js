@@ -116,7 +116,7 @@ function scan(){
  if(n===13)for(const box of all('#moon .vbox:not([data-reel]):has(> .vrow)')){
   const rows=all(':scope > .vrow',box);
   const group=make('div','elReview');
-  rows[0].before(group);group.append(...rows);fold(group);
+  rows[0].before(group);group.append(...rows); // These four words are the exercise itself.
   replaceRows(group,rows,r=>[r.firstChild.textContent.replace(/^▷\s*/,''),r.lastChild.textContent,r]);
  }
  if(n===3)for(const box of all('.transfer-vocab:not([data-reel])'))replaceRows(box,[...box.children],r=>[$('b',r)?.textContent,$('small',r)?.textContent]);

@@ -181,7 +181,7 @@ html.polished[data-journey] body #jlJump{
 .jlTrack div{height:100%;background:#247960;transition:width .3s ease}
 .jlEy{margin:18px 0 8px;font:800 12px/1.45 system-ui;color:#9c4b26;text-transform:uppercase;letter-spacing:1.75px}
 [data-el-theme=night] .jlEy{color:#ffcb98}
-html.polished[data-journey][data-el-page=lesson] body :is(.lesson-count,.level,.work-progress,.work-head,#dots,.progress:has(#counter),.bar:has(#bar),#slide>.bar,#slide>small:first-child,#app>small:first-child,#app>progress,#progress,main>p.small,.rule-step,.scene-step,main>section>.step,header.scene-brand,header.album-header,#garden .kicker,#garden #marks,#moon .board,#moon #scene>progress,#match .line,.hero .intro>.eyebrow){
+html.polished[data-journey][data-el-page=lesson] body :is(.lesson-count,.level,.work-progress,.work-head,#dots,.progress:has(#counter),.bar:has(#bar),#slide>.bar,#slide>small:first-child,#app>small:first-child,#app>progress,#progress,main>p.small,.rule-step,.scene-step,main>section>p.step,header.scene-brand,header.album-header,#garden .kicker,#garden #marks,#moon .board,#moon #scene>progress,#match .line,.hero .intro>.eyebrow){
  display:none!important
 }
 html.polished[data-journey][data-el-page=lesson] body :is(.lesson-head,.hero:has(.intro),.intro:has(.eyebrow),.slide-surface,#card,#root,#slide,.word-heading,#app>.card:first-of-type,main>.panel,.lesson-work .step.active){
