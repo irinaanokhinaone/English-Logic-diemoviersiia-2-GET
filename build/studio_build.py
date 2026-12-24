@@ -157,6 +157,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>"""
             # Also protect the cover when returning to the introduction from browser history.
             finish += '<style>body:has(#overview:not(.hidden):not([hidden])) .jlHead .jlArt{display:none!important}</style>'
+        if lesson == '1' and page.name == 'index.html':
+            finish += (f'<link rel="stylesheet" href="{base}studio/lesson-pilot.css?v=1">'
+                       f'<script defer src="{base}studio/lesson-pilot.js?v=1"></script>')
         if role == 'home':
             finish = finish.replace('?v=menu4', '?v=scroll5')
             if page.name == 'index.html':
