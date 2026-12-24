@@ -121,15 +121,34 @@ function score(){
  return {percent:total?Math.round(100*(total-mistakes.length)/total):0,mistakes}
 }
 function fail(){recordFirst(false);mood='help';msg('Неверно')}
+// Match the entire reply, including the subject and verb of this question.
+const talkForms=[
+ [/^(?:they|brad and angelina) (?:did(?: walk near the sea)?|walked near the sea)$/],
+ [/^(?:she|the cat) (?:did(?: want a fish)?|wanted a fish)$/],
+ [null,/^(?:he|brad) (?:didnt|did not)(?: catch the cat(?: on the screen)?)?$/],
+ [/^(?:she|the cat) (?:did(?: help the director)?|helped the director)$/],
+ [/^i (?:did(?: see the cat)?|saw the cat)$/, /^i (?:didnt|did not)(?: see the cat)?$/],
+ [/^i (?:do|(?:do )?like (?:it|the film))$/, /^i (?:dont|do not)(?: like (?:it|the film))?$/],
+ [/^you can(?: be a film star)?$/, /^you (?:cant|cannot|can not)(?: be a film star)?$/]
+]
+function talkAnswer(a,i){
+ const [positive,negative]=talkForms[i]
+ const [prefix,...words]=a.split(' ')
+ const lead=['yes','yeah','yep','sure'].includes(prefix)?'yes':['no','nope'].includes(prefix)?'no':null
+ if(lead&&!words.length)return lead
+ const body=lead?words.join(' '):a
+ const answer=negative?.test(body)?'no':positive?.test(body)?'yes':null
+ return lead&&lead!==answer?null:answer
+}
 function check(t,b){
  if(solved[slide])return
  let a=norm(t);if(!a)return msg('Введи ответ.')
  let pass=[q.ans,...(q.alt||'').split('|')].map(norm).includes(a)
  if(slide===14){
- let yes=/^(yes|yeah|yep|sure|i do|i did|she did|they did|you can)\b/.test(a),no=/^(no|nope|i dont|i didnt|he didnt|you cant)\b/.test(a)
- pass=(yes||no)&&(q.ans==='both'||(yes?'yes':'no')===q.ans)
+ const answer=talkAnswer(a,idx())
+ pass=!!answer&&(q.ans==='both'||answer===q.ans)
  q.response=q.reply||(['','','','','Right!','Me too!','Thank you!'][idx()]||'Right!')
- if(no&&q.ans==='both')q.response=idx()===6?'Oh!':'OK!'
+ if(answer==='no'&&q.ans==='both')q.response=idx()===6?'Oh!':'OK!'
  q.spoken=t
  }
  if(!pass){if(b)b.classList.add('bad');return fail()}
