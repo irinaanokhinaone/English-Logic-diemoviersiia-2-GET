@@ -58,7 +58,9 @@ function wheel(entries,title){
   list.scrollTo({top:clamp(i)*height,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  }
  function play(i){
-  const [word,,button]=entries[i];
+  const entry=entries[i];if(!entry)return;
+  const [word,,button]=entry;
+  if(window.EL_WORD_VOICE?.play(word,sound))return;
   if(button)button.click();else window.elReadTerm(word);
  }
  sound.addEventListener('click',()=>{paint();play(value)});
@@ -168,3 +170,4 @@ function init(){
 }
 if(document.readyState!=='complete')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
