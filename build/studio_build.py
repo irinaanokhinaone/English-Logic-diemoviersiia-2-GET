@@ -118,8 +118,16 @@ def install(root):
             if lesson=='13':
                 for fn, position in [('show(n)','n<0?0:n+4'),('learn(page)','page+1'),('spell()','16'),('results()','16')]:
                     code=code.replace('function '+fn+'{','function '+fn+'{jlPage='+position+';',1)
+            if lesson=='7':
+                anchor = 'function voice(id,sentence,done){\n  stopSpeech();'
+                assert anchor in code, script
+                code = code.replace(anchor,anchor+"\n  if(id==='basket'&&window.EL_WORD_VOICE?.play(sentence,null,()=>done?.()))return;",1)
+            if lesson=='13':
+                anchor = 'function playWord(i){\n stop();'
+                assert anchor in code, script
+                code = code.replace(anchor,anchor+'\n if(window.EL_WORD_VOICE?.play(items[i][0]))return;',1)
             script.write_text(code,encoding='utf8')
-            s=s.replace(file+'?v=',file+'?v=slides6-')
+            s=s.replace(file+'?v=',file+'?v=wordvoice1-slides6-')
         if lesson=='6':
             s=s.replace('Слайд 1 из 6 · ', '').replace('Слайд 6 из 6 · ', '')
             s=s.replace('add("p","Слайд "+(idx+2)+" из 6","small");','')
@@ -142,7 +150,7 @@ def install(root):
             finish = f'<link rel="stylesheet" href="{base}studio/wheel.css?v=2">' + finish
             if int(lesson) <= 10:
                 finish += f'<script defer src="{base}words/catalog.js?v=wheel1"></script>'
-            finish += f'<script defer src="{base}studio/wheel.js?v=3" data-lesson="{lesson}"></script>'
+            finish += f'<script defer src="{base}studio/wheel.js?v=wordvoice1" data-lesson="{lesson}"></script>'
         if lesson == '1':
             # Keep exercises distinct from legacy slide-number labels even with cached CSS.
             if 'id="lessonWork"' in s:
@@ -178,7 +186,8 @@ document.addEventListener('DOMContentLoaded',()=>{
                            f'<script defer src="{base}studio/conversation-entry.js?v=1"></script>')
                 s = s.replace('name="theme-color" content="#133c33"', 'name="theme-color" content="#fff8e9"')
         if role == 'lesson' and 1 <= int(lesson) <= 15:
-            finish += (f'<link rel="stylesheet" href="{base}studio/course16.css?v=4">'
+            finish += (f'<script src="{base}studio/word-voice.js?v=1"></script>'
+                       f'<link rel="stylesheet" href="{base}studio/course16.css?v=4">'
                        f'<script defer src="{base}studio/course16.js?v=4"></script>')
         s = s.replace('</head>',finish+'</head>',1) if '</head>' in s else s + finish
         assert 'studio/app.js' in s, rel
