@@ -65,7 +65,16 @@ def install(root):
         s = page.read_text(encoding='utf8')
         if 'http-equiv="refresh"' in s: continue
         rel = page.relative_to(root)
-        if rel.parts[0]=='lesson-16': continue  # Uses the tracking-only studio entry
+        if rel.parts[0]=='lesson-16':
+            # Keep the actual lesson 16 controller, with the same shared iOS/answer layer.
+            if page.name == 'index.html':
+                base = '../' * (len(rel.parts)-1)
+                finish = (f'<link rel="stylesheet" href="{base}studio/course16.css?v=4">'
+                          f'<script defer src="{base}studio/course16.js?v=4"></script>')
+                s = s.replace('<script src="keyboard.js"></script>', '<script>function bindAnswer(field){return function(){}}</script>')
+                s = s.replace('</head>',finish+'</head>',1)
+                page.write_text(s,encoding='utf8')
+            continue
         if rel.as_posix()=='studio/conversation.html': continue  # Independent conversation UI
         base = '../' * (len(rel.parts)-1)
         match = re.match(r'lesson-(\d+)',rel.parts[0])
@@ -168,6 +177,9 @@ document.addEventListener('DOMContentLoaded',()=>{
                 finish += (f'<link rel="stylesheet" href="{base}studio/conversation-entry.css?v=1">'
                            f'<script defer src="{base}studio/conversation-entry.js?v=1"></script>')
                 s = s.replace('name="theme-color" content="#133c33"', 'name="theme-color" content="#fff8e9"')
+        if role == 'lesson' and 1 <= int(lesson) <= 15:
+            finish += (f'<link rel="stylesheet" href="{base}studio/course16.css?v=4">'
+                       f'<script defer src="{base}studio/course16.js?v=4"></script>')
         s = s.replace('</head>',finish+'</head>',1) if '</head>' in s else s + finish
         assert 'studio/app.js' in s, rel
         # Respect the safe area of phones with a cutout and allow pinch zoom.
