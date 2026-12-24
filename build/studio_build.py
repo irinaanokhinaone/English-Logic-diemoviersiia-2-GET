@@ -137,6 +137,9 @@ def install(root):
             finish += '<style>body:has(#overview:not(.hidden):not([hidden])) .jlHead .jlArt{display:none!important}</style>'
         if role == 'home':
             finish = finish.replace('?v=menu4', '?v=scroll5')
+            if page.name == 'index.html':
+                finish += f'<link rel="stylesheet" href="{base}studio/vanilla.css?v=1">'
+                s = s.replace('name="theme-color" content="#133c33"', 'name="theme-color" content="#fff8e9"')
         s = s.replace('</head>',finish+'</head>',1) if '</head>' in s else s + finish
         assert 'studio/app.js' in s, rel
         # Respect the safe area of phones with a cutout and allow pinch zoom.

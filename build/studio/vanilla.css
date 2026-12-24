@@ -1,0 +1,43 @@
+/* Vanilla and caramel. Keep each lesson's artwork and the separate night theme. */
+html[data-el-page=home]:not([data-el-theme=night]){
+ --pine:#603b27!important;--ink:#603b27;--el-ink:#603b27;--el-bg:#fff8e9;--el-paper:#fffdf6;
+ --el-soft:#fae8c9;--el-line:#ecd9bf;--caramel:#e5ab61;--coffee:#85512b;--cocoa:#4b2b15;
+ --el-primary:var(--coffee);--forest:var(--pine);--line:var(--el-line);
+}
+html.polished[data-journey][data-el-page=home]:not([data-el-theme=night]) body,
+html.polished[data-journey][data-el-page=home]:not([data-el-theme=night]) main{
+ background:var(--el-bg)!important;color:var(--pine)!important
+}
+html[data-el-page=home]:not([data-el-theme=night]) :is(#courseTop,#courseDrawer){
+ --edge:#79503321;--ink:var(--pine);--mist:#fff8e9f5
+}
+html[data-el-page=home]:not([data-el-theme=night]) #courseDrawer::backdrop{background:#40230d45}
+html.polished[data-journey][data-el-page=home]:not([data-el-theme=night]) .feature .resume #open{
+ background:var(--caramel)!important;color:var(--cocoa)!important;border:none!important;
+ border-radius:15px!important;box-shadow:0 3px 8px #69390d12!important;text-shadow:none!important
+}
+html[data-el-page=home]:not([data-el-theme=night]) main :is(#where,.jlTopic,.jlBrowse,.elDate,#goalNote,.goal i){
+ color:var(--coffee)!important;text-decoration-color:var(--caramel)!important
+}
+html.polished[data-el-page=home]:not([data-el-theme=night]) main :is(.filters,.modes button){
+ background:var(--el-soft)!important;color:var(--pine)!important;box-shadow:none
+}
+html[data-el-page=home]:not([data-el-theme=night]) .goal i{border:0}
+html[data-el-page=home]:not([data-el-theme=night]) .goal #goalRing{
+ color:var(--pine);background:conic-gradient(var(--coffee) var(--done,0%),var(--caramel) 0)
+}
+html[data-el-page=home]:not([data-el-theme=night]) .goal #goalRing:before{background:var(--el-bg);inset:3px}
+html.polished[data-el-page=home]:not([data-el-theme=night]) main .modes button:is(:first-child,:last-child){background:#f8efdf!important}
+html[data-el-page=home]:not([data-el-theme=night]) main :is(.filters [aria-pressed=true],a[href="tutors/"]){
+ background:var(--caramel)!important;color:var(--cocoa)!important
+}
+html[data-el-page=home]:not([data-el-theme=night]) main a[href="tutors/"] span{color:inherit!important}
+html[data-el-page=home]:not([data-el-theme=night]) .wheel .elIndex{background:#56331cdb}
+html[data-el-page=home]:not([data-el-theme=night]) #findLesson:focus{outline-color:var(--coffee)}
+html[data-el-page=home]:not([data-el-theme=night]) .wheel article small{color:var(--coffee)!important}
+/* The shared mobile paper rules use important declarations inside this layer. */
+@layer lessonPaper {
+ html.polished[data-journey][data-el-page=home]:not([data-el-theme=night]) main button.goal{
+  background:var(--el-soft)!important;color:var(--pine)!important;box-shadow:none
+ }
+}
