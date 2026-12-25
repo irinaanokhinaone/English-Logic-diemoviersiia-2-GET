@@ -134,3 +134,7 @@ html[data-el-theme="night"][data-journey="13"] #moon progress{accent-color:var(-
 html[data-el-theme="night"][data-journey="13"] #moon progress::-webkit-progress-value{background:var(--night-accent)!important}
 html[data-el-theme="night"]:is([data-journey="14"],[data-journey="15"]) :is(.ey,.tag,.line small,.highlight strong,em){color:var(--night-accent)!important}
 html[data-el-theme="night"]:is([data-journey="14"],[data-journey="15"]) #notice{color:var(--night-bad)!important}
+
+/* Older lesson 3 uses a link with its own beige back-button background. */
+html[data-el-theme="night"][data-journey="3"] main .btn.alt{background:var(--night-raised)!important;color:var(--night-text)!important;border-color:var(--night-border)!important;box-shadow:none!important}
+html[data-el-theme="night"][data-journey="3"] .story-kicker{color:var(--night-muted)!important}
