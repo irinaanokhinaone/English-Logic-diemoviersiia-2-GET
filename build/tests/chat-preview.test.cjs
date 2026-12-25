@@ -1,0 +1,18 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const geom=require('../studio/chat-preview-viewport.js');
+const phone=(x={})=>geom({layoutWidth:393,layoutHeight:852,viewportWidth:393,viewportHeight:852,screenWidth:393,mobile:true,...x});
+test('idle fills normal phone',()=>{let v=phone();assert.equal(v.width,393);assert.equal(v.height,852);assert.equal(v.left,0);assert.equal(v.top,0);assert.equal(v.factor,1)});
+test('zoomed-out iPhone at rest has the same physical design width',()=>{let v=phone({layoutWidth:786,layoutHeight:1704,viewportWidth:786,viewportHeight:1704,scale:.5});assert.equal(v.factor,2);assert.equal(v.width,393);assert.equal(v.height,852);assert.equal(v.left,0)});
+test('scale is respected when screen API also reports enlarged width',()=>{let v=phone({viewportWidth:786,viewportHeight:1704,screenWidth:786,scale:.5});assert.equal(v.factor,2);assert.equal(v.width,393)});
+test('desktop mode width with incorrect unit scale normalized to phone',()=>{let v=phone({viewportWidth:786,viewportHeight:1704,scale:1});assert.equal(v.width,393);assert.equal(v.factor,2)});
+test('focus zoom transition plus large native page scroll keeps header visible',()=>{let v=phone({focused:true,viewportHeight:410,pageTop:470,offsetTop:10,scrollY:460,baseline:852});assert.equal(v.top,470);assert.equal(v.height,410);assert.equal(v.width,393);assert.equal(v.factor,1);assert(v.keyboard)});
+test('actual page coordinates, not offsetTop alone',()=>{let v=phone({focused:true,viewportHeight:400,pageTop:370,offsetTop:20,scrollY:350});assert.equal(v.top,370);assert.equal(v.top+v.height,770)});
+test('fallback when visual viewport pageTop missing',()=>{let v=phone({focused:true,viewportHeight:400,offsetTop:30,scrollY:350});assert.equal(v.top,380)});
+test('horizontal scrolling contributes to document coordinates',()=>{let v=phone({pageLeft:50,scrollX:40,offsetLeft:10});assert.equal(v.left,50)});
+test('keyboard close restores visible rectangle',()=>{let v=phone({focused:false});assert.equal(v.top,0);assert.equal(v.height,852);assert.equal(v.factor,1)});
+test('no estimated half height when keyboard geometry unavailable',()=>{let v=phone({focused:true,viewportHeight:undefined,innerHeight:852});assert.equal(v.height,852)});
+test('native resizing must not subtract keyboard from measured height',()=>{let v=phone({layoutHeight:430,innerHeight:430,viewportHeight:430,focused:true,baseline:852});assert.equal(v.height,430);assert(v.keyboard)});
+test('manual zoom in remains supported',()=>{let v=phone({viewportWidth:262,viewportHeight:568,scale:1.5});assert.equal(v.factor,1);assert.equal(v.width,262)});
+test('desktop centered without scaling',()=>{let v=geom({layoutWidth:1360,viewportWidth:1360,viewportHeight:850});assert.equal(v.width,680);assert.equal(v.left,340);assert.equal(v.factor,1)});
+test('rotated phone screen uses entire browser width up to desktop cap',()=>{let v=phone({layoutWidth:852,viewportWidth:852,viewportHeight:393,screenWidth:852});assert.equal(v.width,680);assert.equal(v.left,86);assert.equal(v.factor,1)});
