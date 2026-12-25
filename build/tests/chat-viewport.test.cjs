@@ -1,32 +1,38 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const geometry=require('../studio/chat-viewport.js');
-const ios=(overrides={})=>geometry({innerHeight:852,viewportHeight:852,baseline:852,width:393,mobile:true,ios:true,focused:true,...overrides});
-test('iPhone measured keyboard and accessory bar leave composer above keyboard',()=>{
- const v=ios({viewportHeight:435,offsetTop:54});assert.equal(v.keyboard,true);assert.equal(v.reported,true);assert.equal(v.fallback,false);assert.equal(v.top,54);assert(v.height<=435-44);assert(v.height>300);
+const ios=(overrides={})=>geometry({layoutHeight:852,viewportHeight:852,baseline:852,mobile:true,focused:true,...overrides});
+test('unfocused: CSS full height wins even if visual viewport is stale',()=>{
+ assert.deepEqual(ios({focused:false,viewportHeight:390}),{top:0,height:852,override:false,keyboard:false});
 });
-test('iOS embedded browser without resize conservatively reserves keyboard area',()=>{
- const v=ios();assert.equal(v.fallback,true);assert(v.height<852*.49);assert(v.height>300);
+test('focus before keyboard is visible does not halve screen',()=>{
+ assert.deepEqual(ios(),{top:0,height:852,override:false,keyboard:false});
 });
-test('iPhone SE, smaller screen without visualViewport notification',()=>{
- const v=ios({innerHeight:568,viewportHeight:568,baseline:568,width:320});assert(v.height>=220&&v.height<280);
+test('overlay keyboard uses observed visual area without extra padding',()=>{
+ assert.deepEqual(ios({viewportHeight:435}),{top:0,height:435,override:true,keyboard:true});
 });
-test('landscape keyboard reserves space and never exceeds measured viewport',()=>{
- const v=ios({innerHeight:393,viewportHeight:177,baseline:393,width:852,offsetTop:23});assert.equal(v.reported,true);assert(v.height>120&&v.height<177);
+test('panned viewport accounts for offset once',()=>{
+ assert.deepEqual(ios({viewportHeight:435,offsetTop:54}),{top:54,height:435,override:true,keyboard:true});
 });
-test('Android resizing layout viewport uses current height',()=>{
- const v=geometry({innerHeight:420,viewportHeight:420,baseline:800,width:360,mobile:true,focused:true});assert.equal(v.height,412);assert(v.reported);
+test('native resizing already accounts for keyboard',()=>{
+ assert.deepEqual(ios({layoutHeight:430,viewportHeight:430}),{top:0,height:430,override:false,keyboard:true});
 });
-test('desktop textarea focus does not change screen height',()=>{
- const v=geometry({innerHeight:850,viewportHeight:850,baseline:850,width:1280,focused:true});assert.deepEqual(v,{top:0,height:850,keyboard:false,reported:false,fallback:false});
+test('closing keyboard restores full CSS height immediately after blur',()=>{
+ assert.equal(ios({focused:false,viewportHeight:430,offsetTop:54}).override,false);
+ assert.equal(ios({focused:false,viewportHeight:852}).height,852);
 });
-test('keyboard closing temporarily respects reduced visual viewport',()=>{
- const v=ios({focused:false,recentlyFocused:true,viewportHeight:430});assert(v.keyboard);assert(v.height<430);
- const restored=ios({focused:false,recentlyFocused:false});assert.equal(restored.height,852);assert.equal(restored.keyboard,false);
+test('small phone has no arbitrary half-height on focus',()=>{
+ assert.equal(ios({layoutHeight:568,viewportHeight:568,baseline:568}).height,568);
 });
-test('pinch zoom is not confused with keyboard',()=>{
- const v=ios({viewportHeight:426,scale:2});assert.equal(v.keyboard,false);assert.equal(v.height,426);
+test('landscape actual keyboard area remains usable',()=>{
+ assert.equal(ios({layoutHeight:393,baseline:393,viewportHeight:177}).height,177);
 });
-test('fallback when visualViewport is unavailable',()=>{
- const v=ios({viewportHeight:undefined,innerHeight:780,baseline:780,width:375});assert(v.fallback&&v.height>300&&v.height<390);
+test('pinch zoom does not mimic keyboard',()=>{
+ assert.equal(ios({scale:2,viewportHeight:426}).override,false);
+});
+test('unreported viewport uses native CSS instead of invented keyboard height',()=>{
+ assert.equal(ios({viewportHeight:undefined}).override,false);
+});
+test('desktop focus never shrinks the viewport',()=>{
+ assert.equal(ios({mobile:false,viewportHeight:420}).height,852);
 });
