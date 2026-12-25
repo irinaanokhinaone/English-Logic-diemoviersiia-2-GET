@@ -77,7 +77,7 @@ def install(root):
                 s = s.replace('</head>',finish+'</head>',1)
                 page.write_text(s,encoding='utf8')
             continue
-        if rel.as_posix()=='studio/conversation.html': continue  # Independent conversation UI
+        if rel.as_posix() in {'studio/conversation.html', 'studio/conversation-preview.html'}: continue  # Independent conversation UI
         base = '../' * (len(rel.parts)-1)
         match = re.match(r'lesson-(\d+)',rel.parts[0])
         lesson = match[1] if match else '0'
