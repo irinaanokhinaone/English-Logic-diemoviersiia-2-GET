@@ -24,6 +24,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check mobile chat viewport
+        run: node --test build/tests/chat-viewport.test.cjs
+
       - name: Install image processing dependency
         run: python3 -m pip install Pillow
 
