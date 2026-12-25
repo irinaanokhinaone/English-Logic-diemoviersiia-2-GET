@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,6 +34,18 @@ jobs:
         run: |
           mkdir -p site
           python3 build/build_site.py
+
+      - name: Install WebKit for chat layout regression
+        if: github.event_name == 'pull_request'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/el-chat" playwright@1.62.1
+          "$RUNNER_TEMP/el-chat/node_modules/.bin/playwright" install --with-deps webkit
+
+      - name: Test full-screen chat on mobile WebKit
+        if: github.event_name == 'pull_request'
+        env:
+          NODE_PATH: ${{ runner.temp }}/el-chat/node_modules
+        run: node build/tests/chat-layout.test.cjs
 
       - name: Install subscription interface
         run: |
