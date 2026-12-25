@@ -1,38 +1,21 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const geometry=require('../studio/chat-viewport.js');
-const ios=(overrides={})=>geometry({layoutHeight:852,viewportHeight:852,baseline:852,mobile:true,focused:true,...overrides});
-test('unfocused: CSS full height wins even if visual viewport is stale',()=>{
- assert.deepEqual(ios({focused:false,viewportHeight:390}),{top:0,height:852,override:false,keyboard:false});
+const phone=(overrides={})=>geometry({layoutHeight:852,layoutWidth:393,viewportWidth:393,viewportHeight:852,innerWidth:393,screenWidth:393,baseline:852,mobile:true,focused:true,...overrides});
+test('idle CSS fills viewport even if visual height is stale',()=>{
+ const v=phone({focused:false,viewportHeight:390});assert.equal(v.height,852);assert.equal(v.bottom,0);assert.equal(v.width,393);
 });
-test('focus before keyboard is visible does not halve screen',()=>{
- assert.deepEqual(ios(),{top:0,height:852,override:false,keyboard:false});
-});
-test('overlay keyboard uses observed visual area without extra padding',()=>{
- assert.deepEqual(ios({viewportHeight:435}),{top:0,height:435,override:true,keyboard:true});
-});
-test('panned viewport accounts for offset once',()=>{
- assert.deepEqual(ios({viewportHeight:435,offsetTop:54}),{top:54,height:435,override:true,keyboard:true});
-});
-test('native resizing already accounts for keyboard',()=>{
- assert.deepEqual(ios({layoutHeight:430,viewportHeight:430}),{top:0,height:430,override:false,keyboard:true});
-});
-test('closing keyboard restores full CSS height immediately after blur',()=>{
- assert.equal(ios({focused:false,viewportHeight:430,offsetTop:54}).override,false);
- assert.equal(ios({focused:false,viewportHeight:852}).height,852);
-});
-test('small phone has no arbitrary half-height on focus',()=>{
- assert.equal(ios({layoutHeight:568,viewportHeight:568,baseline:568}).height,568);
-});
-test('landscape actual keyboard area remains usable',()=>{
- assert.equal(ios({layoutHeight:393,baseline:393,viewportHeight:177}).height,177);
-});
-test('pinch zoom does not mimic keyboard',()=>{
- assert.equal(ios({scale:2,viewportHeight:426}).override,false);
-});
-test('unreported viewport uses native CSS instead of invented keyboard height',()=>{
- assert.equal(ios({viewportHeight:undefined}).override,false);
-});
-test('desktop focus never shrinks the viewport',()=>{
- assert.equal(ios({mobile:false,viewportHeight:420}).height,852);
-});
+test('focusing before keyboard does not shrink screen',()=>{const v=phone();assert.equal(v.height,852);assert.equal(v.override,false)});
+test('keyboard overlay uses measured height, not guessed reserve',()=>{const v=phone({viewportHeight:435});assert.equal(v.height,435);assert.equal(v.bottom,417);assert(v.keyboard)});
+test('panned viewport accounts for offset once',()=>{const v=phone({viewportHeight:435,offsetTop:54});assert.equal(v.top,54);assert.equal(v.height,435);assert.equal(v.bottom,363)});
+test('native resizing is not counted twice',()=>{const v=phone({layoutHeight:430,viewportHeight:430});assert.equal(v.height,430);assert.equal(v.bottom,0);assert(v.keyboard)});
+test('blur restores native height even with old keyboard metrics',()=>{const v=phone({focused:false,viewportHeight:430});assert.equal(v.height,852);assert.equal(v.override,false)});
+test('small phone has no arbitrary half-height',()=>{const v=phone({layoutHeight:568,viewportHeight:568,baseline:568,layoutWidth:320,viewportWidth:320,innerWidth:320,screenWidth:320});assert.equal(v.height,568);assert.equal(v.width,320)});
+test('landscape keyboard fits observed area',()=>{const v=phone({layoutHeight:393,baseline:393,viewportHeight:177,layoutWidth:852,viewportWidth:852,innerWidth:852,screenWidth:852});assert.equal(v.height,177);assert.equal(v.width,680);assert.equal(v.left,86)});
+test('pinch zoom not confused with keyboard',()=>assert.equal(phone({scale:2,viewportHeight:426}).override,false));
+test('unreported keyboard uses native edges',()=>assert.equal(phone({viewportHeight:undefined}).override,false));
+test('desktop shell centered with no focus shrink',()=>{const v=phone({mobile:false,layoutWidth:1280,viewportWidth:1280,innerWidth:1280,viewportHeight:420});assert.equal(v.height,852);assert.equal(v.width,680);assert.equal(v.left,300)});
+test('wide iOS webview layout never centers chat in desktop-width box',()=>{const v=phone({layoutWidth:810,innerWidth:810,viewportWidth:393,viewportHeight:435});assert.equal(v.width,393);assert.equal(v.left,0);assert.equal(v.height,435)});
+test('screen width caps stale desktop viewport before and during input',()=>{for(const focused of [false,true]){const v=phone({focused,layoutWidth:980,viewportWidth:980,innerWidth:980});assert.equal(v.width,393);assert.equal(v.left,0)}});
+test('horizontal panning tracks the actual visible screen',()=>{const v=phone({layoutWidth:810,innerWidth:810,offsetLeft:120});assert.equal(v.left,120);assert.equal(v.width,393)});
+test('keyboard transition does not move horizontal geometry',()=>{let a=phone({focused:false}),b=phone({viewportHeight:435});assert.equal(a.width,b.width);assert.equal(a.left,b.left)});
